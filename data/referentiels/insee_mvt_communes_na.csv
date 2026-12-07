@@ -1,0 +1,345 @@
+date_eff;mod;com_av;libelle_av;com_ap;libelle_ap
+2026-01-01;10;33461;Saint-Philippe-d'Aiguille;33461;Saint-Philippe-d'Aiguilhe
+2025-01-01;32;16147;Gardes-le-Pontaroux;16198;Magnac-lès-Gardes
+2025-01-01;32;16198;Magnac-Lavalette-Villars;16198;Magnac-lès-Gardes
+2025-01-01;32;16226;Montignac-Charente;16393;La Boixe
+2025-01-01;32;16238;Moutonneau;16023;Aunac-sur-Charente
+2025-01-01;32;16393;Vars;16393;La Boixe
+2025-01-01;32;17268;Nuaillé-sur-Boutonne;17268;Rives-de-Boutonne
+2025-01-01;32;17334;Saint-Georges-de-Longuepierre;17268;Rives-de-Boutonne
+2025-01-01;32;19223;Saint-Martin-Sepert;19248;Les Trois-Saints
+2025-01-01;32;19230;Saint-Pardoux-Corbier;19248;Les Trois-Saints
+2025-01-01;32;19248;Saint-Ybard;19248;Les Trois-Saints
+2025-01-01;32;23023;Blaudeix;23149;Parsac
+2025-01-01;32;23149;Parsac-Rimondeix;23149;Parsac
+2025-01-01;10;24177;Faux;24177;Faux-en-Périgord
+2025-01-01;32;33409;Saint-Genis-du-Bois;33008;Porte-de-Benauge
+2025-01-01;32;79060;Caunay;79307;Sauzé-entre-Bois
+2025-01-01;32;79180;Montalembert;79307;Sauzé-entre-Bois
+2025-01-01;32;79205;Pers;79307;Sauzé-entre-Bois
+2025-01-01;32;79212;Pliboux;79307;Sauzé-entre-Bois
+2025-01-01;32;79307;Sauzé-Vaussais;79307;Sauzé-entre-Bois
+2024-01-01;32;16097;Cherves-Richemont;16097;Val-de-Cognac
+2024-01-01;32;16355;Saint-Sulpice-de-Cognac;16097;Val-de-Cognac
+2024-01-01;10;24488;Saint-Pompont;24488;Saint-Pompon
+2024-01-01;32;64541;Urdès;64300;Lacq
+2024-01-01;10;86084;Coulonges;86084;Coulonges-les-Hérolles
+2024-01-01;32;86231;Saint-Macoux;86247;Val-de-Comporté
+2024-01-01;32;86247;Saint-Saviol;86247;Val-de-Comporté
+2023-01-01;32;16140;Fontclaireau;16206;Mansle-les-Fontaines
+2023-01-01;32;16206;Mansle;16206;Mansle-les-Fontaines
+2023-01-01;10;17132;Cramchaban;17132;Cram-Chaban
+2023-01-01;10;33081;Cadillac;33081;Cadillac-sur-Garonne
+2022-01-01;32;16010;Ambleville;16186;Lignières-Ambleville
+2022-01-01;32;16186;Lignières-Sonneville;16186;Lignières-Ambleville
+2022-01-01;32;19092;Le Jardin;19143;Montaignac-sur-Doustre
+2022-01-01;32;19143;Montaignac-Saint-Hippolyte;19143;Montaignac-sur-Doustre
+2022-01-01;32;24089;Cazoulès;24325;Pechs-de-l'Espérance
+2022-01-01;32;24314;Orliaguet;24325;Pechs-de-l'Espérance
+2022-01-01;32;24325;Peyrillac-et-Millac;24325;Pechs-de-l'Espérance
+2022-01-01;10;40295;Saugnacq-et-Muret;40295;Saugnac-et-Muret
+2022-01-01;10;47176;Mongaillard;47176;Montgaillard-en-Albret
+2022-01-01;10;64293;Labatut;64293;Labatut-Figuières
+2021-01-01;32;16233;Mosnac;16233;Mosnac-Saint-Simeux
+2021-01-01;32;16351;Saint-Simeux;16233;Mosnac-Saint-Simeux
+2020-02-29;10;24291;Montignac;24291;Montignac-Lascaux
+2020-02-29;10;24459;Saint-Maime-de-Péreyrol;24459;Saint-Mayme-de-Péreyrol
+2019-01-01;32;16017;Anville;16339;Val-d'Auge
+2019-01-01;32;16046;Côteaux du Blanzacais;16046;Coteaux-du-Blanzacais
+2019-01-01;32;16051;Bonneville;16339;Val-d'Auge
+2019-01-01;32;16149;Genouillac;16192;Terres-de-Haute-Charente
+2019-01-01;32;16153;Gondeville;16153;Mainxe-Gondeville
+2019-01-01;32;16156;Gourville;16286;Rouillac
+2019-01-01;32;16192;Roumazières-Loubert;16192;Terres-de-Haute-Charente
+2019-01-01;32;16202;Mainxe;16153;Mainxe-Gondeville
+2019-01-01;32;16214;Mazières;16192;Terres-de-Haute-Charente
+2019-01-01;32;16228;Montigné;16339;Val-d'Auge
+2019-01-01;32;16259;La Péruse;16192;Terres-de-Haute-Charente
+2019-01-01;32;16274;Rancogne;16406;Moulins-sur-Tardoire
+2019-01-01;32;16281;La Rochefoucauld;16281;La Rochefoucauld-en-Angoumois
+2019-01-01;32;16332;Saint-Léger;16046;Coteaux-du-Blanzacais
+2019-01-01;32;16339;Auge-Saint-Médard;16339;Val-d'Auge
+2019-01-01;32;16344;Saint-Projet-Saint-Constant;16281;La Rochefoucauld-en-Angoumois
+2019-01-01;32;16376;Suris;16192;Terres-de-Haute-Charente
+2019-01-01;32;16391;Tuzie;16110;Courcôme
+2019-01-01;32;16406;Vilhonneur;16406;Moulins-sur-Tardoire
+2019-01-01;32;16410;Villegats;16110;Courcôme
+2019-01-01;32;16411;Villejésus;16005;Aigre
+2019-01-01;32;17169;La Frédière;17344;Saint-Hilaire-de-Villefranche
+2019-01-01;32;17189;Hiers-Brouage;17219;Marennes-Hiers-Brouage
+2019-01-01;32;17219;Marennes;17219;Marennes-Hiers-Brouage
+2019-01-01;32;19032;Brivezac;19019;Beaulieu-sur-Dordogne
+2019-01-01;32;19098;Lagarde-Enval;19098;Lagarde-Marc-la-Tour
+2019-01-01;32;19101;Laguenne;19101;Laguenne-sur-Avalouze
+2019-01-01;32;19127;Marc-la-Tour;19098;Lagarde-Marc-la-Tour
+2019-01-01;32;19185;Saint-Bonnet-Avalouze;19101;Laguenne-sur-Avalouze
+2019-01-01;32;23109;Linard;23109;Linard-Malval
+2019-01-01;32;23121;Malval;23109;Linard-Malval
+2019-01-01;32;23126;Masbaraud-Mérignat;23189;Saint-Dizier-Masbaraud
+2019-01-01;32;23189;Saint-Dizier-Leyrenne;23189;Saint-Dizier-Masbaraud
+2019-01-01;32;24079;Cantillac;24064;Brantôme en Périgord
+2019-01-01;32;24127;Coly;24364;Coly-Saint-Amand
+2019-01-01;32;24170;Eyvirat;24064;Brantôme en Périgord
+2019-01-01;32;24172;Les Eyzies-de-Tayac-Sireuil;24172;Les Eyzies
+2019-01-01;32;24181;Flaugeac;24534;Sigoulès-et-Flaugeac
+2019-01-01;32;24198;La Gonterie-Boulouneix;24064;Brantôme en Périgord
+2019-01-01;32;24233;Laveyssière;24259;Eyraud-Crempse-Maurens
+2019-01-01;32;24249;Manaurie;24172;Les Eyzies
+2019-01-01;32;24259;Maurens;24259;Eyraud-Crempse-Maurens
+2019-01-01;32;24364;Saint-Amand-de-Coly;24364;Coly-Saint-Amand
+2019-01-01;32;24389;Saint-Cirq;24172;Les Eyzies
+2019-01-01;32;24391;Saint-Crépin-de-Richemont;24064;Brantôme en Périgord
+2019-01-01;32;24402;Sainte-Eulalie-d'Eymet;24423;Saint-Julien-Innocence-Eulalie
+2019-01-01;32;24423;Sainte-Innocence;24423;Saint-Julien-Innocence-Eulalie
+2019-01-01;32;24427;Saint-Jean-d'Eyraud;24259;Eyraud-Crempse-Maurens
+2019-01-01;32;24431;Saint-Julien-de-Crempse;24259;Eyraud-Crempse-Maurens
+2019-01-01;32;24433;Saint-Julien-d'Eymet;24423;Saint-Julien-Innocence-Eulalie
+2019-01-01;32;24530;Sencenac-Puy-de-Fourches;24064;Brantôme en Périgord
+2019-01-01;32;24534;Sigoulès;24534;Sigoulès-et-Flaugeac
+2019-01-01;32;24561;Valeuil;24064;Brantôme en Périgord
+2019-01-01;32;33008;Arbis;33008;Porte-de-Benauge
+2019-01-01;32;33055;Blaignan;33055;Blaignan-Prignac
+2019-01-01;32;33092;Cantois;33008;Porte-de-Benauge
+2019-01-01;32;33267;Marcillac;33380;Val-de-Livenne
+2019-01-01;32;33338;Prignac-en-Médoc;33055;Blaignan-Prignac
+2019-01-01;32;33380;Saint-Caprais-de-Blaye;33380;Val-de-Livenne
+2019-01-01;32;40009;Arjuzanx;40197;Morcenx-la-Nouvelle
+2019-01-01;32;40107;Garrosse;40197;Morcenx-la-Nouvelle
+2019-01-01;32;40197;Morcenx;40197;Morcenx-la-Nouvelle
+2019-01-01;32;40302;Sindères;40197;Morcenx-la-Nouvelle
+2019-01-01;32;79004;Aigonnay;79185;Aigondigné
+2019-01-01;32;79011;Ardilleux;79140;Valdelaume
+2019-01-01;32;79014;Argenton-l'Église;79014;Loretz-d'Argenton
+2019-01-01;32;79027;La Bataille;79083;Chef-Boutonne
+2019-01-01;32;79035;Le Beugnon;79077;Beugnon-Thireuil
+2019-01-01;32;79043;Bouillé-Loretz;79014;Loretz-d'Argenton
+2019-01-01;32;79045;Bouin;79140;Valdelaume
+2019-01-01;32;79051;Le Breuil-Bernard;79179;Moncoutant-sur-Sèvre
+2019-01-01;32;79054;Brie;79196;Plaine-et-Vallées
+2019-01-01;32;79064;Chail;79064;Fontivillié
+2019-01-01;32;79068;Chantecorps;79105;Les Châteliers
+2019-01-01;32;79075;La Chapelle-Saint-Étienne;79179;Moncoutant-sur-Sèvre
+2019-01-01;32;79077;La Chapelle-Thireuil;79077;Beugnon-Thireuil
+2019-01-01;32;79098;La Couarde;79217;Prailles-La Couarde
+2019-01-01;32;79105;Coutières;79105;Les Châteliers
+2019-01-01;32;79107;Crézières;79083;Chef-Boutonne
+2019-01-01;32;79140;Hanc;79140;Valdelaume
+2019-01-01;32;79171;Mauzé-Thouarsais;79329;Thouars
+2019-01-01;32;79173;Mazières-sur-Béronne;79174;Melle
+2019-01-01;32;79178;Missé;79329;Thouars
+2019-01-01;32;79179;Moncoutant;79179;Moncoutant-sur-Sèvre
+2019-01-01;32;79185;Mougon-Thorigné;79185;Aigondigné
+2019-01-01;32;79188;Moutiers-sous-Chantemerle;79179;Moncoutant-sur-Sèvre
+2019-01-01;32;79196;Oiron;79196;Plaine-et-Vallées
+2019-01-01;32;79199;Paizay-le-Tort;79174;Melle
+2019-01-01;32;79211;Pioussay;79140;Valdelaume
+2019-01-01;32;79214;Pouffonds;79251;Marcillé
+2019-01-01;32;79217;Prailles;79217;Prailles-La Couarde
+2019-01-01;32;79219;Priaires;79334;Val-du-Mignon
+2019-01-01;32;79222;Pugny;79179;Moncoutant-sur-Sèvre
+2019-01-01;32;79240;Sainte-Blandine;79185;Aigondigné
+2019-01-01;32;79251;Saint-Génard;79251;Marcillé
+2019-01-01;32;79260;Saint-Jouin-de-Marnes;79196;Plaine-et-Vallées
+2019-01-01;32;79261;Saint-Jouin-de-Milly;79179;Moncoutant-sur-Sèvre
+2019-01-01;32;79264;Saint-Léger-de-la-Martinière;79174;Melle
+2019-01-01;32;79279;Saint-Martin-lès-Melle;79174;Melle
+2019-01-01;32;79282;Saint-Médard;79061;Celles-sur-Belle
+2019-01-01;32;79285;Saint-Pardoux;79285;Saint-Pardoux-Soutiers
+2019-01-01;32;79292;Sainte-Radegonde;79329;Thouars
+2019-01-01;32;79314;Sompt;79064;Fontivillié
+2019-01-01;32;79318;Soutiers;79285;Saint-Pardoux-Soutiers
+2019-01-01;32;79321;Taizé-Maulais;79196;Plaine-et-Vallées
+2019-01-01;32;79325;Tessonnière;79005;Airvault
+2019-01-01;32;79328;Thorigny-sur-le-Mignon;79334;Val-du-Mignon
+2019-01-01;32;79330;Tillou;79083;Chef-Boutonne
+2019-01-01;32;79334;Usseau;79334;Val-du-Mignon
+2019-01-01;32;86021;Benassay;86123;Boivre-la-Vallée
+2019-01-01;32;86043;Ceaux-en-Couhé;86082;Valence-en-Poitou
+2019-01-01;32;86056;La Chapelle-Montreuil;86123;Boivre-la-Vallée
+2019-01-01;32;86067;Châtillon;86082;Valence-en-Poitou
+2019-01-01;32;86082;Couhé;86082;Valence-en-Poitou
+2019-01-01;32;86123;Lavausseau;86123;Boivre-la-Vallée
+2019-01-01;32;86166;Montreuil-Bonnin;86123;Boivre-la-Vallée
+2019-01-01;32;86188;Payré;86082;Valence-en-Poitou
+2019-01-01;32;86277;Varennes;86281;Saint-Martin-la-Pallu
+2019-01-01;32;86278;Vaux;86082;Valence-en-Poitou
+2019-01-01;32;86281;Saint Martin la Pallu;86281;Saint-Martin-la-Pallu
+2019-01-01;32;87028;Bussière-Poitevine;87028;Val-d'Oire-et-Gartempe
+2019-01-01;32;87055;Darnac;87028;Val-d'Oire-et-Gartempe
+2019-01-01;32;87128;Roussac;87128;Saint-Pardoux-le-Lac
+2019-01-01;32;87136;Saint-Barbant;87028;Val-d'Oire-et-Gartempe
+2019-01-01;32;87173;Saint-Pardoux;87128;Saint-Pardoux-le-Lac
+2019-01-01;32;87184;Saint-Symphorien-sur-Couze;87128;Saint-Pardoux-le-Lac
+2019-01-01;32;87196;Thiat;87028;Val-d'Oire-et-Gartempe
+2018-11-08;10;16134;Exideuil;16134;Exideuil-sur-Vienne
+2018-11-08;10;79066;Champdeniers-Saint-Denis;79066;Champdeniers
+2018-03-01;32;17272;Péré;17340;Saint-Pierre-La-Noue
+2018-03-01;32;17340;Saint-Germain-de-Marencennes;17340;Saint-Pierre-La-Noue
+2018-01-01;32;16296;Saint-Amant-de-Bonnieure;16300;Val-de-Bonnieure
+2018-01-01;32;16300;Saint-Angeau;16300;Val-de-Bonnieure
+2018-01-01;32;16309;Sainte-Colombe;16300;Val-de-Bonnieure
+2018-01-01;32;17103;Chervettes;17457;La Devise
+2018-01-01;32;17352;Saint-Laurent-de-la-Barrière;17457;La Devise
+2018-01-01;32;17392;Saint-Romain-sur-Gironde;17160;Floirac
+2018-01-01;32;17457;Vandré;17457;La Devise
+2018-01-01;32;79033;Belleville;79078;Plaine-d'Argenson
+2018-01-01;32;79039;Boisserolles;79078;Plaine-d'Argenson
+2018-01-01;32;79078;Prissé-la-Charrière;79078;Plaine-d'Argenson
+2018-01-01;32;79247;Saint-Étienne-la-Cigogne;79078;Plaine-d'Argenson
+2017-01-01;32;16004;Aignes-et-Puypéroux;16230;Montmoreau
+2017-01-01;32;16023;Aunac;16023;Aunac-sur-Charente
+2017-01-01;32;16033;Bayers;16023;Aunac-sur-Charente
+2017-01-01;32;16046;Blanzac-Porcheresse;16046;Côteaux du Blanzacais
+2017-01-01;32;16094;Chenommet;16023;Aunac-sur-Charente
+2017-01-01;32;16115;Cressac-Saint-Genis;16046;Côteaux du Blanzacais
+2017-01-01;32;16129;Éraville;16204;Bellevigne
+2017-01-01;32;16204;Malaville;16204;Bellevigne
+2017-01-01;32;16230;Montmoreau-Saint-Cybard;16230;Montmoreau
+2017-01-01;32;16247;Nonaville;16204;Bellevigne
+2017-01-01;32;16294;Saint-Amant-de-Montmoreau;16230;Montmoreau
+2017-01-01;32;16314;Saint-Eutrope;16230;Montmoreau
+2017-01-01;32;16328;Saint-Laurent-de-Belzagot;16230;Montmoreau
+2017-01-01;32;16386;Touzac;16204;Bellevigne
+2017-01-01;32;16417;Viville;16204;Bellevigne
+2017-01-01;32;19010;Argentat;19010;Argentat-sur-Dordogne
+2017-01-01;32;19183;Saint-Bazile-de-la-Roche;19010;Argentat-sur-Dordogne
+2017-01-01;32;19218;Saint-Julien-près-Bort;19252;Sarroux - Saint Julien
+2017-01-01;32;19252;Sarroux;19252;Sarroux - Saint Julien
+2017-01-01;32;23192;Saint-Étienne-de-Fursac;23192;Fursac
+2017-01-01;32;23231;Saint-Pierre-de-Fursac;23192;Fursac
+2017-01-01;32;24026;Bassillac;24026;Bassillac et Auberoche
+2017-01-01;32;24033;Beaussac;24253;Mareuil en Périgord
+2017-01-01;32;24041;Bézenac;24087;Castels et Bézenac
+2017-01-01;32;24044;Blis-et-Born;24026;Bassillac et Auberoche
+2017-01-01;32;24047;La Boissière-d'Ans;24147;Cubjac-Auvézère-Val d'Ans
+2017-01-01;32;24065;Breuilh;24312;Sanilhac
+2017-01-01;32;24087;Castels;24087;Castels et Bézenac
+2017-01-01;32;24092;Cendrieux;24362;Val de Louyre et Caudeau
+2017-01-01;32;24093;Cercles;24554;La Tour-Blanche-Cercles
+2017-01-01;32;24099;Champeaux-et-la-Chapelle-Pommier;24253;Mareuil en Périgord
+2017-01-01;32;24103;Le Change;24026;Bassillac et Auberoche
+2017-01-01;32;24117;Chavagnac;24117;Les Coteaux Périgourdins
+2017-01-01;32;24147;Cubjac;24147;Cubjac-Auvézère-Val d'Ans
+2017-01-01;32;24166;Eyliac;24026;Bassillac et Auberoche
+2017-01-01;32;24178;Festalemps;24490;Saint Privat en Périgord
+2017-01-01;32;24203;Les Graulges;24253;Mareuil en Périgord
+2017-01-01;32;24204;Grèzes;24117;Les Coteaux Périgourdins
+2017-01-01;32;24216;La Jemaye;24216;La Jemaye-Ponteyraud
+2017-01-01;32;24235;Léguillac-de-Cercles;24253;Mareuil en Périgord
+2017-01-01;32;24253;Mareuil;24253;Mareuil en Périgord
+2017-01-01;32;24258;Marsaneix;24312;Sanilhac
+2017-01-01;32;24270;Milhac-d'Auberoche;24026;Bassillac et Auberoche
+2017-01-01;32;24283;Monsec;24253;Mareuil en Périgord
+2017-01-01;32;24312;Notre-Dame-de-Sanilhac;24312;Sanilhac
+2017-01-01;32;24333;Ponteyraud;24216;La Jemaye-Ponteyraud
+2017-01-01;32;24344;Puyrenier;24253;Mareuil en Périgord
+2017-01-01;32;24362;Sainte-Alvère-Saint-Laurent Les Bâtons;24362;Val de Louyre et Caudeau
+2017-01-01;32;24368;Saint-Antoine-Cumond;24490;Saint Privat en Périgord
+2017-01-01;32;24369;Saint-Antoine-d'Auberoche;24026;Bassillac et Auberoche
+2017-01-01;32;24447;Sainte-Marie-de-Chignac;24053;Boulazac Isle Manoire
+2017-01-01;32;24475;Saint-Pantaly-d'Ans;24147;Cubjac-Auvézère-Val d'Ans
+2017-01-01;32;24490;Saint-Privat-des-Prés;24490;Saint Privat en Périgord
+2017-01-01;32;24503;Saint-Sulpice-de-Mareuil;24253;Mareuil en Périgord
+2017-01-01;32;24554;La Tour-Blanche;24554;La Tour-Blanche-Cercles
+2017-01-01;32;24579;Vieux-Mareuil;24253;Mareuil en Périgord
+2017-01-01;32;33091;Cantenac;33268;Margaux-Cantenac
+2017-01-01;32;33106;Castets-en-Dorthe;33106;Castets et Castillon
+2017-01-01;32;33107;Castillon-de-Castets;33106;Castets et Castillon
+2017-01-01;32;33268;Margaux;33268;Margaux-Cantenac
+2017-01-01;32;40048;Boos;40243;Rion-des-Landes
+2017-01-01;32;64020;Ance;64225;Ance Féas
+2017-01-01;32;64225;Féas;64225;Ance Féas
+2017-01-01;32;79006;Les Alleuds;79136;Alloinay
+2017-01-01;32;79044;Bouillé-Saint-Paul;79063;Val en Vignes
+2017-01-01;32;79063;Cersay;79063;Val en Vignes
+2017-01-01;32;79136;Gournay-Loizé;79136;Alloinay
+2017-01-01;32;79168;Massais;79063;Val en Vignes
+2017-01-01;32;79185;Mougon;79185;Mougon-Thorigné
+2017-01-01;32;79327;Thorigné;79185;Mougon-Thorigné
+2017-01-01;32;86019;Beaumont;86019;Beaumont Saint-Cyr
+2017-01-01;32;86030;Blaslay;86281;Saint Martin la Pallu
+2017-01-01;32;86053;Champigny-le-Sec;86053;Champigny en Rochereau
+2017-01-01;32;86060;Charrais;86281;Saint Martin la Pallu
+2017-01-01;32;86071;Cheneché;86281;Saint Martin la Pallu
+2017-01-01;32;86115;Jaunay-Clan;86115;Jaunay-Marigny
+2017-01-01;32;86146;Marigny-Brizay;86115;Jaunay-Marigny
+2017-01-01;32;86208;Le Rochereau;86053;Champigny en Rochereau
+2017-01-01;32;86219;Saint-Cyr;86019;Beaumont Saint-Cyr
+2017-01-01;32;86281;Vendeuvre-du-Poitou;86281;Saint Martin la Pallu
+2016-01-01;32;16021;Aubeville;16175;Val des Vignes
+2016-01-01;32;16043;Bignac;16148;Genac-Bignac
+2016-01-01;10;16052;Bors (Canton de Montmoreau-Saint-Cybard);16052;Bors (Canton de Tude-et-Lavalette)
+2016-01-01;10;16053;Bors (Canton de Baignes-Sainte-Radegonde);16053;Bors (Canton de Charente-Sud)
+2016-01-01;32;16082;Charmant;16082;Boisné-La Tude
+2016-01-01;32;16092;Chavenat;16082;Boisné-La Tude
+2016-01-01;32;16148;Genac;16148;Genac-Bignac
+2016-01-01;32;16172;Juillaguet;16082;Boisné-La Tude
+2016-01-01;32;16175;Jurignac;16175;Val des Vignes
+2016-01-01;32;16179;Lamérac;16224;Montmérac
+2016-01-01;32;16201;Mainfonds;16175;Val des Vignes
+2016-01-01;32;16224;Montchaude;16224;Montmérac
+2016-01-01;32;16257;Péreuil;16175;Val des Vignes
+2016-01-01;32;16262;Plaizac;16286;Rouillac
+2016-01-01;32;16322;Saint-Germain-de-Confolens;16106;Confolens
+2016-01-01;32;16371;Sonneville;16286;Rouillac
+2016-01-01;32;17040;La Benâte;17277;Essouvert
+2016-01-01;32;17238;Moings;17295;Réaux sur Trèfle
+2016-01-01;32;17277;Saint-Denis-du-Pin;17277;Essouvert
+2016-01-01;32;17295;Réaux;17295;Réaux sur Trèfle
+2016-01-01;32;17371;Saint-Maurice-de-Tavernole;17295;Réaux sur Trèfle
+2016-01-01;32;19123;Malemort-sur-Corrèze;19123;Malemort
+2016-01-01;32;19282;Venarsal;19123;Malemort
+2016-01-01;32;23149;Parsac;23149;Parsac-Rimondeix
+2016-01-01;32;23161;Rimondeix;23149;Parsac-Rimondeix
+2016-01-01;32;24013;Atur;24053;Boulazac Isle Manoire
+2016-01-01;32;24028;Beaumont-du-Périgord;24028;Beaumontois en Périgord
+2016-01-01;32;24035;Belvès;24035;Pays de Belvès
+2016-01-01;32;24053;Boulazac;24053;Boulazac Isle Manoire
+2016-01-01;32;24064;Brantôme;24064;Brantôme en Périgord
+2016-01-01;32;24118;Chenaud;24316;Parcoul-Chenaud
+2016-01-01;32;24142;Coux-et-Bigaroque;24142;Coux et Bigaroque-Mouzens
+2016-01-01;32;24219;Labouquerie;24028;Beaumontois en Périgord
+2016-01-01;32;24239;Ligueux;24540;Sorges et Ligueux en Périgord
+2016-01-01;32;24298;Mouzens;24142;Coux et Bigaroque-Mouzens
+2016-01-01;32;24310;Nojals-et-Clotte;24028;Beaumontois en Périgord
+2016-01-01;32;24316;Parcoul;24316;Parcoul-Chenaud
+2016-01-01;32;24343;Puymangou;24376;Saint Aulaye-Puymangou
+2016-01-01;32;24362;Sainte-Alvère;24362;Sainte-Alvère-Saint-Laurent Les Bâtons
+2016-01-01;32;24363;Saint-Amand-de-Belvès;24035;Pays de Belvès
+2016-01-01;32;24376;Saint-Aulaye;24376;Saint Aulaye-Puymangou
+2016-01-01;32;24430;Saint-Julien-de-Bourdeilles;24064;Brantôme en Périgord
+2016-01-01;32;24435;Saint-Laurent-des-Bâtons;24362;Sainte-Alvère-Saint-Laurent Les Bâtons
+2016-01-01;32;24439;Saint-Laurent-sur-Manoire;24053;Boulazac Isle Manoire
+2016-01-01;32;24497;Sainte-Sabine-Born;24028;Beaumontois en Périgord
+2016-01-01;32;24540;Sorges;24540;Sorges et Ligueux en Périgord
+2016-01-01;32;33018;Aubie-et-Espessas;33018;Val de Virvée
+2016-01-01;32;33371;Saint-Antoine;33018;Val de Virvée
+2016-01-01;32;33495;Salignac;33018;Val de Virvée
+2016-01-01;32;79013;Argenton-les-Vallées;79013;Argentonnay
+2016-01-01;32;79053;Le Breuil-sous-Argenton;79013;Argentonnay
+2016-01-01;32;79072;La Chapelle-Gaudin;79013;Argentonnay
+2016-01-01;32;79099;La Coudre;79013;Argentonnay
+2016-01-01;32;79113;Étusson;79280;Saint Maurice Étusson
+2016-01-01;32;79187;Moutiers-sous-Argenton;79013;Argentonnay
+2016-01-01;32;79280;Saint-Maurice-la-Fougereuse;79280;Saint Maurice Étusson
+2016-01-01;10;79321;Taizé;79321;Taizé-Maulais
+2016-01-01;32;79333;Ulcot;79013;Argentonnay
+2016-01-01;32;86245;Saint-Sauveur;86245;Senillé-Saint-Sauveur
+2016-01-01;32;86259;Senillé;86245;Senillé-Saint-Sauveur
+2016-01-01;32;87026;Bussière-Boffy;87097;Val d'Issoire
+2016-01-01;32;87097;Mézières-sur-Issoire;87097;Val d'Issoire
+2013-11-08;10;16294;Saint-Amant;16294;Saint-Amant-de-Montmoreau
+2013-11-08;10;17377;Saint-Ouen;17377;Saint-Ouen-la-Thène
+2013-11-08;10;40210;Onesse-et-Laharie;40210;Onesse-Laharie
+2013-01-01;32;79030;Beaussais;79030;Beaussais-Vitré
+2013-01-01;32;79242;Saint-Clémentin;79242;Voulmentin
+2013-01-01;32;79353;Vitré;79030;Beaussais-Vitré
+2013-01-01;32;79356;Voultegon;79242;Voulmentin
+2010-07-11;10;17384;Saint-Pierre-de-l'Île;17384;Saint-Pierre-de-l'Isle
+2009-06-25;10;24095;Chaleix;24095;Chalais
+2007-08-15;10;19026;Billac;19026;Bilhac
+2006-09-01;31;79013;Argenton-Château;79013;Argenton-les-Vallées
+2006-09-01;31;79037;Boësse;79013;Argenton-les-Vallées
+2006-09-01;31;79305;Sanzay;79013;Argenton-les-Vallées
+2006-07-09;10;40145;Larrivière;40145;Larrivière-Saint-Savin
+2006-07-09;10;64479;Saint-Girons;64479;Saint-Girons-en-Béarn

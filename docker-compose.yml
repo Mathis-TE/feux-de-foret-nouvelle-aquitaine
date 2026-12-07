@@ -1,0 +1,38 @@
+# Entrepôt feux de forêt : PostgreSQL + environnement Python (pipeline et notebooks).
+# Mode d'emploi : section « Lancer avec Docker » du README.
+# PGUSER / PGPASSWORD / PGDATABASE sont lus dans .env (sinon valeurs par défaut).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-feux}
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-postgres}
+    ports:
+      - "127.0.0.1:${PG_PORT_HOTE:-5432}:5432"   # accessible depuis ta machine (Power BI, DBeaver)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  python:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${PGDATABASE:-feux}
+      PGUSER: ${PGUSER:-postgres}
+      PGPASSWORD: ${PGPASSWORD:-postgres}
+    ports:
+      - "127.0.0.1:8888:8888"                     # JupyterLab
+    volumes:
+      - .:/app                                    # le dépôt (code + data) est partagé avec le conteneur
+
+volumes:
+  pgdata:

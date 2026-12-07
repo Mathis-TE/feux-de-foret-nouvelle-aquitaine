@@ -1,0 +1,8 @@
+# Pipeline
+psycopg[binary]>=3.1
+pandas>=2.0
+requests>=2.31
+# Notebooks
+numpy>=1.26
+matplotlib>=3.8
+jupyterlab>=4.0
