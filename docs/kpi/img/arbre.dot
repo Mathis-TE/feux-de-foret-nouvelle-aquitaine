@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=TB; nodesep=0.25; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#ffffff"];
+  edge [color="#555555"];
+  D [label="KPI DE DÉCISION · Couverture des départs par le dispositif (C)\npart des départs de la saison survenus un jour où le dispositif était déclenché sur leur commune\nC = p × c_z + (1 − p) × c_h   (exact)", fillcolor="#f4c7a1", penwidth=2];
+  P1 [label="P1 · Part des départs\ndans la zone prioritaire (p)\nLevier : choix de la zone", fillcolor="#fde6c8"];
+  P2 [label="P2 · Couverture temporelle\ndans la zone (c_z)\npart des départs un jour ≥ seuil zone\nLevier : seuil zone", fillcolor="#fde6c8"];
+  P3 [label="P3 · Couverture temporelle\nhors zone (c_h)\npart des départs un jour ≥ seuil hors zone\nLevier : seuil hors zone", fillcolor="#fde6c8"];
+  X [label="Jours de danger annoncés ≥ seuil\nContexte et dénominateur du coût\nSource : Météo des forêts. Suivi, pas piloté.", style="rounded,dashed"];
+  F [label="À CÔTÉ DE L'ARBRE · Jours déclenchés sans départ\n(fausses alertes) et jours-dispositif consommés\nInséparable de C (couple rappel / fausses alertes)", fillcolor="#eef3f8", style="rounded,filled,dashed"];
+  O1 [label="Densité de départs\npar commune (/100 km²)"]; O2 [label="Départs par commune\net par an (BDIFF)"];
+  O3 [label="Départs par niveau\nannoncé la veille"]; O4 [label="Jours par niveau annoncé\n(Météo des forêts)"];
+  D -> P1; D -> P2; D -> P3;
+  P1 -> O1; P1 -> O2; P2 -> O3; P3 -> O3; P2 -> O4 [style=dashed]; P3 -> O4 [style=dashed];
+  X -> P2 [style=dashed]; X -> P3 [style=dashed];
+  {rank=same; D; F}
+  D -> F [style=dotted, arrowhead=none];
+}
