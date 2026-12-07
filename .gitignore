@@ -8,3 +8,7 @@ __pycache__/
 # Ancien entrepôt DuckDB (remplacé par PostgreSQL)
 warehouse/
 *.duckdb
+
+# Power BI (projet .pbip) : cache local non versionné
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json

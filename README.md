@@ -70,6 +70,8 @@ Le pipeline s'arrête en erreur si un test bloquant échoue.
 | [docs/journal-decisions.md](docs/journal-decisions.md) | Journal des décisions |
 | [docs/reponses-questions.md](docs/reponses-questions.md) | Réponses aux questions (hors machine learning) |
 | [docs/resultats-requetes.md](docs/resultats-requetes.md) | Résultats bruts des requêtes (généré) |
+| [nouvelle_aquitaine.ipynb](nouvelle_aquitaine.ipynb) | Partie 1 : statistiques descriptives des données brutes ; partie 2 : réponses aux questions depuis PostgreSQL |
+| [docs/powerbi/guide-rapport-powerbi.md](docs/powerbi/guide-rapport-powerbi.md) | Construction du rapport Power BI (KPI) à partir du schéma `bi` |
 
 ## Bases de Git / GitHub
 
