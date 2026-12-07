@@ -159,6 +159,8 @@ def main():
         executer_fichier(con, "gold_schema.sql")
         executer_fichier(con, "gold_alimentation.sql")
         executer_fichier(con, "tests.sql")
+        print("== BI (vues Power BI)")
+        executer_fichier(con, "kpi_powerbi.sql")
         con.commit()
 
         print("\n== Contrôles qualité (silver.controles_qualite)")
