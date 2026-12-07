@@ -150,9 +150,9 @@ part_zone AS (
     SELECT sum(surface_ha) FILTER (WHERE en_zone) / sum(surface_ha) AS part_surface FROM bi.zone_prioritaire
 ),
 option AS (
-    SELECT * FROM (VALUES ('A', 'A. « Élevé » partout', 3, 3),
-                          ('B', 'B. « Modéré » partout', 2, 2),
-                          ('C', 'C. « Modéré » en zone, « élevé » ailleurs', 2, 3)) AS o(code, libelle, seuil_zone, seuil_hors_zone)
+    SELECT * FROM (VALUES ('A', 'A. Renfort seulement si danger « élevé » ou plus', 3, 3),
+                          ('B', 'B. Renfort dès le danger « modéré »', 2, 2),
+                          ('C', 'C. Dès « modéré » en communes prioritaires, dès « élevé » ailleurs', 2, 3)) AS o(code, libelle, seuil_zone, seuil_hors_zone)
 ),
 jour_option AS (
     SELECT o.code, j.saison, j.date_id, j.niveau >= o.seuil_zone AS declenche_zone,
