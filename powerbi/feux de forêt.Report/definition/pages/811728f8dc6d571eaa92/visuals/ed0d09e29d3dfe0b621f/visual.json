@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ed0d09e29d3dfe0b621f",
+  "position": {
+    "x": 860,
+    "y": 383,
+    "z": 7000,
+    "height": 283,
+    "width": 400,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Ce que les données ne permettent pas de dire",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#c0582f"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Combien de temps un feu met à être éteint : la base nationale des feux donne l'heure de l'alerte, mais pas l'heure à laquelle le feu est maîtrisé ou éteint.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#6b6b6b"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Si plus de pompiers éteignent plus vite : le nombre de pompiers engagés sur chaque feu n'est pas publié ; on ne connaît que des totaux par année et par département.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#6b6b6b"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ce qu'on peut montrer à la place : la surface brûlée, qui dit jusqu'où le feu est allé, et la pluie des jours précédents (graphique à gauche).",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#6b6b6b"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

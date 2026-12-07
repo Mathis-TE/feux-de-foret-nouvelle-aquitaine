@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Combien de feux, quelle surface brûlée, à quelle période de l'année, et ce que font et dépensent les pompiers de Gironde (SDIS 33).",
+                    "value": "Combien de feux, quelle surface brûlée, à quelle période de l'année, et ce que font et dépensent les pompiers de Gironde (SDIS 33). Tous les graphiques par année couvrent 2006-2025, la période étudiée : une courbe commence plus tard quand la source n'existe pas avant.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#6B6B6B"

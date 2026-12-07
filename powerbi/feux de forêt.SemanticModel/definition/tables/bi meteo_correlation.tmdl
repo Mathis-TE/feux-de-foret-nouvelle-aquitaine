@@ -1,0 +1,49 @@
+table 'bi meteo_correlation'
+	lineageTag: 4b105133-fbdc-425f-8836-1c0f3909b9cf
+
+	measure 'Force du lien' = SUM('bi meteo_correlation'[force_du_lien])
+		formatString: 0.00
+		displayFolder: Météo et feux
+		lineageTag: 0c78061f-6ca2-4c75-905b-ffc43212e6f2
+
+	column variable
+		dataType: string
+		lineageTag: ab42ba0b-3dc4-41f1-9590-62a2df734405
+		summarizeBy: none
+		sourceColumn: variable
+
+		annotation SummarizationSetBy = Automatic
+
+	column correlation
+		dataType: double
+		lineageTag: a6a31783-d07f-47cb-bb2e-3cc1ae69ccef
+		summarizeBy: none
+		sourceColumn: correlation
+
+		annotation SummarizationSetBy = Automatic
+
+	column force_du_lien
+		dataType: double
+		lineageTag: 80b38c0f-3f4e-4a3d-b61e-f0a3b04cb99e
+		summarizeBy: none
+		sourceColumn: force_du_lien
+
+		annotation SummarizationSetBy = Automatic
+
+	column sens
+		dataType: string
+		lineageTag: e08be501-bcd4-4595-8e89-b7f96ddd73fe
+		summarizeBy: none
+		sourceColumn: sens
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi meteo_correlation' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_meteo_correlation = Source{[Schema="bi",Item="meteo_correlation"]}[Data]
+				in
+				    bi_meteo_correlation
+

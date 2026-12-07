@@ -1,0 +1,171 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e1679d8e153b802da137",
+  "position": {
+    "x": 430,
+    "y": 383,
+    "z": 6000,
+    "height": 283,
+    "width": 420,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi pluie_taille"
+                    }
+                  },
+                  "Property": "pluie_7_jours"
+                }
+              },
+              "queryRef": "bi pluie_taille.pluie_7_jours",
+              "nativeQueryRef": "Pluie des 7 jours avant le feu",
+              "active": true,
+              "displayName": "Pluie des 7 jours avant le feu"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi pluie_taille"
+                    }
+                  },
+                  "Property": "Part des feux de plus de 1 ha"
+                }
+              },
+              "queryRef": "bi pluie_taille.Part des feux de plus de 1 ha",
+              "nativeQueryRef": "Feux de plus de 1 ha (%)",
+              "displayName": "Feux de plus de 1 ha (%)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A78D6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Après une semaine sèche, les feux deviennent plus souvent grands'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Part des feux de plus de 1 ha selon la pluie des 7 jours avant (Nouvelle-Aquitaine)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "762c3cafc83acf3c6048",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi pluie_taille"
+              }
+            },
+            "Property": "pluie_7_jours"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a9450c9cd7c3acbed868",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi pluie_taille"
+              }
+            },
+            "Property": "Part des feux de plus de 1 ha"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

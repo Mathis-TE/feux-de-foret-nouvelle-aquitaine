@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6bd7d5083027f0b2ae2c",
+  "position": {
+    "x": 20,
+    "y": 672,
+    "z": 2000,
+    "height": 46,
+    "width": 1240,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Attention : un lien n'est pas une cause. Un jour chaud et sec ne provoque pas un feu ; il rend plus probable qu'une étincelle ou une imprudence devienne un feu. Données : météo Open-Meteo, feux BDIFF, danger annoncé Météo des forêts. 12 départements de Nouvelle-Aquitaine, chaque jour de 2006 à 2025 (danger annoncé : étés 2024 et 2025 seulement). Les grands feux (2022) ne sont pas analysés ici : une seule année pèse presque toute la surface brûlée.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#6b6b6b"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

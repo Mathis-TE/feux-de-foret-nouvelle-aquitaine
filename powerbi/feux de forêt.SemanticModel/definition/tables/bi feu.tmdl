@@ -31,6 +31,16 @@ table 'bi feu'
 		displayFolder: Feux
 		lineageTag: 244f4045-f9b8-4400-a590-f9c737b4f7ec
 
+	measure 'Part des feux (cause)' = DIVIDE([Départs], CALCULATE([Départs], REMOVEFILTERS('bi feu'[Cause du feu], 'bi feu'[Ordre cause], 'bi feu'[Origine])))
+		formatString: 0.0 %
+		displayFolder: Causes et taille
+		lineageTag: d2c15c27-11b8-426b-8fd5-6c209dbd71aa
+
+	measure 'Part de la surface (cause)' = DIVIDE([Surface brûlée (ha)], CALCULATE([Surface brûlée (ha)], REMOVEFILTERS('bi feu'[Cause du feu], 'bi feu'[Ordre cause], 'bi feu'[Origine])))
+		formatString: 0.0 %
+		displayFolder: Causes et taille
+		lineageTag: f446664d-98d0-4f91-9a99-adc67c30114d
+
 	column incendie_id
 		dataType: string
 		lineageTag: 3fe34a41-3ab3-422a-a79d-99ae75949fec
@@ -234,6 +244,28 @@ table 'bi feu'
 		lineageTag: a92e74ad-aafe-4a3a-b886-6efa7e94c2df
 		summarizeBy: none
 		sourceColumn: dans_fenetre_publication
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cause du feu' = SWITCH('bi feu'[cause], "Accidentelle", "Accident", "Involontaire (particulier)", "Imprudence d'un particulier", "Involontaire (travaux)", "Travaux (agricoles, forestiers...)", "Malveillance", "Acte volontaire (malveillance)", "Naturelle", "Naturelle (foudre)", "Cause inconnue")
+		dataType: string
+		lineageTag: 37b9616b-c850-401c-bd3a-4080a455f323
+		summarizeBy: none
+		sortByColumn: 'Ordre cause'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordre cause' = SWITCH('bi feu'[cause], "Malveillance", 1, "Accidentelle", 2, "Involontaire (particulier)", 3, "Involontaire (travaux)", 4, "Naturelle", 5, 6)
+		dataType: int64
+		lineageTag: d1445280-fffe-48ef-81fb-3d54f5cefc52
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origine = SWITCH('bi feu'[famille_cause], "Humaine", "Humaine (volontaire ou accident)", "Naturelle", "Naturelle (foudre)", "Inconnue")
+		dataType: string
+		lineageTag: c938c8e3-5862-41c4-b063-fac432c58e97
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
