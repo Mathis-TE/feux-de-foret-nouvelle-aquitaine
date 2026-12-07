@@ -2,12 +2,45 @@
 -- Alimentation de la couche GOLD à partir de SILVER (PostgreSQL)
 -- =====================================================================
 
+-- ------------------------------- periode -----------------------------
+-- Bornes calculées à partir des données (aucune année écrite en dur) : quand une source
+-- reçoit une nouvelle année, le calendrier, la table ML et les vues Power BI suivent.
+--   calendrier       : du 1er janvier de la première date au 31 décembre de la dernière, toutes sources ;
+--   BDIFF            : premières et dernières années de feux (années civiles complètes supposées) ;
+--   ML               : jours couverts à la fois par la BDIFF et par la météo Open-Meteo ;
+--   saisons comparables : années où existent à la fois la Météo des forêts (J+1) et la BDIFF.
+CREATE TABLE gold.periode AS
+WITH b AS (
+    SELECT (SELECT min(date_alerte)::date FROM silver.incendie) AS bdiff_min,
+           (SELECT max(date_alerte)::date FROM silver.incendie) AS bdiff_max,
+           (SELECT min(date) FROM silver.meteo_jour) AS meteo_min,
+           (SELECT max(date) FROM silver.meteo_jour) AS meteo_max,
+           (SELECT min(date_cible) FROM silver.danger_mdf WHERE echeance_j = 1) AS mdf_min,
+           (SELECT max(date_cible) FROM silver.danger_mdf WHERE echeance_j = 1) AS mdf_max,
+           (SELECT min(least(date_cible, date_emission)) FROM silver.danger_mdf) AS mdf_toutes_min,
+           (SELECT max(greatest(date_cible, date_emission)) FROM silver.danger_mdf) AS mdf_toutes_max,
+           (SELECT min(date) FROM silver.detection) AS firms_min,
+           (SELECT max(date) FROM silver.detection) AS firms_max
+)
+SELECT date_trunc('year', least(bdiff_min, meteo_min, mdf_toutes_min, firms_min))::date AS date_debut_calendrier,
+       (date_trunc('year', greatest(bdiff_max, meteo_max, mdf_toutes_max, firms_max)) + INTERVAL '1 year - 1 day')::date
+           AS date_fin_calendrier,
+       extract(year FROM bdiff_min)::int AS annee_debut_bdiff,
+       extract(year FROM bdiff_max)::int AS annee_fin_bdiff,
+       greatest(date_trunc('year', bdiff_min)::date, meteo_min) AS date_debut_ml,
+       least((date_trunc('year', bdiff_max) + INTERVAL '1 year - 1 day')::date, meteo_max) AS date_fin_ml,
+       greatest(extract(year FROM mdf_min), extract(year FROM bdiff_min))::int AS annee_debut_comparable,
+       least(extract(year FROM mdf_max), extract(year FROM bdiff_max))::int AS annee_fin_comparable
+FROM b;
+
 -- ------------------------------- dim_date ----------------------------
 INSERT INTO gold.dim_date
 SELECT to_char(d, 'YYYYMMDD')::int, d, extract(year FROM d), extract(month FROM d), extract(day FROM d),
        extract(isodow FROM d), extract(doy FROM d), extract(isodow FROM d) >= 6,
        extract(month FROM d) BETWEEN 6 AND 9
-FROM generate_series(DATE '2006-01-01', DATE '2026-12-31', INTERVAL '1 day') AS g(t), LATERAL (SELECT t::date AS d) x;
+FROM gold.periode p,
+     generate_series(p.date_debut_calendrier, p.date_fin_calendrier, INTERVAL '1 day') AS g(t),
+     LATERAL (SELECT t::date AS d) x;
 
 -- --------------------------- dim_departement -------------------------
 -- Libellé : Météo des forêts, à défaut comptes des SDIS, à défaut interventions.
@@ -91,8 +124,7 @@ CROSS JOIN LATERAL (
 -- -------------------------- fait_prevision_danger --------------------------
 INSERT INTO gold.fait_prevision_danger
 SELECT to_char(date_cible, 'YYYYMMDD')::int, code_dep, echeance_j, to_char(date_emission, 'YYYYMMDD')::int, niveau
-FROM silver.danger_mdf
-WHERE date_cible <= DATE '2026-12-31';
+FROM silver.danger_mdf;
 
 -- ----------------------------- fait_meteo_jour -----------------------------
 INSERT INTO gold.fait_meteo_jour
@@ -112,8 +144,7 @@ SELECT d.detection_id, to_char(d.date, 'YYYYMMDD')::int, d.heure_utc, cv.commune
            AND dd.date BETWEEN d.date - 1 AND d.date + 1
          ORDER BY f.surface_parcourue_ha DESC LIMIT 1)
 FROM silver.detection d
-LEFT JOIN gold.dim_commune cv ON cv.code_insee = d.code_insee AND cv.est_courante
-WHERE d.date BETWEEN DATE '2006-01-01' AND DATE '2026-12-31';
+LEFT JOIN gold.dim_commune cv ON cv.code_insee = d.code_insee AND cv.est_courante;
 
 -- ---------------------------- fait_activite_sdis ----------------------------
 INSERT INTO gold.fait_activite_sdis
@@ -128,7 +159,8 @@ FROM silver.sdis_finances f JOIN gold.dim_agregat_financier a ON a.libelle = f.a
 GROUP BY f.annee, f.code_dep, a.agregat_id;
 
 -- ------------------------ Table de features ML ------------------------
--- Une ligne = un département de Nouvelle-Aquitaine x un jour (2006-2025), jours sans feu compris.
+-- Une ligne = un département de Nouvelle-Aquitaine x un jour (gold.periode : jours couverts par la BDIFF
+-- et la météo, 2006-2025 aujourd'hui), jours sans feu compris.
 -- Mêmes variables que le tableau `modele` du notebook.
 CREATE TABLE gold.ml_departement_jour AS
 WITH feux AS (
@@ -139,7 +171,8 @@ grille AS (
     SELECT d.*, dep.code_dep
     FROM gold.dim_date d
     CROSS JOIN (SELECT code_dep FROM gold.dim_departement WHERE est_nouvelle_aquitaine) dep
-    WHERE d.date BETWEEN DATE '2006-01-01' AND DATE '2025-12-31'
+    CROSS JOIN gold.periode p
+    WHERE d.date BETWEEN p.date_debut_ml AND p.date_fin_ml
 ),
 base AS (
     SELECT g.date_id, g.code_dep, m.tmax_c, m.tmoy_c, m.pluie_mm, m.vent_max_kmh, m.rafale_max_kmh,
