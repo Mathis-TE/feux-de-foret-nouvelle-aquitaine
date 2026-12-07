@@ -9,7 +9,7 @@ services:
       POSTGRES_USER: ${PGUSER:-postgres}
       POSTGRES_PASSWORD: ${PGPASSWORD:-postgres}
     ports:
-      - "127.0.0.1:${PG_PORT_HOTE:-5432}:5432"   # accessible depuis ta machine (Power BI, DBeaver)
+      - "127.0.0.1:${PG_PORT_HOTE:-5433}:5432"   # localhost:5433 sur ta machine (Power BI, DBeaver)
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
