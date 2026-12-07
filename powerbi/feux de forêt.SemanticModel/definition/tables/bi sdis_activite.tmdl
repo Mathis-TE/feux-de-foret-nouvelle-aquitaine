@@ -1,0 +1,81 @@
+table 'bi sdis_activite'
+	lineageTag: 702fe002-48ef-437d-aa60-a6aefddb606d
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: f2bcf30f-5efb-471e-8032-1bf5c2205240
+		summarizeBy: sum
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_dep
+		dataType: string
+		lineageTag: dbc51e4e-df48-425f-8f13-16a2930b393a
+		summarizeBy: none
+		sourceColumn: code_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column departement
+		dataType: string
+		lineageTag: 806ae25e-a1d2-4bc0-ad1d-aa540ea7d71c
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_nouvelle_aquitaine
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5fc0d86d-c031-4471-8689-216e77a23dc5
+		summarizeBy: none
+		sourceColumn: est_nouvelle_aquitaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column service
+		dataType: string
+		lineageTag: b686ac33-88ac-49f4-9b75-8c5f5e1a9334
+		summarizeBy: none
+		sourceColumn: service
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_interventions
+		dataType: int64
+		formatString: 0
+		lineageTag: 111b172e-2543-4b2e-bf98-651f1ab88314
+		summarizeBy: sum
+		sourceColumn: nb_interventions
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_incendies
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d6ab8f5-7c2f-471b-a700-a3c87cb8ae6c
+		summarizeBy: sum
+		sourceColumn: nb_incendies
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux_vegetation
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f758c92-edb9-47a8-915f-f182f7d81be8
+		summarizeBy: sum
+		sourceColumn: nb_feux_vegetation
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi sdis_activite' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_sdis_activite = Source{[Schema="bi",Item="sdis_activite"]}[Data]
+				in
+				    bi_sdis_activite
+

@@ -1,0 +1,29 @@
+relationship 80459898-d877-4377-8492-506b145e2db6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi feu'.date
+	toColumn: LocalDateTable_6ec89acb-70f0-459e-b01c-cdbaa29e29ca.Date
+
+relationship c87f8fb5-6e19-4e29-bbb0-1018e5629c5e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi detection'.date
+	toColumn: LocalDateTable_ad25436b-a6c4-48ea-9ada-61d4e7410ab2.Date
+
+relationship 2805134e-1a85-4bb8-8d20-638ec1fa7b7f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi jour_departement'.date
+	toColumn: LocalDateTable_29d3fdf0-4673-4c1f-95c1-83fe9784e781.Date
+
+relationship AutoDetected_9f400d9c-c91d-4372-ad66-ce4f37b975d0
+	fromColumn: 'bi detection'.code_insee_actuel
+	toColumn: 'bi commune'.code_insee_actuel
+
+relationship AutoDetected_e56e6a63-bb5b-4f49-a4ab-9ae28c3cc0a4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'bi zone_prioritaire'.code_insee_actuel
+	toColumn: 'bi commune'.code_insee_actuel
+
+relationship AutoDetected_da9dca6a-ce47-45d3-a4da-e84fb1f326f8
+	fromColumn: 'bi kpi_seuil'.departs_couverts
+	toColumn: 'bi kpi_options'.departs_couverts
+
