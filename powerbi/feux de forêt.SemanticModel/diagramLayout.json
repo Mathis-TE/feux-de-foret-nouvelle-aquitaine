@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.1847511806298,
+            "y": -30.662496316217442
+          },
+          "nodeIndex": "bi commune",
+          "nodeLineageTag": "9604df9a-cf57-4a0e-b282-06fa41bdf116",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.36163941535983,
+            "y": -19.337503683782529
+          },
+          "nodeIndex": "bi detection",
+          "nodeLineageTag": "c6985173-4247-4a0a-bc62-a0b9f0817d4c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.3616394153596,
+            "y": 25
+          },
+          "nodeIndex": "bi feu",
+          "nodeLineageTag": "dc1c1735-cea5-4b7b-a903-09fe94d816da",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704.3616394153596,
+            "y": 25
+          },
+          "nodeIndex": "bi jour_departement",
+          "nodeLineageTag": "a0e11cc9-9ba6-4015-9338-dabbbc573f28",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1186.3616394153596,
+            "y": -25
+          },
+          "nodeIndex": "bi kpi_options",
+          "nodeLineageTag": "3c95a64f-80e1-46e6-a5eb-4a7aa725c2d0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.36163941535972,
+            "y": -25
+          },
+          "nodeIndex": "bi kpi_seuil",
+          "nodeLineageTag": "3f433cd7-75f8-4e5e-b37a-143ae8787ce9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.3616394153596,
+            "y": 39
+          },
+          "nodeIndex": "bi sdis_activite",
+          "nodeLineageTag": "702fe002-48ef-437d-aa60-a6aefddb606d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272.3616394153596,
+            "y": 39
+          },
+          "nodeIndex": "bi sdis_finances",
+          "nodeLineageTag": "9fd784f1-f787-4591-a82c-795ad78cdc43",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -13.597387138874737
+          },
+          "nodeIndex": "bi zone_prioritaire",
+          "nodeLineageTag": "1a1b992e-8290-47ba-a6a2-0dc4e7738377",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556.3616394153596,
+            "y": 87
+          },
+          "nodeIndex": "gold v_tests",
+          "nodeLineageTag": "36ab31ff-3cef-4940-9a95-a6be02a82082",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

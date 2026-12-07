@@ -1,0 +1,125 @@
+table 'bi kpi_options'
+	lineageTag: 3c95a64f-80e1-46e6-a5eb-4a7aa725c2d0
+
+	column option
+		dataType: string
+		lineageTag: 3cf991ba-022b-4c53-aa5a-1dcc06f9713f
+		summarizeBy: none
+		sourceColumn: option
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle
+		dataType: string
+		lineageTag: 1c9a0d04-19b2-4b7d-88f7-8621f688c561
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column saison
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ce2ed76-4fda-4683-9c7e-37d1cd417ec7
+		summarizeBy: none
+		sourceColumn: saison
+
+		annotation SummarizationSetBy = Automatic
+
+	column departs_fenetre
+		dataType: double
+		lineageTag: 6e695464-7e3a-4350-93c6-e2c08e2c5c23
+		summarizeBy: none
+		sourceColumn: departs_fenetre
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column departs_zone
+		dataType: double
+		lineageTag: a7b6cea7-e66c-4135-a641-bafdac874074
+		summarizeBy: none
+		sourceColumn: departs_zone
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column departs_couverts
+		dataType: double
+		lineageTag: b8f0a51c-56cd-4db8-a9dc-194b73c42db0
+		summarizeBy: none
+		sourceColumn: departs_couverts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column departs_couverts_zone
+		dataType: double
+		lineageTag: 24917ee2-e048-440e-8f46-6731f16f58e1
+		summarizeBy: none
+		sourceColumn: departs_couverts_zone
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column departs_couverts_hors_zone
+		dataType: double
+		lineageTag: 8d6c89de-c737-4edc-9744-52ed59a5e318
+		summarizeBy: none
+		sourceColumn: departs_couverts_hors_zone
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jours_dispositif_equivalents
+		dataType: double
+		lineageTag: 63ee5ca2-ff90-4f7e-b468-82a60db5d659
+		summarizeBy: none
+		sourceColumn: jours_dispositif_equivalents
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jours_declenches_sans_depart
+		dataType: int64
+		formatString: 0
+		lineageTag: 28641aa8-4800-4612-80b6-349e8883709d
+		summarizeBy: none
+		sourceColumn: jours_declenches_sans_depart
+
+		annotation SummarizationSetBy = Automatic
+
+	column jours_declenches
+		dataType: int64
+		formatString: 0
+		lineageTag: f464bbed-383d-4f6d-9eb6-3c5e9c60259b
+		summarizeBy: none
+		sourceColumn: jours_declenches
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_surface_zone
+		dataType: double
+		lineageTag: 62588620-effa-4448-9c6d-caf5f611236d
+		summarizeBy: none
+		sourceColumn: part_surface_zone
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'bi kpi_options' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_kpi_options = Source{[Schema="bi",Item="kpi_options"]}[Data]
+				in
+				    bi_kpi_options
+

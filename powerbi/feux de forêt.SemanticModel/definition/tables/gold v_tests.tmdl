@@ -1,0 +1,45 @@
+table 'gold v_tests'
+	lineageTag: 36ab31ff-3cef-4940-9a95-a6be02a82082
+
+	column test
+		dataType: string
+		lineageTag: ba8baed3-ea20-46da-9e04-d5abf472dc00
+		summarizeBy: none
+		sourceColumn: test
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 5abdf791-8198-4d1e-b742-04975182a81c
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_defauts
+		dataType: int64
+		formatString: 0
+		lineageTag: 49be41df-69d0-4877-b739-19e30d73c5b6
+		summarizeBy: sum
+		sourceColumn: nb_defauts
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: 2bb58030-2ea6-46ad-aaf4-edae1e9ee3d0
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold v_tests' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    gold_v_tests = Source{[Schema="gold",Item="v_tests"]}[Data]
+				in
+				    gold_v_tests
+

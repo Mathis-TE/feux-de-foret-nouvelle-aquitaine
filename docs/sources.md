@@ -67,7 +67,7 @@ python pipeline/telecharger_sources.py --forcer mdf          # retélécharger u
   - `data/brut/meteo_des_forets/<id>.csv.gz` : archives brutes, une par ressource du jeu de données ;
   - `data/meteo_foret_france.csv` : toutes les saisons, France entière, pour la question 4 ;
   - `data/meteo_foret_na.csv` : extrait Nouvelle-Aquitaine. Colonnes : `date` (date d'émission), `num_dep`, `niveau_j1`, `niveau_j2`, `nom_dep`.
-- **Couverture :** depuis le 3 juin 2024, de juin à septembre. **Seule 2024 est en local pour l'instant.**
+- **Couverture :** trois saisons en local : du 03/06 au 30/09/2024, du 03/06 au 30/09/2025, et du 28/05 au 05/10/2026. Fiche détaillée : `docs/sources/fiche-meteo-des-forets.md`.
 - **Grain :** un département × un jour d'émission, avec les niveaux 1 à 4 pour J+1 et J+2.
 - **Pourquoi elle est essentielle :** c'est l'indice dont la commande demande d'évaluer le seuil (questions 2 et 3). Aucune autre source ne la remplace.
 - **Piège :** la date est celle de l'**émission**. `niveau_j1` vaut pour le lendemain. Le décalage est appliqué dans le notebook comme dans l'entrepôt.

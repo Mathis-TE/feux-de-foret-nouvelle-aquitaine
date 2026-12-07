@@ -1,0 +1,101 @@
+table 'bi kpi_seuil'
+	lineageTag: 3f433cd7-75f8-4e5e-b37a-143ae8787ce9
+
+	column code_dep
+		dataType: string
+		lineageTag: a60efd01-7039-4a42-a51c-73f4bdefc354
+		summarizeBy: none
+		sourceColumn: code_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column departement
+		dataType: string
+		lineageTag: f091ea5f-65f0-43c8-9b7a-bb47c6521e8f
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column saison
+		dataType: int64
+		formatString: 0
+		lineageTag: b8f6dfdd-02a1-4adb-aa22-ab2073ce204e
+		summarizeBy: sum
+		sourceColumn: saison
+
+		annotation SummarizationSetBy = Automatic
+
+	column seuil
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fe08551-fff4-4272-a701-49f053dca9d2
+		summarizeBy: sum
+		sourceColumn: seuil
+
+		annotation SummarizationSetBy = Automatic
+
+	column seuil_libelle
+		dataType: string
+		lineageTag: df294e0f-d1d9-429d-8d50-b7b0abcec327
+		summarizeBy: none
+		sourceColumn: seuil_libelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column jours_publies
+		dataType: int64
+		formatString: 0
+		lineageTag: 49282827-ce07-4ac7-8b9c-1978426611da
+		summarizeBy: sum
+		sourceColumn: jours_publies
+
+		annotation SummarizationSetBy = Automatic
+
+	column jours_dispositif
+		dataType: int64
+		formatString: 0
+		lineageTag: 07a47d94-7b77-4154-8e42-a5b7bc87e12f
+		summarizeBy: sum
+		sourceColumn: jours_dispositif
+
+		annotation SummarizationSetBy = Automatic
+
+	column jours_dispositif_sans_depart
+		dataType: int64
+		formatString: 0
+		lineageTag: 512f0451-1599-4e79-a03c-d40470060271
+		summarizeBy: sum
+		sourceColumn: jours_dispositif_sans_depart
+
+		annotation SummarizationSetBy = Automatic
+
+	column departs_fenetre
+		dataType: double
+		lineageTag: 952e05b4-16c1-4dbe-99a9-a1a76fcc3bf3
+		summarizeBy: sum
+		sourceColumn: departs_fenetre
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column departs_couverts
+		dataType: double
+		lineageTag: 3b335c40-68de-4c39-840b-be3831110a81
+		summarizeBy: none
+		sourceColumn: departs_couverts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'bi kpi_seuil' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_kpi_seuil = Source{[Schema="bi",Item="kpi_seuil"]}[Data]
+				in
+				    bi_kpi_seuil
+

@@ -1,0 +1,66 @@
+table 'bi zone_prioritaire'
+	lineageTag: 1a1b992e-8290-47ba-a6a2-0dc4e7738377
+
+	column code_insee_actuel
+		dataType: string
+		lineageTag: b2e85497-ca18-4353-ae8a-de5da9ede5f3
+		summarizeBy: none
+		sourceColumn: code_insee_actuel
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom
+		dataType: string
+		lineageTag: b175d751-5a45-43d9-a4ee-3b7e79fee406
+		summarizeBy: none
+		sourceColumn: nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_ha
+		dataType: double
+		lineageTag: 93755550-bc5a-4389-a377-2b3a4c0d5ac0
+		summarizeBy: sum
+		sourceColumn: surface_ha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column departs_2006_2020
+		dataType: int64
+		formatString: 0
+		lineageTag: a058cadf-21cf-4923-b47e-8b11c169824b
+		summarizeBy: sum
+		sourceColumn: departs_2006_2020
+
+		annotation SummarizationSetBy = Automatic
+
+	column densite_pour_1000_ha
+		dataType: double
+		lineageTag: f9d6ec8d-3119-4c16-9386-5e2951ae6fa4
+		summarizeBy: sum
+		sourceColumn: densite_pour_1000_ha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column en_zone
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d82d69ea-ae51-492a-bd63-15b25aa2d7cb
+		summarizeBy: none
+		sourceColumn: en_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi zone_prioritaire' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_zone_prioritaire = Source{[Schema="bi",Item="zone_prioritaire"]}[Data]
+				in
+				    bi_zone_prioritaire
+

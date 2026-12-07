@@ -1,0 +1,82 @@
+table 'bi sdis_finances'
+	lineageTag: 9fd784f1-f787-4591-a82c-795ad78cdc43
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: f678c3f6-2afe-46f3-b8ab-1caeca38ab5f
+		summarizeBy: sum
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_dep
+		dataType: string
+		lineageTag: f000d0d1-087f-4117-8334-df1b498e9b2f
+		summarizeBy: none
+		sourceColumn: code_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column departement
+		dataType: string
+		lineageTag: 1f0d18f4-f0cd-4a51-8305-5a31bb3f48bb
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_nouvelle_aquitaine
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 74959b0f-c3e9-4d06-b1f6-9283ba8b5777
+		summarizeBy: none
+		sourceColumn: est_nouvelle_aquitaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column agregat
+		dataType: string
+		lineageTag: 27897a81-221e-4a95-93b9-27afdbc3af0c
+		summarizeBy: none
+		sourceColumn: agregat
+
+		annotation SummarizationSetBy = Automatic
+
+	column famille
+		dataType: string
+		lineageTag: e996cede-66d0-4f5a-8afd-b8a03e083745
+		summarizeBy: none
+		sourceColumn: famille
+
+		annotation SummarizationSetBy = Automatic
+
+	column montant_eur
+		dataType: double
+		lineageTag: 72f26074-c9b4-421a-821f-7638d0c608df
+		summarizeBy: sum
+		sourceColumn: montant_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column montant_eur_par_hab
+		dataType: double
+		lineageTag: f4bef45e-30ab-4945-867a-9768f87852d5
+		summarizeBy: sum
+		sourceColumn: montant_eur_par_hab
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'bi sdis_finances' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_sdis_finances = Source{[Schema="bi",Item="sdis_finances"]}[Data]
+				in
+				    bi_sdis_finances
+
