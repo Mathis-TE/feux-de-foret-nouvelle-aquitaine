@@ -1,0 +1,217 @@
+table 'bi feu'
+	lineageTag: dc1c1735-cea5-4b7b-a903-09fe94d816da
+
+	column incendie_id
+		dataType: string
+		lineageTag: 3fe34a41-3ab3-422a-a79d-99ae75949fec
+		summarizeBy: none
+		sourceColumn: incendie_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fbfb0b30-8aad-484c-9cb9-7c23bda55e45
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 80459898-d877-4377-8492-506b145e2db6
+			defaultHierarchy: LocalDateTable_6ec89acb-70f0-459e-b01c-cdbaa29e29ca.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cf4b5d1-39dc-4892-90b6-3a80fc02a15f
+		summarizeBy: sum
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 17608e86-5634-4a81-a894-d22986dee022
+		summarizeBy: sum
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column jour_semaine
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c8e936b-b2eb-4275-8068-a008ea307341
+		summarizeBy: sum
+		sourceColumn: jour_semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column heure
+		dataType: int64
+		formatString: 0
+		lineageTag: e8f11b13-f03a-4c10-93e8-01de943c2ac8
+		summarizeBy: sum
+		sourceColumn: heure
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_saison_feux
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 912f6696-83d4-45e4-9078-e6a3a73311a9
+		summarizeBy: none
+		sourceColumn: est_saison_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_dep
+		dataType: string
+		lineageTag: 32f8471e-13bb-4235-95ce-e51fbc698e3c
+		summarizeBy: none
+		sourceColumn: code_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column departement
+		dataType: string
+		lineageTag: 940f377c-ca2a-43d3-84f7-45390a90ad3e
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_nouvelle_aquitaine
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fd30b85b-e510-4687-97d8-9f5049010df8
+		summarizeBy: none
+		sourceColumn: est_nouvelle_aquitaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_insee_a_date
+		dataType: string
+		lineageTag: ae325f9e-cc87-4530-a8bb-1bcb175db7fa
+		summarizeBy: none
+		sourceColumn: code_insee_a_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column commune_a_date
+		dataType: string
+		lineageTag: 9402c8c1-5b64-405b-ae08-9056e180961e
+		summarizeBy: none
+		sourceColumn: commune_a_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_insee_actuel
+		dataType: string
+		lineageTag: 09050258-285f-4673-b21b-9e9765d234e3
+		summarizeBy: none
+		sourceColumn: code_insee_actuel
+
+		annotation SummarizationSetBy = Automatic
+
+	column commune_actuelle
+		dataType: string
+		lineageTag: 9dfd314e-02f1-46d1-ae91-fb77d9d177b5
+		summarizeBy: none
+		sourceColumn: commune_actuelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_prioritaire
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8420960b-91bc-4761-a6ea-d65dc020b223
+		summarizeBy: none
+		sourceColumn: zone_prioritaire
+
+		annotation SummarizationSetBy = Automatic
+
+	column cause
+		dataType: string
+		lineageTag: 4460115e-ccfa-48ef-ac34-c77ea296244a
+		summarizeBy: none
+		sourceColumn: cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column famille_cause
+		dataType: string
+		lineageTag: 9d9c4284-69d5-4cb0-ada2-2d42bd7b32c9
+		summarizeBy: none
+		sourceColumn: famille_cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_parcourue_ha
+		dataType: double
+		lineageTag: 945dcdbf-5416-458c-8e36-f5ab1a468edd
+		summarizeBy: sum
+		sourceColumn: surface_parcourue_ha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column surface_foret_ha
+		dataType: double
+		lineageTag: 34f5e665-2bc8-42ce-963f-d0be28cb184e
+		summarizeBy: sum
+		sourceColumn: surface_foret_ha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column classe_taille
+		dataType: string
+		lineageTag: eef24fb8-09ff-4846-bc7a-631f34d2872b
+		summarizeBy: none
+		sourceColumn: classe_taille
+
+		annotation SummarizationSetBy = Automatic
+
+	column niveau_annonce_veille
+		dataType: int64
+		formatString: 0
+		lineageTag: 58e835a6-5c60-422b-ab23-74b781b04fda
+		summarizeBy: sum
+		sourceColumn: niveau_annonce_veille
+
+		annotation SummarizationSetBy = Automatic
+
+	column niveau_libelle
+		dataType: string
+		lineageTag: 8619e96b-a87b-49f9-bf6b-16d8d828de7c
+		summarizeBy: none
+		sourceColumn: niveau_libelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column dans_fenetre_publication
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a92e74ad-aafe-4a3a-b886-6efa7e94c2df
+		summarizeBy: none
+		sourceColumn: dans_fenetre_publication
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi feu' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_feu = Source{[Schema="bi",Item="feu"]}[Data]
+				in
+				    bi_feu
+

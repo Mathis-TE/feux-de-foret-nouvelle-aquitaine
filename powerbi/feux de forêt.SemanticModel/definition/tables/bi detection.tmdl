@@ -1,0 +1,144 @@
+table 'bi detection'
+	lineageTag: c6985173-4247-4a0a-bc62-a0b9f0817d4c
+
+	column detection_id
+		dataType: string
+		lineageTag: 2a44c064-2646-4870-8e08-f459e7262f65
+		summarizeBy: none
+		sourceColumn: detection_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a969d1ed-8de4-4b84-8c87-ce267a22f483
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: c87f8fb5-6e19-4e29-bbb0-1018e5629c5e
+			defaultHierarchy: LocalDateTable_ad25436b-a6c4-48ea-9ada-61d4e7410ab2.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 85167fd0-255e-4bfc-b5f1-158c118fdf75
+		summarizeBy: sum
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column heure_utc
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 3bb64606-1033-4d42-b471-6268df547c89
+		summarizeBy: none
+		sourceColumn: heure_utc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column lat
+		dataType: double
+		lineageTag: 42a126e5-837b-448d-8053-bf4da160f92e
+		summarizeBy: sum
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lon
+		dataType: double
+		lineageTag: babe1e74-4a7f-4dee-86a2-5e7bd464b682
+		summarizeBy: sum
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column capteur
+		dataType: string
+		lineageTag: 6420f35e-7180-4145-a2d4-07a694ec6727
+		summarizeBy: none
+		sourceColumn: capteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column confiance
+		dataType: string
+		lineageTag: aee2b9f4-f237-472d-873c-6011403c0555
+		summarizeBy: none
+		sourceColumn: confiance
+
+		annotation SummarizationSetBy = Automatic
+
+	column frp_mw
+		dataType: double
+		lineageTag: f55b3293-b81e-4117-9b72-c3ddbaa2d35f
+		summarizeBy: sum
+		sourceColumn: frp_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jour_nuit
+		dataType: string
+		lineageTag: ce908f59-78e1-463d-8499-25ab86d4f7a8
+		summarizeBy: none
+		sourceColumn: jour_nuit
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_point
+		dataType: int64
+		formatString: 0
+		lineageTag: 53f4752f-95f8-4dac-b047-42d49ea01fa3
+		summarizeBy: sum
+		sourceColumn: type_point
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_dep
+		dataType: string
+		lineageTag: b782175e-1b25-446a-b29f-f3ce81888c2d
+		summarizeBy: none
+		sourceColumn: code_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_insee_actuel
+		dataType: string
+		lineageTag: d67c6a2d-e64d-407c-b8d3-e37f19c9c5b2
+		summarizeBy: none
+		sourceColumn: code_insee_actuel
+
+		annotation SummarizationSetBy = Automatic
+
+	column rapprochee_bdiff
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e05b6a46-415f-473d-95e3-0775e7e8a758
+		summarizeBy: none
+		sourceColumn: rapprochee_bdiff
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi detection' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_detection = Source{[Schema="bi",Item="detection"]}[Data]
+				in
+				    bi_detection
+

@@ -1,0 +1,32 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["bi commune","bi feu","bi detection","bi jour_departement","bi kpi_options","bi kpi_seuil","bi sdis_activite","bi sdis_finances","bi zone_prioritaire","gold v_tests"]
+
+ref table 'bi commune'
+ref table 'bi feu'
+ref table DateTableTemplate_3b9d618c-3566-4aab-9f66-346308de117e
+ref table LocalDateTable_6ec89acb-70f0-459e-b01c-cdbaa29e29ca
+ref table 'bi detection'
+ref table LocalDateTable_ad25436b-a6c4-48ea-9ada-61d4e7410ab2
+ref table 'bi jour_departement'
+ref table LocalDateTable_29d3fdf0-4673-4c1f-95c1-83fe9784e781
+ref table 'bi kpi_options'
+ref table 'bi kpi_seuil'
+ref table 'bi sdis_activite'
+ref table 'bi sdis_finances'
+ref table 'bi zone_prioritaire'
+ref table 'gold v_tests'
+
+ref cultureInfo fr-FR
+

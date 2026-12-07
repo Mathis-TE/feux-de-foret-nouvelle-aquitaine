@@ -1,0 +1,92 @@
+table 'bi commune'
+	lineageTag: 9604df9a-cf57-4a0e-b282-06fa41bdf116
+
+	column code_insee_actuel
+		dataType: string
+		lineageTag: ba2a1105-5b25-44a9-a46f-09b25a048bc5
+		summarizeBy: none
+		sourceColumn: code_insee_actuel
+
+		annotation SummarizationSetBy = Automatic
+
+	column commune
+		dataType: string
+		lineageTag: daace825-391a-4f4b-b84c-24c5a1152bdf
+		summarizeBy: none
+		sourceColumn: commune
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_dep
+		dataType: string
+		lineageTag: 423e6767-2220-45b1-9380-73c5a08ce574
+		summarizeBy: none
+		sourceColumn: code_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column departement
+		dataType: string
+		lineageTag: 568fcf3e-d977-4d85-af6e-0aca9e6bbaba
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column lat
+		dataType: double
+		lineageTag: 5ff08d8c-8ac0-4dea-b09e-34bad4256041
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lon
+		dataType: double
+		lineageTag: b7603ab8-62ee-4d25-8563-22fcd94bce74
+		summarizeBy: none
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column surface_ha
+		dataType: double
+		lineageTag: 353e4300-2e46-43d1-9d4e-18728c82d8c0
+		summarizeBy: none
+		sourceColumn: surface_ha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column population
+		dataType: int64
+		formatString: 0
+		lineageTag: 94fc1315-1378-4492-a6dd-71f6078fd19c
+		summarizeBy: none
+		sourceColumn: population
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_prioritaire
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7592d733-3d45-46fe-8157-d779ecaf668c
+		summarizeBy: none
+		sourceColumn: zone_prioritaire
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi commune' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_commune = Source{[Schema="bi",Item="commune"]}[Data]
+				in
+				    bi_commune
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "feux de forêt"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2595effe-a1cb-4739-9993-9803c05277ae"
+  }
+}

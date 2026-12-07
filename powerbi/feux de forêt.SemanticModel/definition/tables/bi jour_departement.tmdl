@@ -1,0 +1,204 @@
+table 'bi jour_departement'
+	lineageTag: a0e11cc9-9ba6-4015-9338-dabbbc573f28
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce4aad2a-d270-4e06-856e-85a8dac5a052
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 2805134e-1a85-4bb8-8d20-638ec1fa7b7f
+			defaultHierarchy: LocalDateTable_29d3fdf0-4673-4c1f-95c1-83fe9784e781.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 495b6c9d-58d8-4848-a866-4646af50322e
+		summarizeBy: sum
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 78483c2c-eb39-452d-96c4-3d3761bbf613
+		summarizeBy: sum
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_dep
+		dataType: string
+		lineageTag: 288cbce7-fa6c-4b5a-93d3-764035e01722
+		summarizeBy: none
+		sourceColumn: code_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column departement
+		dataType: string
+		lineageTag: 9acaf5df-fc0e-4305-ae2a-c45bc5a5d88b
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux
+		dataType: int64
+		formatString: 0
+		lineageTag: f2bf1193-18dc-4040-a0f8-6543ee1d1dd5
+		summarizeBy: sum
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_brulee_ha
+		dataType: double
+		lineageTag: 25994980-7310-41ad-b783-4109bebd683f
+		summarizeBy: sum
+		sourceColumn: surface_brulee_ha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column feu
+		dataType: int64
+		formatString: 0
+		lineageTag: bdca6c4f-434b-4284-985e-3a6ff3c4112e
+		summarizeBy: sum
+		sourceColumn: feu
+
+		annotation SummarizationSetBy = Automatic
+
+	column niveau_annonce_veille
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d344824-8775-4c92-97aa-9e2413dbb75a
+		summarizeBy: sum
+		sourceColumn: niveau_annonce_veille
+
+		annotation SummarizationSetBy = Automatic
+
+	column niveau_libelle
+		dataType: string
+		lineageTag: 162a18b8-a492-4d1e-a8d1-e2304b62acc2
+		summarizeBy: none
+		sourceColumn: niveau_libelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column tmax_c
+		dataType: double
+		lineageTag: 4636a3a7-2301-4002-9e79-55a597758754
+		summarizeBy: sum
+		sourceColumn: tmax_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pluie_mm
+		dataType: double
+		lineageTag: abac6c96-5e8b-45d7-9031-7b471906292e
+		summarizeBy: sum
+		sourceColumn: pluie_mm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vent_max_kmh
+		dataType: double
+		lineageTag: 957e8cb9-9b63-497a-b401-d5669c09360a
+		summarizeBy: sum
+		sourceColumn: vent_max_kmh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hr_min_pct
+		dataType: double
+		lineageTag: 9d82148a-8f29-4439-828b-a1fcd84fb664
+		summarizeBy: sum
+		sourceColumn: hr_min_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column humidite_sol_m3m3
+		dataType: double
+		lineageTag: d8057109-1ed7-4fbd-9e37-0a3d5649a485
+		summarizeBy: sum
+		sourceColumn: humidite_sol_m3m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pluie_7j_mm
+		dataType: double
+		lineageTag: cb4deb77-1597-4413-99d4-2be3ec900252
+		summarizeBy: sum
+		sourceColumn: pluie_7j_mm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pluie_30j_mm
+		dataType: double
+		lineageTag: 61d814f9-dbfa-415d-b09b-ee6880e2ea28
+		summarizeBy: sum
+		sourceColumn: pluie_30j_mm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bilan_hydrique_30j_mm
+		dataType: double
+		lineageTag: 074f8608-37df-4b16-a57b-c4b7de77f171
+		summarizeBy: sum
+		sourceColumn: bilan_hydrique_30j_mm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jours_sans_pluie
+		dataType: int64
+		formatString: 0
+		lineageTag: d24733ab-e5de-4d47-b46a-96591ff1c8f1
+		summarizeBy: sum
+		sourceColumn: jours_sans_pluie
+
+		annotation SummarizationSetBy = Automatic
+
+	column classe_jours_sans_pluie
+		dataType: string
+		lineageTag: 1494dae3-0b0c-4f07-845e-05b583ba387d
+		summarizeBy: none
+		sourceColumn: classe_jours_sans_pluie
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi jour_departement' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_jour_departement = Source{[Schema="bi",Item="jour_departement"]}[Data]
+				in
+				    bi_jour_departement
+
