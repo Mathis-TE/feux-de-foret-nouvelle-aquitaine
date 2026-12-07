@@ -1,0 +1,108 @@
+@prefix ff:   <https://github.com/feux-de-foret-nouvelle-aquitaine/ontologie#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+ff: a owl:Ontology ;
+    rdfs:label "Ontologie feux de forêt Nouvelle-Aquitaine"@fr ;
+    rdfs:comment "Graphe de connaissance du projet data warehouse feux de forêt (commande SDIS 33)."@fr .
+
+# ------------------------------------------------------------------ Classes
+ff:Territoire          a owl:Class ; rdfs:label "Territoire"@fr .
+ff:Region              a owl:Class ; rdfs:subClassOf ff:Territoire ; rdfs:label "Région"@fr .
+ff:Departement         a owl:Class ; rdfs:subClassOf ff:Territoire ; rdfs:label "Département"@fr .
+ff:Commune             a owl:Class ; rdfs:subClassOf ff:Territoire ; rdfs:label "Commune"@fr .
+ff:Peuplement          a owl:Class ; rdfs:label "Type de peuplement touché"@fr .
+
+ff:Jour                a owl:Class ; rdfs:label "Jour"@fr .
+
+ff:Incendie            a owl:Class ; rdfs:label "Incendie (départ de feu)"@fr ;
+    rdfs:comment "Feu démarrant ou se propageant en forêt ; daté par l'alerte CODIS (BDIFF)."@fr .
+ff:Cause               a owl:Class ; rdfs:label "Cause"@fr .
+ff:DetectionSatellite  a owl:Class ; rdfs:label "Détection satellite (point chaud)"@fr .
+
+ff:IndicateurDanger    a owl:Class ; rdfs:label "Indicateur de danger"@fr .
+ff:NiveauMeteoForets   a owl:Class ; rdfs:subClassOf ff:IndicateurDanger ; rdfs:label "Niveau Météo des forêts"@fr .
+ff:IFM                 a owl:Class ; rdfs:subClassOf ff:IndicateurDanger ; rdfs:label "Indice forêt météo"@fr .
+ff:ObservationMeteo    a owl:Class ; rdfs:label "Observation météo quotidienne"@fr .
+
+ff:DispositifRenforce  a owl:Class ; rdfs:label "Dispositif renforcé"@fr .
+ff:SeuilDeclenchement  a owl:Class ; rdfs:label "Seuil de déclenchement"@fr .
+ff:CentreSecours       a owl:Class ; rdfs:label "Centre d'incendie et de secours"@fr .
+ff:QuestionDecision    a owl:Class ; rdfs:label "Question de décision"@fr .
+ff:SourceDonnees       a owl:Class ; rdfs:label "Source de données"@fr .
+
+# --------------------------------------------------------- Propriétés objet
+ff:appartientA      a owl:ObjectProperty ; rdfs:domain ff:Territoire ; rdfs:range ff:Territoire .
+ff:eclotDans        a owl:ObjectProperty ; rdfs:domain ff:Incendie ; rdfs:range ff:Commune .
+ff:alerteLe         a owl:ObjectProperty ; rdfs:domain ff:Incendie ; rdfs:range ff:Jour .
+ff:aPourCause       a owl:ObjectProperty ; rdfs:domain ff:Incendie ; rdfs:range ff:Cause .
+ff:touche           a owl:ObjectProperty ; rdfs:domain ff:Incendie ; rdfs:range ff:Peuplement .
+ff:signale          a owl:ObjectProperty ; rdfs:domain ff:DetectionSatellite ; rdfs:range ff:Incendie .
+ff:estPrevuPour     a owl:ObjectProperty ; rdfs:domain ff:NiveauMeteoForets ; rdfs:range ff:Departement .
+ff:concerneJour     a owl:ObjectProperty ; rdfs:domain ff:IndicateurDanger ; rdfs:range ff:Jour .
+ff:estDeriveDe      a owl:ObjectProperty ; rdfs:domain ff:NiveauMeteoForets ; rdfs:range ff:IFM .
+ff:estCalculeAPartirDe a owl:ObjectProperty ; rdfs:domain ff:IFM ; rdfs:range ff:ObservationMeteo .
+ff:annonceRisqueDe  a owl:ObjectProperty ; rdfs:domain ff:IndicateurDanger ; rdfs:range ff:Incendie ;
+    rdfs:comment "Hypothèse à tester : c'est la question n°2 de la commande."@fr .
+ff:sExprimeEn       a owl:ObjectProperty ; rdfs:domain ff:SeuilDeclenchement ; rdfs:range ff:NiveauMeteoForets .
+ff:declenche        a owl:ObjectProperty ; rdfs:domain ff:SeuilDeclenchement ; rdfs:range ff:DispositifRenforce .
+ff:mobilise         a owl:ObjectProperty ; rdfs:domain ff:DispositifRenforce ; rdfs:range ff:CentreSecours .
+ff:defend           a owl:ObjectProperty ; rdfs:domain ff:CentreSecours ; rdfs:range ff:Commune .
+ff:estFourniPar     a owl:ObjectProperty ; rdfs:range ff:SourceDonnees .
+ff:porteSur         a owl:ObjectProperty ; rdfs:domain ff:QuestionDecision .
+
+# ------------------------------------------------------ Propriétés données
+ff:codeInsee         a owl:DatatypeProperty ; rdfs:domain ff:Commune ; rdfs:range xsd:string .
+ff:codeDepartement   a owl:DatatypeProperty ; rdfs:domain ff:Departement ; rdfs:range xsd:string .
+ff:dateAlerte        a owl:DatatypeProperty ; rdfs:domain ff:Incendie ; rdfs:range xsd:dateTime .
+ff:surfaceParcourueHa a owl:DatatypeProperty ; rdfs:domain ff:Incendie ; rdfs:range xsd:decimal .
+ff:surfaceForetHa    a owl:DatatypeProperty ; rdfs:domain ff:Incendie ; rdfs:range xsd:decimal .
+ff:niveau            a owl:DatatypeProperty ; rdfs:domain ff:NiveauMeteoForets ; rdfs:range xsd:integer .
+ff:echeance          a owl:DatatypeProperty ; rdfs:domain ff:NiveauMeteoForets ; rdfs:range xsd:integer .
+ff:valeurIFM         a owl:DatatypeProperty ; rdfs:domain ff:IFM ; rdfs:range xsd:decimal .
+
+# --------------------------------------------------------------- Instances
+ff:NouvelleAquitaine a ff:Region ; rdfs:label "Nouvelle-Aquitaine" .
+ff:Dep33 a ff:Departement ; rdfs:label "Gironde" ; ff:codeDepartement "33" ; ff:appartientA ff:NouvelleAquitaine .
+ff:Dep40 a ff:Departement ; rdfs:label "Landes" ; ff:codeDepartement "40" ; ff:appartientA ff:NouvelleAquitaine .
+ff:Dep24 a ff:Departement ; rdfs:label "Dordogne" ; ff:codeDepartement "24" ; ff:appartientA ff:NouvelleAquitaine .
+ff:Dep47 a ff:Departement ; rdfs:label "Lot-et-Garonne" ; ff:codeDepartement "47" ; ff:appartientA ff:NouvelleAquitaine .
+ff:Dep64 a ff:Departement ; rdfs:label "Pyrénées-Atlantiques" ; ff:codeDepartement "64" ; ff:appartientA ff:NouvelleAquitaine .
+ff:Dep17 a ff:Departement ; rdfs:label "Charente-Maritime" ; ff:codeDepartement "17" ; ff:appartientA ff:NouvelleAquitaine .
+ff:Dep16 a ff:Departement ; rdfs:label "Charente" ; ff:codeDepartement "16" ; ff:appartientA ff:NouvelleAquitaine .
+ff:Dep19 a ff:Departement ; rdfs:label "Corrèze" ; ff:codeDepartement "19" ; ff:appartientA ff:NouvelleAquitaine .
+ff:Dep23 a ff:Departement ; rdfs:label "Creuse" ; ff:codeDepartement "23" ; ff:appartientA ff:NouvelleAquitaine .
+ff:Dep79 a ff:Departement ; rdfs:label "Deux-Sèvres" ; ff:codeDepartement "79" ; ff:appartientA ff:NouvelleAquitaine .
+ff:Dep86 a ff:Departement ; rdfs:label "Vienne" ; ff:codeDepartement "86" ; ff:appartientA ff:NouvelleAquitaine .
+ff:Dep87 a ff:Departement ; rdfs:label "Haute-Vienne" ; ff:codeDepartement "87" ; ff:appartientA ff:NouvelleAquitaine .
+
+ff:Niveau1 a ff:NiveauMeteoForets ; rdfs:label "Faible (vert)"@fr ; ff:niveau 1 .
+ff:Niveau2 a ff:NiveauMeteoForets ; rdfs:label "Modéré (jaune)"@fr ; ff:niveau 2 .
+ff:Niveau3 a ff:NiveauMeteoForets ; rdfs:label "Élevé (orange)"@fr ; ff:niveau 3 .
+ff:Niveau4 a ff:NiveauMeteoForets ; rdfs:label "Très élevé (rouge)"@fr ; ff:niveau 4 .
+
+ff:BDIFF a ff:SourceDonnees ; rdfs:label "Base de données des incendies de forêt en France" ;
+    dct:publisher "Ministère de l'Agriculture / IGN" ; rdfs:seeAlso <https://bdiff.agriculture.gouv.fr/> .
+ff:ArchivesMdF a ff:SourceDonnees ; rdfs:label "Archives de la Météo des forêts" ;
+    dct:publisher "Météo-France" ; rdfs:seeAlso <https://www.data.gouv.fr/datasets/archives-de-la-meteo-des-forets> .
+ff:OpenMeteo a ff:SourceDonnees ; rdfs:label "Open-Meteo Historical (ERA5)" ;
+    rdfs:seeAlso <https://open-meteo.com/en/docs/historical-weather-api> .
+ff:FIRMS a ff:SourceDonnees ; rdfs:label "NASA FIRMS (MODIS / VIIRS)" ;
+    rdfs:seeAlso <https://firms.modaps.eosdis.nasa.gov/> .
+ff:GeoAPI a ff:SourceDonnees ; rdfs:label "API Découpage administratif" ;
+    rdfs:seeAlso <https://geo.api.gouv.fr/decoupage-administratif> .
+
+ff:Incendie ff:estFourniPar ff:BDIFF .
+ff:NiveauMeteoForets ff:estFourniPar ff:ArchivesMdF .
+ff:ObservationMeteo ff:estFourniPar ff:OpenMeteo .
+ff:Peuplement ff:estFourniPar ff:BDIFF .
+ff:DetectionSatellite ff:estFourniPar ff:FIRMS .
+ff:Commune ff:estFourniPar ff:GeoAPI .
+
+ff:Q1 a ff:QuestionDecision ; rdfs:label "Où concentrer les moyens humains et financiers ?"@fr ;
+    ff:porteSur ff:Commune, ff:CentreSecours .
+ff:Q2 a ff:QuestionDecision ; rdfs:label "À partir de quel niveau Météo des forêts déclencher le dispositif renforcé ?"@fr ;
+    ff:porteSur ff:SeuilDeclenchement, ff:NiveauMeteoForets .
