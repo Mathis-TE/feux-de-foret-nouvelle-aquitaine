@@ -268,13 +268,14 @@ Les exemples sont des valeurs réelles lues dans l'entrepôt (`gold`) construit 
 ## Niveau de danger
 
 - **Définition :** échelle de la Météo des forêts : 1 faible (vert), 2 modéré (jaune), 3 élevé (orange), 4 très élevé (rouge).
+- **En clair :** le niveau dit à quel point la météo (sécheresse, chaleur, vent) favorise un feu le lendemain dans le département. **Faible** : conditions peu favorables aux départs de feu. **Modéré** : un départ est possible, il faut redoubler d'attention. **Élevé** : les conditions favorisent un départ et une propagation rapide. **Très élevé** : le moindre départ peut devenir incontrôlable. Il n'existe pas de niveau « moyen » : c'est « modéré ».
 - **Sources et colonnes :** Météo des forêts `niveau_j1`, `niveau_j2` ; entrepôt : `gold.dim_niveau_danger`.
 - **Divergences :** quand un chef de centre dit « danger élevé », il peut parler du niveau 3 ou des niveaux 3 et 4 ; l'énoncé parle d'« indice ».
 - **Règle retenue :** « élevé » = niveau 3 exactement ; « élevé ou plus » = niveaux 3 et 4.
 - **Unité ou granularité :** un département × un jour.
 - **Exemple :** la Gironde n'a jamais été au niveau 4 sur 2024-2026.
 - **Statut :** validé.
-- **Origine de la définition :** Météo-France.
+- **Origine de la définition :** Météo-France ; descriptions des niveaux d'après le site public feuxdeforet.fr.
 - **Ajouté par :** Mathis TE (analyse de la commande), repris le 2026-12-07.
 
 ## Précision des surfaces
