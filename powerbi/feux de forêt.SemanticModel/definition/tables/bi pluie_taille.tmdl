@@ -1,0 +1,74 @@
+table 'bi pluie_taille'
+	lineageTag: 7b2f8022-5b6a-4ba6-a4c8-89685ceda629
+
+	measure 'Part des feux de plus de 1 ha' = DIVIDE(SUM('bi pluie_taille'[nb_feux_1ha]), SUM('bi pluie_taille'[nb_feux]))
+		formatString: 0.0 %
+		displayFolder: Causes et taille
+		lineageTag: d36a9f24-d3bc-4343-8694-965bc70ed455
+
+	column code_dep
+		dataType: string
+		lineageTag: 28f868a6-9d4b-42ef-9eb5-d074b0379534
+		summarizeBy: none
+		sourceColumn: code_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre
+		dataType: int64
+		lineageTag: 65665daf-1a60-46ba-b934-e7d1101b3d32
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column pluie_7_jours
+		dataType: string
+		lineageTag: ba2356a8-8d30-47b9-8084-e0e08d438603
+		summarizeBy: none
+		sourceColumn: pluie_7_jours
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux
+		dataType: int64
+		lineageTag: a935e3c2-0646-4a00-95d4-f82fea3f5f7e
+		summarizeBy: none
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux_1ha
+		dataType: int64
+		lineageTag: 41d944cc-12b9-4fb1-8a77-034b55eb13ab
+		summarizeBy: none
+		sourceColumn: nb_feux_1ha
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux_10ha
+		dataType: int64
+		lineageTag: da33a866-0160-4780-884e-1167449b0528
+		summarizeBy: none
+		sourceColumn: nb_feux_10ha
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_ha
+		dataType: double
+		lineageTag: b2a5a195-b5c6-43e3-a0b1-739aa090f137
+		summarizeBy: none
+		sourceColumn: surface_ha
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi pluie_taille' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_pluie_taille = Source{[Schema="bi",Item="pluie_taille"]}[Data]
+				in
+				    bi_pluie_taille
+

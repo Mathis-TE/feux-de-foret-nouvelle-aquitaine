@@ -1,0 +1,81 @@
+table 'bi meteo_decile'
+	lineageTag: f984b91e-43fa-448c-b89b-fae44cb35d00
+
+	measure 'Taux de jours avec feu' = DIVIDE(SUM('bi meteo_decile'[nb_jours_feu]), SUM('bi meteo_decile'[nb_jours]))
+		formatString: 0.0 %
+		displayFolder: Météo et feux
+		lineageTag: 1c21fc0f-46a3-4f04-a90b-c67236e5cf5e
+
+	column ordre
+		dataType: int64
+		lineageTag: ba8a9197-0067-4885-9c6c-8dea74b564c3
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column variable
+		dataType: string
+		lineageTag: 3a37870c-ecf5-4613-8659-812c4f5ca206
+		summarizeBy: none
+		sourceColumn: variable
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column decile
+		dataType: int64
+		lineageTag: 5cefd295-d2e4-45d9-bf53-7a55065d621b
+		summarizeBy: none
+		sourceColumn: decile
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_jours
+		dataType: int64
+		lineageTag: 16ad630a-e70b-4c79-a1cb-5bc98c93cc15
+		summarizeBy: none
+		sourceColumn: nb_jours
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_jours_feu
+		dataType: int64
+		lineageTag: a6d8a4db-fced-4002-a4f7-3c87e6c773e7
+		summarizeBy: none
+		sourceColumn: nb_jours_feu
+
+		annotation SummarizationSetBy = Automatic
+
+	column taux_jours_feu
+		dataType: double
+		lineageTag: cee1b9e9-95e7-4c75-afb5-3bfbb9ad4266
+		summarizeBy: none
+		sourceColumn: taux_jours_feu
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type de jour' = SWITCH(TRUE(), 'bi meteo_decile'[decile] <= 3, "Jours humides", 'bi meteo_decile'[decile] <= 7, "Jours moyens", "Jours secs")
+		dataType: string
+		lineageTag: 351ab4c7-b959-4337-8ac0-1e1cbc14b73e
+		summarizeBy: none
+		sortByColumn: 'Ordre type de jour'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordre type de jour' = SWITCH(TRUE(), 'bi meteo_decile'[decile] <= 3, 1, 'bi meteo_decile'[decile] <= 7, 2, 3)
+		dataType: int64
+		lineageTag: 47a6386d-5ea1-442c-8c18-e473261fadde
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi meteo_decile' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_meteo_decile = Source{[Schema="bi",Item="meteo_decile"]}[Data]
+				in
+				    bi_meteo_decile
+

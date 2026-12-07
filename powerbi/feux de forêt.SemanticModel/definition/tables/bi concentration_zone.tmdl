@@ -1,0 +1,62 @@
+table 'bi concentration_zone'
+	lineageTag: 0ef34d02-8af7-457c-a258-4efa295fe68d
+
+	measure 'Part de la surface' = SUM('bi concentration_zone'[part_surface])
+		formatString: 0 %
+		displayFolder: Météo et feux
+		lineageTag: 5380cf32-a314-46cf-b8c1-146e62e20bd9
+
+	measure 'Part des feux de Gironde' = SUM('bi concentration_zone'[part_feux])
+		formatString: 0 %
+		displayFolder: Météo et feux
+		lineageTag: f915dc2b-76b8-4617-85c5-a048963ee247
+
+	column groupe
+		dataType: string
+		lineageTag: 911aba39-9a12-46b9-b928-d5b2b54fd75f
+		summarizeBy: none
+		sourceColumn: groupe
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_ha
+		dataType: double
+		lineageTag: f001711c-a213-4cd2-b32c-ae09c0239bd7
+		summarizeBy: none
+		sourceColumn: surface_ha
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux
+		dataType: int64
+		lineageTag: 043d3e20-d4fd-42de-babf-c6a083959bf7
+		summarizeBy: none
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_surface
+		dataType: double
+		lineageTag: f21a8b77-be6e-420b-9e61-113df57eed0a
+		summarizeBy: none
+		sourceColumn: part_surface
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_feux
+		dataType: double
+		lineageTag: c89fbacd-1dc3-4f56-80c3-de32d8c03d29
+		summarizeBy: none
+		sourceColumn: part_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi concentration_zone' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_concentration_zone = Source{[Schema="bi",Item="concentration_zone"]}[Data]
+				in
+				    bi_concentration_zone
+

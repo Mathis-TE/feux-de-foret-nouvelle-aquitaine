@@ -1,0 +1,175 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "855c0c5442669a582039",
+  "position": {
+    "x": 430,
+    "y": 383,
+    "z": 6000,
+    "height": 283,
+    "width": 420,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi meteo_correlation"
+                    }
+                  },
+                  "Property": "variable"
+                }
+              },
+              "queryRef": "bi meteo_correlation.variable",
+              "nativeQueryRef": "Variable météo",
+              "active": true,
+              "displayName": "Variable météo"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi meteo_correlation"
+                    }
+                  },
+                  "Property": "sens"
+                }
+              },
+              "queryRef": "bi meteo_correlation.sens",
+              "nativeQueryRef": "Sens du lien",
+              "displayName": "Sens du lien"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi meteo_correlation"
+                    }
+                  },
+                  "Property": "Force du lien"
+                }
+              },
+              "queryRef": "bi meteo_correlation.Force du lien",
+              "nativeQueryRef": "Force du lien (0 à 1)",
+              "displayName": "Force du lien (0 à 1)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi meteo_correlation"
+                  }
+                },
+                "Property": "Force du lien"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A78D6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ce qui va le plus avec les jours de feu'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'0 = aucun lien. Air et sol secs comptent le plus, le vent très peu'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6993772e910aa32de5f8",
+  "position": {
+    "x": 20,
+    "y": 383,
+    "z": 5000,
+    "height": 283,
+    "width": 400,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi meteo_regime"
+                    }
+                  },
+                  "Property": "type_jour"
+                }
+              },
+              "queryRef": "bi meteo_regime.type_jour",
+              "nativeQueryRef": "Type de jour",
+              "active": true,
+              "displayName": "Type de jour"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi meteo_regime"
+                    }
+                  },
+                  "Property": "Part des jours"
+                }
+              },
+              "queryRef": "bi meteo_regime.Part des jours",
+              "nativeQueryRef": "Part des jours",
+              "displayName": "Part des jours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi meteo_regime"
+                    }
+                  },
+                  "Property": "Part des feux"
+                }
+              },
+              "queryRef": "bi meteo_regime.Part des feux",
+              "nativeQueryRef": "Part des feux",
+              "displayName": "Part des feux"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Jours chauds et secs : peu de jours, beaucoup de feux'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Plus de 23 °C et moins de 45 % d''humidité de l''air (2006-2025)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

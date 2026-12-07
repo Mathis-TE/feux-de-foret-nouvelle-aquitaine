@@ -1,0 +1,64 @@
+table 'bi meteo_regime'
+	lineageTag: 527e2a57-eed8-4575-935d-908c22cde1c6
+
+	measure 'Part des jours' = SUM('bi meteo_regime'[part_jours])
+		formatString: 0 %
+		displayFolder: Météo et feux
+		lineageTag: 02545d43-9702-4c43-a72d-bb41dd54f9f0
+
+	measure 'Part des feux' = SUM('bi meteo_regime'[part_feux])
+		formatString: 0 %
+		displayFolder: Météo et feux
+		lineageTag: fa7a35af-32d9-4819-9cf8-af0eb9eeddfd
+
+	column type_jour
+		dataType: string
+		lineageTag: 5b8f4ff9-6c96-4778-a0cc-e75450c09091
+		summarizeBy: none
+		sourceColumn: type_jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_jours
+		dataType: int64
+		lineageTag: 2c68c725-08ea-4102-bdff-2fb3805f76b0
+		summarizeBy: none
+		sourceColumn: nb_jours
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux
+		dataType: double
+		lineageTag: 7550a418-abbf-467c-9572-ff3e134097d4
+		summarizeBy: sum
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column part_jours
+		dataType: double
+		lineageTag: a93b2d0d-f158-4e90-84b4-b69d42831e9c
+		summarizeBy: none
+		sourceColumn: part_jours
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_feux
+		dataType: double
+		lineageTag: 8ac63352-a796-4a4e-b966-b7d272f70909
+		summarizeBy: none
+		sourceColumn: part_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi meteo_regime' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_meteo_regime = Source{[Schema="bi",Item="meteo_regime"]}[Data]
+				in
+				    bi_meteo_regime
+
