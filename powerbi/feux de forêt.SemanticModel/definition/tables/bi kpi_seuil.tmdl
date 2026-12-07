@@ -1,6 +1,21 @@
 table 'bi kpi_seuil'
 	lineageTag: 3f433cd7-75f8-4e5e-b37a-143ae8787ce9
 
+	measure 'Couverture du seuil' = DIVIDE(SUM('bi kpi_seuil'[departs_couverts]), SUM('bi kpi_seuil'[departs_fenetre]))
+		formatString: 0.0 %
+		displayFolder: Seuils
+		lineageTag: d1393a04-6c05-4437-8cbc-ba24b82d1c74
+
+	measure 'Jours de dispositif' = SUM('bi kpi_seuil'[jours_dispositif])
+		formatString: #,0
+		displayFolder: Seuils
+		lineageTag: 6203667b-1b91-45ff-b4ee-d4ff6ffba010
+
+	measure 'Part des jours de dispositif sans départ' = DIVIDE(SUM('bi kpi_seuil'[jours_dispositif_sans_depart]), SUM('bi kpi_seuil'[jours_dispositif]))
+		formatString: 0.0 %
+		displayFolder: Seuils
+		lineageTag: fe986fe6-7d16-4832-883c-36f7770205a4
+
 	column code_dep
 		dataType: string
 		lineageTag: a60efd01-7039-4a42-a51c-73f4bdefc354
@@ -40,6 +55,7 @@ table 'bi kpi_seuil'
 		lineageTag: df294e0f-d1d9-429d-8d50-b7b0abcec327
 		summarizeBy: none
 		sourceColumn: seuil_libelle
+		sortByColumn: seuil
 
 		annotation SummarizationSetBy = Automatic
 

@@ -1,6 +1,36 @@
 table 'bi feu'
 	lineageTag: dc1c1735-cea5-4b7b-a903-09fe94d816da
 
+	measure Départs = COUNTROWS('bi feu')
+		formatString: #,0
+		displayFolder: Feux
+		lineageTag: 3256c0fe-9102-4917-a57f-304c85de9a55
+
+	measure 'Surface brûlée (ha)' = SUM('bi feu'[surface_parcourue_ha])
+		formatString: #,0.0
+		displayFolder: Feux
+		lineageTag: 91c1aff8-aaf8-4d9a-a488-c965dcd7f7a9
+
+	measure 'Surface moyenne par feu (ha)' = DIVIDE([Surface brûlée (ha)], [Départs])
+		formatString: #,0.00
+		displayFolder: Feux
+		lineageTag: 539955b2-ac8a-4ded-9cb5-771ff6279343
+
+	measure 'Part des départs en zone prioritaire' = DIVIDE(CALCULATE([Départs], 'bi feu'[zone_prioritaire] = TRUE()), [Départs])
+		formatString: 0.0 %
+		displayFolder: Feux
+		lineageTag: 3a5019b4-1aea-4ecc-a891-35ed1354d9a4
+
+	measure 'Part des causes inconnues' = DIVIDE(CALCULATE([Départs], 'bi feu'[famille_cause] = "Inconnue"), [Départs])
+		formatString: 0.0 %
+		displayFolder: Feux
+		lineageTag: c44bdb73-d427-4eee-a20d-cc9695aa838f
+
+	measure 'Part hors fenêtre de publication' = DIVIDE(CALCULATE([Départs], 'bi feu'[dans_fenetre_publication] = FALSE()), [Départs])
+		formatString: 0.0 %
+		displayFolder: Feux
+		lineageTag: 244f4045-f9b8-4400-a590-f9c737b4f7ec
+
 	column incendie_id
 		dataType: string
 		lineageTag: 3fe34a41-3ab3-422a-a79d-99ae75949fec
@@ -194,6 +224,7 @@ table 'bi feu'
 		lineageTag: 8619e96b-a87b-49f9-bf6b-16d8d828de7c
 		summarizeBy: none
 		sourceColumn: niveau_libelle
+		sortByColumn: niveau_annonce_veille
 
 		annotation SummarizationSetBy = Automatic
 

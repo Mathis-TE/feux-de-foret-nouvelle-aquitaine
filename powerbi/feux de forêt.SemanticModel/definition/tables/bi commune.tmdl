@@ -1,6 +1,11 @@
 table 'bi commune'
 	lineageTag: 9604df9a-cf57-4a0e-b282-06fa41bdf116
 
+	measure 'Départs pour 1 000 ha' = DIVIDE([Départs], SUM('bi commune'[surface_ha])) * 1000
+		formatString: #,0.00
+		displayFolder: Feux
+		lineageTag: 32932d68-2dfe-4f5b-83c2-afb6128f4dfb
+
 	column code_insee_actuel
 		dataType: string
 		lineageTag: ba2a1105-5b25-44a9-a46f-09b25a048bc5
@@ -36,6 +41,7 @@ table 'bi commune'
 	column lat
 		dataType: double
 		lineageTag: 5ff08d8c-8ac0-4dea-b09e-34bad4256041
+		dataCategory: Latitude
 		summarizeBy: none
 		sourceColumn: lat
 
@@ -46,6 +52,7 @@ table 'bi commune'
 	column lon
 		dataType: double
 		lineageTag: b7603ab8-62ee-4d25-8563-22fcd94bce74
+		dataCategory: Longitude
 		summarizeBy: none
 		sourceColumn: lon
 
@@ -78,6 +85,13 @@ table 'bi commune'
 		lineageTag: 7592d733-3d45-46fe-8157-d779ecaf668c
 		summarizeBy: none
 		sourceColumn: zone_prioritaire
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Commune prioritaire' = IF('bi commune'[zone_prioritaire], "Oui", "Non")
+		dataType: string
+		lineageTag: a30e7b4f-93b7-4181-a491-84b523ca643b
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 

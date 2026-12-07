@@ -1,8 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "567b5dd03e50f57de6a3",
-  "displayName": "Page 1",
+  "name": "c637c260548e3f11cea6",
+  "displayName": "1 · Quand renforcer ?",
   "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920
+  "height": 720,
+  "width": 1280
 }

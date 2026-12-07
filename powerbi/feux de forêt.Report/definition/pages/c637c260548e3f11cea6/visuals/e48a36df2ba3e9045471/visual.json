@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e48a36df2ba3e9045471",
+  "position": {
+    "x": 20,
+    "y": 6,
+    "z": 1000,
+    "height": 78,
+    "width": 1240,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Quand renforcer les pompiers l'été 2027 ?",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "18pt",
+                      "color": "#c0582f"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Les jours où le danger d'incendie est annoncé fort, le SDIS peut mettre plus de pompiers et de camions prêts à partir : c'est le « renfort ». On compare 3 règles possibles sur les étés 2024 et 2025 en Gironde.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#6b6b6b"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

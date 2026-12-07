@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bdfdb91a9fe7b5dac5fa",
+  "position": {
+    "x": 20,
+    "y": 294,
+    "z": 4000,
+    "height": 372,
+    "width": 620,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "libelle"
+                }
+              },
+              "queryRef": "bi kpi_options.libelle",
+              "nativeQueryRef": "Règle",
+              "active": true,
+              "displayName": "Règle"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "Jours-dispositif équivalents"
+                }
+              },
+              "queryRef": "bi kpi_options.Jours-dispositif équivalents",
+              "nativeQueryRef": "Jours de renfort",
+              "active": true,
+              "displayName": "Jours de renfort"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "Couverture C"
+                }
+              },
+              "queryRef": "bi kpi_options.Couverture C",
+              "nativeQueryRef": "Feux couverts (%)",
+              "displayName": "Feux couverts (%)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Feux couverts et jours de renfort, règle par règle'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Idéal : en haut (beaucoup de feux couverts) et à gauche (peu de jours à payer)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

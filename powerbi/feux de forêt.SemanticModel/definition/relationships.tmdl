@@ -23,7 +23,7 @@ relationship AutoDetected_e56e6a63-bb5b-4f49-a4ab-9ae28c3cc0a4
 	fromColumn: 'bi zone_prioritaire'.code_insee_actuel
 	toColumn: 'bi commune'.code_insee_actuel
 
-relationship AutoDetected_da9dca6a-ce47-45d3-a4da-e84fb1f326f8
-	fromColumn: 'bi kpi_seuil'.departs_couverts
-	toColumn: 'bi kpi_options'.departs_couverts
+relationship 00e8f4a1-2da1-4ddb-badd-a61a21374a5f
+	fromColumn: 'bi feu'.code_insee_actuel
+	toColumn: 'bi commune'.code_insee_actuel
 

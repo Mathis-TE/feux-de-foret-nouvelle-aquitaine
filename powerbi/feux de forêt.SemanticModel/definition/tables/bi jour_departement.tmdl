@@ -1,6 +1,16 @@
 table 'bi jour_departement'
 	lineageTag: a0e11cc9-9ba6-4015-9338-dabbbc573f28
 
+	measure 'Part des jours avec départ' = AVERAGE('bi jour_departement'[feu])
+		formatString: 0.0 %
+		displayFolder: Météo et jours
+		lineageTag: 99150c8f-a3a7-4f85-a3f8-7bbe1d77849c
+
+	measure 'Feux par jour' = DIVIDE(SUM('bi jour_departement'[nb_feux]), COUNTROWS('bi jour_departement'))
+		formatString: 0.00
+		displayFolder: Météo et jours
+		lineageTag: ad492f10-d9e9-4fac-9242-366c29beddf6
+
 	column date
 		dataType: dateTime
 		formatString: Long Date
@@ -93,6 +103,7 @@ table 'bi jour_departement'
 		lineageTag: 162a18b8-a492-4d1e-a8d1-e2304b62acc2
 		summarizeBy: none
 		sourceColumn: niveau_libelle
+		sortByColumn: niveau_annonce_veille
 
 		annotation SummarizationSetBy = Automatic
 

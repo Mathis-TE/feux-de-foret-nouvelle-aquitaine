@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "0f3b1ba2cfd3ef30f90d",
+  "position": {
+    "x": 20,
+    "y": 672,
+    "z": 2000,
+    "width": 1240,
+    "height": 46,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Comment lire : un feu est « couvert » s'il a démarré un jour où le renfort était en place. Règle A : renfort seulement quand le danger annoncé la veille est « élevé » ou plus. Règle B : dès « modéré ». Règle C : dès « modéré » dans les 62 communes prioritaires (voir page 2), dès « élevé » ailleurs. Sources : feux recensés (BDIFF), danger annoncé par Météo-France (Météo des forêts). Seulement 2 étés observés : résultats à confirmer.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,46 @@
 table 'bi kpi_options'
 	lineageTag: 3c95a64f-80e1-46e6-a5eb-4a7aa725c2d0
 
+	measure 'Couverture C' = DIVIDE(SUM('bi kpi_options'[departs_couverts]), SUM('bi kpi_options'[departs_fenetre]))
+		formatString: 0.0 %
+		displayFolder: KPI de décision
+		lineageTag: 7279c8e6-70c3-4c44-92b5-a0e7022bf813
+
+	measure 'P1 Part des départs en zone' = DIVIDE(SUM('bi kpi_options'[departs_zone]), SUM('bi kpi_options'[departs_fenetre]))
+		formatString: 0.0 %
+		displayFolder: KPI de pilotage
+		lineageTag: 66ab590c-c85c-43e3-b205-29c697d68067
+
+	measure 'P2 Couverture en zone' = DIVIDE(SUM('bi kpi_options'[departs_couverts_zone]), SUM('bi kpi_options'[departs_zone]))
+		formatString: 0.0 %
+		displayFolder: KPI de pilotage
+		lineageTag: 98e433ca-b1f5-4e9b-aa06-ceff08a1196e
+
+	measure 'P3 Couverture hors zone' = DIVIDE(SUM('bi kpi_options'[departs_couverts_hors_zone]), SUM('bi kpi_options'[departs_fenetre]) - SUM('bi kpi_options'[departs_zone]))
+		formatString: 0.0 %
+		displayFolder: KPI de pilotage
+		lineageTag: 663df92a-ab8f-4db2-8496-4390dd25d0a2
+
+	measure 'Jours-dispositif équivalents' = SUM('bi kpi_options'[jours_dispositif_equivalents])
+		formatString: #,0.0
+		displayFolder: Compagnons
+		lineageTag: c96b0fda-ae60-46cb-a4e5-46b50ee1fa8d
+
+	measure 'Part des jours déclenchés sans départ' = DIVIDE(SUM('bi kpi_options'[jours_declenches_sans_depart]), SUM('bi kpi_options'[jours_declenches]))
+		formatString: 0.0 %
+		displayFolder: Compagnons
+		lineageTag: 7719f968-d51b-4f3e-94f8-1d4f951f2f58
+
+	measure 'Départs couverts par jour-dispositif' = DIVIDE(SUM('bi kpi_options'[departs_couverts]), [Jours-dispositif équivalents])
+		formatString: #,0.00
+		displayFolder: Compagnons
+		lineageTag: a022c04a-3baf-43b7-a707-9dcb605ea499
+
+	measure 'Départs de la fenêtre' = SUM('bi kpi_options'[departs_fenetre])
+		formatString: #,0
+		displayFolder: Contexte
+		lineageTag: 000aaf25-0ffc-4d66-abed-c62ee672e766
+
 	column option
 		dataType: string
 		lineageTag: 3cf991ba-022b-4c53-aa5a-1dcc06f9713f

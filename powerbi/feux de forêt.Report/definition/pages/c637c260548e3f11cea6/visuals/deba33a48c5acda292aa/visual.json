@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "deba33a48c5acda292aa",
+  "position": {
+    "x": 650,
+    "y": 294,
+    "z": 5000,
+    "height": 196,
+    "width": 610,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "saison"
+                }
+              },
+              "queryRef": "bi kpi_options.saison",
+              "nativeQueryRef": "Été",
+              "active": true,
+              "displayName": "Été"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "libelle"
+                }
+              },
+              "queryRef": "bi kpi_options.libelle",
+              "nativeQueryRef": "Règle",
+              "active": true,
+              "displayName": "Règle"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "Couverture C"
+                }
+              },
+              "queryRef": "bi kpi_options.Couverture C",
+              "nativeQueryRef": "Feux couverts (%)",
+              "displayName": "Feux couverts (%)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Été par été : part des feux couverts'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

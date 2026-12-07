@@ -1,0 +1,337 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9d9c430baa5c43bc5c86",
+  "position": {
+    "x": 20,
+    "y": 88,
+    "z": 3000,
+    "height": 196,
+    "width": 1240,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "libelle"
+                }
+              },
+              "queryRef": "bi kpi_options.libelle",
+              "nativeQueryRef": "Règle",
+              "displayName": "Règle"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "Couverture C"
+                }
+              },
+              "queryRef": "bi kpi_options.Couverture C",
+              "nativeQueryRef": "Feux couverts (%)",
+              "displayName": "Feux couverts (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "P2 Couverture en zone"
+                }
+              },
+              "queryRef": "bi kpi_options.P2 Couverture en zone",
+              "nativeQueryRef": "Couverts, communes prioritaires (%)",
+              "displayName": "Couverts, communes prioritaires (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "P3 Couverture hors zone"
+                }
+              },
+              "queryRef": "bi kpi_options.P3 Couverture hors zone",
+              "nativeQueryRef": "Couverts ailleurs (%)",
+              "displayName": "Couverts ailleurs (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "Jours-dispositif équivalents"
+                }
+              },
+              "queryRef": "bi kpi_options.Jours-dispositif équivalents",
+              "nativeQueryRef": "Jours de renfort",
+              "displayName": "Jours de renfort"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "Part des jours déclenchés sans départ"
+                }
+              },
+              "queryRef": "bi kpi_options.Part des jours déclenchés sans départ",
+              "nativeQueryRef": "Jours de renfort sans feu (%)",
+              "displayName": "Jours de renfort sans feu (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "Départs couverts par jour-dispositif"
+                }
+              },
+              "queryRef": "bi kpi_options.Départs couverts par jour-dispositif",
+              "nativeQueryRef": "Feux par jour de renfort",
+              "displayName": "Feux par jour de renfort"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi kpi_options"
+                  }
+                },
+                "Property": "libelle"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Les 3 règles en chiffres (étés 2024 et 2025)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "bd6930451f83f6120c93",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "libelle"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "cd809b5526da7f501cd8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "Couverture C"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b79ace2ac25dbc8509a4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "P2 Couverture en zone"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f489d8322d70f3046f7e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "P3 Couverture hors zone"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "131cb6fa653f03c48bba",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "Jours-dispositif équivalents"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "12d9e4e177c2f0d051bd",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "Part des jours déclenchés sans départ"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "93cd285e54db6148d7bb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "Départs couverts par jour-dispositif"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
