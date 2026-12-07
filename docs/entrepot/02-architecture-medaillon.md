@@ -1,6 +1,6 @@
 # 2. Architecture en médaillon (bronze, silver, gold)
 
-L'entrepôt est une base **PostgreSQL** (par défaut `feux`) organisée en quatre schémas : un par couche (`bronze`, `silver`, `gold`) et `meta` pour le journal des chargements. PostgreSQL a été retenu parce que le groupe le partage avec Power BI (connecteur natif) et qu'il gère les contraintes (PK, FK, `CHECK`) et les requêtes récursives utilisées par la dimension historisée. Les couches correspondent à `raw` / `staging` / `marts` du cours.
+L'entrepôt est une base **PostgreSQL** (par défaut `feux`) organisée en cinq schémas : un par couche (`bronze`, `silver`, `gold`), `meta` pour le journal des chargements et `bi`, qui contient les vues lues par Power BI ([`sql/kpi_powerbi.sql`](../../sql/kpi_powerbi.sql)). PostgreSQL a été retenu parce que le groupe le partage avec Power BI (connecteur natif) et qu'il gère les contraintes (PK, FK, `CHECK`) et les requêtes récursives utilisées par la dimension historisée. Les couches correspondent à `raw` / `staging` / `marts` du cours.
 
 Code : [`pipeline/pipeline_medaillon.py`](../../pipeline/pipeline_medaillon.py) · SQL : [`sql/silver.sql`](../../sql/silver.sql), [`sql/gold_schema.sql`](../../sql/gold_schema.sql), [`sql/gold_alimentation.sql`](../../sql/gold_alimentation.sql), [`sql/tests.sql`](../../sql/tests.sql) · Requêtes : [`pipeline/requetes.py`](../../pipeline/requetes.py)
 
