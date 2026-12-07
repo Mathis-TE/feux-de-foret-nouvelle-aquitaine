@@ -3,10 +3,10 @@
   "name": "e319653f0fb530c9d1c7",
   "position": {
     "x": 330,
-    "y": 88,
+    "y": 92,
     "z": 4000,
     "width": 300,
-    "height": 92,
+    "height": 88,
     "tabOrder": 4000
   },
   "visual": {
@@ -42,6 +42,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

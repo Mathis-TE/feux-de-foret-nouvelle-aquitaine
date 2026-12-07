@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "94b636cb132ce313606f",
+  "name": "9a390d2bf9a5e7aea241",
   "position": {
     "x": 20,
-    "y": 88,
+    "y": 92,
     "z": 3000,
-    "height": 290,
-    "width": 620,
+    "height": 285,
+    "width": 400,
     "tabOrder": 3000
   },
   "visual": {
-    "visualType": "lineClusteredColumnComboChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -34,25 +34,6 @@
           ]
         },
         "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "bi feu"
-                    }
-                  },
-                  "Property": "Surface brûlée (ha)"
-                }
-              },
-              "queryRef": "bi feu.Surface brûlée (ha)",
-              "nativeQueryRef": "Surface brûlée (ha)",
-              "displayName": "Surface brûlée (ha)"
-            }
-          ]
-        },
-        "Y2": {
           "projections": [
             {
               "field": {
@@ -90,35 +71,8 @@
         ]
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Nombre de feux (ligne) et surface brûlée (barres), 2006-2025'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
+    "objects": {
+      "labels": [
         {
           "properties": {
             "show": {
@@ -130,9 +84,37 @@
             }
           }
         }
-      ]
-    },
-    "objects": {
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C0582F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "categoryAxis": [
         {
           "properties": {
@@ -154,6 +136,55 @@
               "expr": {
                 "Literal": {
                   "Value": "2025.5D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nombre de feux par année'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'218 par an (2006-2015), 138 (2016-2025)'"
                 }
               }
             }

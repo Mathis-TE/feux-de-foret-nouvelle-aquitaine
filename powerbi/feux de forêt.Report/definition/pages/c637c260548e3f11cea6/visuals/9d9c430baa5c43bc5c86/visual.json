@@ -3,9 +3,9 @@
   "name": "9d9c430baa5c43bc5c86",
   "position": {
     "x": 20,
-    "y": 88,
+    "y": 92,
     "z": 3000,
-    "height": 196,
+    "height": 160,
     "width": 1240,
     "tabOrder": 3000
   },
@@ -38,12 +38,57 @@
                       "Entity": "bi kpi_options"
                     }
                   },
+                  "Property": "Jours de renfort, communes prioritaires"
+                }
+              },
+              "queryRef": "bi kpi_options.Jours de renfort, communes prioritaires",
+              "nativeQueryRef": "Jours de renfort, 62 communes prioritaires",
+              "displayName": "Jours de renfort, 62 communes prioritaires"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "Jours de renfort, reste du département"
+                }
+              },
+              "queryRef": "bi kpi_options.Jours de renfort, reste du département",
+              "nativeQueryRef": "Jours de renfort, reste du département",
+              "displayName": "Jours de renfort, reste du département"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "Feux tombés un jour de renfort"
+                }
+              },
+              "queryRef": "bi kpi_options.Feux tombés un jour de renfort",
+              "nativeQueryRef": "Feux tombés un jour de renfort",
+              "displayName": "Feux tombés un jour de renfort"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
                   "Property": "Couverture C"
                 }
               },
               "queryRef": "bi kpi_options.Couverture C",
-              "nativeQueryRef": "Feux couverts (%)",
-              "displayName": "Feux couverts (%)"
+              "nativeQueryRef": "Part des feux couverts",
+              "displayName": "Part des feux couverts"
             },
             {
               "field": {
@@ -53,72 +98,12 @@
                       "Entity": "bi kpi_options"
                     }
                   },
-                  "Property": "P2 Couverture en zone"
+                  "Property": "Jours de renfort sans aucun feu"
                 }
               },
-              "queryRef": "bi kpi_options.P2 Couverture en zone",
-              "nativeQueryRef": "Couverts, communes prioritaires (%)",
-              "displayName": "Couverts, communes prioritaires (%)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "bi kpi_options"
-                    }
-                  },
-                  "Property": "P3 Couverture hors zone"
-                }
-              },
-              "queryRef": "bi kpi_options.P3 Couverture hors zone",
-              "nativeQueryRef": "Couverts ailleurs (%)",
-              "displayName": "Couverts ailleurs (%)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "bi kpi_options"
-                    }
-                  },
-                  "Property": "Jours-dispositif équivalents"
-                }
-              },
-              "queryRef": "bi kpi_options.Jours-dispositif équivalents",
-              "nativeQueryRef": "Jours de renfort",
-              "displayName": "Jours de renfort"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "bi kpi_options"
-                    }
-                  },
-                  "Property": "Part des jours déclenchés sans départ"
-                }
-              },
-              "queryRef": "bi kpi_options.Part des jours déclenchés sans départ",
-              "nativeQueryRef": "Jours de renfort sans feu (%)",
-              "displayName": "Jours de renfort sans feu (%)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "bi kpi_options"
-                    }
-                  },
-                  "Property": "Départs couverts par jour-dispositif"
-                }
-              },
-              "queryRef": "bi kpi_options.Départs couverts par jour-dispositif",
-              "nativeQueryRef": "Feux par jour de renfort",
-              "displayName": "Feux par jour de renfort"
+              "queryRef": "bi kpi_options.Jours de renfort sans aucun feu",
+              "nativeQueryRef": "Jours de renfort sans aucun feu",
+              "displayName": "Jours de renfort sans aucun feu"
             }
           ]
         }
@@ -181,10 +166,26 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "325.21201718801393D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "bi kpi_options.libelle"
           }
         }
       ]
@@ -203,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Les 3 règles en chiffres (étés 2024 et 2025)'"
+                  "Value": "'Les 3 règles possibles, étés 2024 et 2025 additionnés'"
                 }
               }
             },
@@ -229,13 +230,39 @@
             }
           }
         }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "bd6930451f83f6120c93",
+        "name": "7188a0b77d8a27a9df40",
         "field": {
           "Column": {
             "Expression": {
@@ -249,7 +276,49 @@
         "type": "Categorical"
       },
       {
-        "name": "cd809b5526da7f501cd8",
+        "name": "17f7863365a148a215e6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "Jours de renfort, communes prioritaires"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e1b1b4d14120a66615ab",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "Jours de renfort, reste du département"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1bd24ca258555816d3f5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "Feux tombés un jour de renfort"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "16e5667541f0cd975105",
         "field": {
           "Measure": {
             "Expression": {
@@ -263,7 +332,7 @@
         "type": "Advanced"
       },
       {
-        "name": "b79ace2ac25dbc8509a4",
+        "name": "3dc431d089bfc0765bc2",
         "field": {
           "Measure": {
             "Expression": {
@@ -271,63 +340,7 @@
                 "Entity": "bi kpi_options"
               }
             },
-            "Property": "P2 Couverture en zone"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "f489d8322d70f3046f7e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi kpi_options"
-              }
-            },
-            "Property": "P3 Couverture hors zone"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "131cb6fa653f03c48bba",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi kpi_options"
-              }
-            },
-            "Property": "Jours-dispositif équivalents"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "12d9e4e177c2f0d051bd",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi kpi_options"
-              }
-            },
-            "Property": "Part des jours déclenchés sans départ"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "93cd285e54db6148d7bb",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi kpi_options"
-              }
-            },
-            "Property": "Départs couverts par jour-dispositif"
+            "Property": "Jours de renfort sans aucun feu"
           }
         },
         "type": "Advanced"

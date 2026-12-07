@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "855c0c5442669a582039",
+  "name": "819393be175b7c2dbb0a",
   "position": {
-    "x": 430,
-    "y": 383,
-    "z": 6000,
-    "height": 283,
-    "width": 420,
-    "tabOrder": 6000
+    "x": 20,
+    "y": 262,
+    "z": 4000,
+    "height": 404,
+    "width": 620,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -20,35 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "bi meteo_correlation"
+                      "Entity": "bi kpi_options"
                     }
                   },
-                  "Property": "variable"
+                  "Property": "libelle"
                 }
               },
-              "queryRef": "bi meteo_correlation.variable",
-              "nativeQueryRef": "Variable météo",
+              "queryRef": "bi kpi_options.libelle",
+              "nativeQueryRef": "Règle",
               "active": true,
-              "displayName": "Variable météo"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "bi meteo_correlation"
-                    }
-                  },
-                  "Property": "sens"
-                }
-              },
-              "queryRef": "bi meteo_correlation.sens",
-              "nativeQueryRef": "Sens du lien",
-              "displayName": "Sens du lien"
+              "displayName": "Règle"
             }
           ]
         },
@@ -59,15 +40,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "bi meteo_correlation"
+                      "Entity": "bi kpi_options"
                     }
                   },
-                  "Property": "Force du lien"
+                  "Property": "Feux tombés un jour de renfort"
                 }
               },
-              "queryRef": "bi meteo_correlation.Force du lien",
-              "nativeQueryRef": "Force du lien (0 à 1)",
-              "displayName": "Force du lien (0 à 1)"
+              "queryRef": "bi kpi_options.Feux tombés un jour de renfort",
+              "nativeQueryRef": "Feux tombés un jour de renfort",
+              "displayName": "Feux tombés un jour de renfort"
             }
           ]
         }
@@ -76,16 +57,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "bi meteo_correlation"
+                    "Entity": "bi kpi_options"
                   }
                 },
-                "Property": "Force du lien"
+                "Property": "libelle"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -100,6 +81,26 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -112,7 +113,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2A78D6'"
+                      "Value": "'#C0582F'"
                     }
                   }
                 }
@@ -136,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ce qui va le plus avec les jours de feu'"
+                  "Value": "'Combien de feux tombent un jour de renfort ? (sur 128)'"
                 }
               }
             },
@@ -163,7 +164,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'0 = aucun lien. Air et sol secs comptent le plus, le vent très peu'"
+                  "Value": "'Un feu tombé un jour de renfort trouve des moyens déjà prêts'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

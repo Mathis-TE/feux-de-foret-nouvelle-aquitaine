@@ -3,9 +3,9 @@
   "name": "e1679d8e153b802da137",
   "position": {
     "x": 430,
-    "y": 383,
+    "y": 387,
     "z": 6000,
-    "height": 283,
+    "height": 279,
     "width": 420,
     "tabOrder": 6000
   },
@@ -64,6 +64,26 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -100,7 +120,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Après une semaine sèche, les feux deviennent plus souvent grands'"
+                  "Value": "'Après 7 jours sans pluie, 1 feu sur 3 dépasse 1 ha'"
                 }
               }
             },
@@ -127,7 +147,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Part des feux de plus de 1 ha selon la pluie des 7 jours avant (Nouvelle-Aquitaine)'"
+                  "Value": "'1 sur 5 après une semaine pluvieuse'"
                 }
               }
             }
@@ -135,37 +155,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "762c3cafc83acf3c6048",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi pluie_taille"
-              }
-            },
-            "Property": "pluie_7_jours"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a9450c9cd7c3acbed868",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi pluie_taille"
-              }
-            },
-            "Property": "Part des feux de plus de 1 ha"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

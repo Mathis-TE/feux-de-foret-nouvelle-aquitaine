@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4d92d53fff9b096c6a3a",
   "position": {
-    "x": 650,
-    "y": 88,
-    "z": 4000,
-    "height": 300,
-    "width": 610,
-    "tabOrder": 4000
+    "x": 20,
+    "y": 92,
+    "z": 3000,
+    "height": 285,
+    "width": 620,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -47,8 +47,8 @@
                 }
               },
               "queryRef": "bi jour_departement.Feux par jour",
-              "nativeQueryRef": "Feux par jour",
-              "displayName": "Feux par jour"
+              "nativeQueryRef": "Feux par jour (moyenne)",
+              "displayName": "Feux par jour (moyenne)"
             }
           ]
         }
@@ -62,6 +62,26 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -100,7 +120,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gironde : nombre moyen de feux par jour, selon le danger annoncé'"
+                  "Value": "'Nombre moyen de feux par jour en Gironde, selon le danger annoncé'"
                 }
               }
             },
@@ -127,7 +147,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Si l''annonce est utile, les barres doivent monter de gauche à droite'"
+                  "Value": "'0,26 feu par jour « faible », 1,42 par jour « modéré », 1,60 par jour « élevé »'"
                 }
               }
             }

@@ -3,10 +3,10 @@
   "name": "1f6b0a8cb0f478309f01",
   "position": {
     "x": 642,
-    "y": 88,
+    "y": 92,
     "z": 5000,
     "width": 300,
-    "height": 92,
+    "height": 88,
     "tabOrder": 5000
   },
   "visual": {
@@ -47,6 +47,19 @@
             }
           }
         }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -63,7 +76,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Surface brûlée (hectares)'"
+                  "Value": "'Hectares brûlés'"
                 }
               }
             },

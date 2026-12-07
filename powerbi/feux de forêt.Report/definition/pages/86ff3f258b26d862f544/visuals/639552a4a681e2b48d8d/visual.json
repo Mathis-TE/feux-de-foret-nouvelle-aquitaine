@@ -3,11 +3,11 @@
   "name": "639552a4a681e2b48d8d",
   "position": {
     "x": 20,
-    "y": 88,
-    "z": 3000,
-    "height": 300,
-    "width": 620,
-    "tabOrder": 3000
+    "y": 387,
+    "z": 5000,
+    "height": 279,
+    "width": 820,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -83,6 +83,26 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -102,7 +122,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jours avec au moins un feu, selon le danger annoncé'"
+                  "Value": "'Sur 100 jours annoncés à chaque niveau, combien ont eu au moins un feu ?'"
                 }
               }
             },
@@ -129,7 +149,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gironde, Landes et Dordogne'"
+                  "Value": "'Même tendance dans les 3 départements voisins : plus le niveau monte, plus les jours de feu sont fréquents'"
                 }
               }
             }
@@ -265,8 +285,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
+        }
       },
       {
         "name": "f_niv_jd",
@@ -341,20 +360,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "3aa8e3cc433c5b9a7997",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi jour_departement"
-              }
-            },
-            "Property": "Part des jours avec départ"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

@@ -47,8 +47,8 @@
                 }
               },
               "queryRef": "bi commune.Départs pour 1 000 ha",
-              "nativeQueryRef": "Feux pour 1 000 ha",
-              "displayName": "Feux pour 1 000 ha"
+              "nativeQueryRef": "Feux pour 10 km²",
+              "displayName": "Feux pour 10 km²"
             }
           ]
         }
@@ -72,6 +72,39 @@
       }
     },
     "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "dataPoint": [
         {
           "properties": {
@@ -104,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Communes avec le plus de feux pour 1 000 hectares'"
+                  "Value": "'Communes avec le plus de feux par 10 km²'"
                 }
               }
             },
@@ -132,37 +165,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d46a9664909e004e8d74",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi commune"
-              }
-            },
-            "Property": "commune"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "f357a83bebf3ab77a5ac",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi commune"
-              }
-            },
-            "Property": "Départs pour 1 000 ha"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

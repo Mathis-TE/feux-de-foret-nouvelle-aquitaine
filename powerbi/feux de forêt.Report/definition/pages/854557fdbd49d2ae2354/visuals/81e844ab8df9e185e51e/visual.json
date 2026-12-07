@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "81e844ab8df9e185e51e",
   "position": {
-    "x": 650,
-    "y": 88,
-    "z": 4000,
+    "x": 20,
+    "y": 92,
+    "z": 3000,
     "height": 285,
-    "width": 610,
-    "tabOrder": 4000
+    "width": 620,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -64,6 +64,26 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -79,19 +99,6 @@
                       "Value": "'#C0582F'"
                     }
                   }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }
@@ -113,7 +120,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Plus l''air est sec, plus les jours de feu sont fréquents'"
+                  "Value": "'Air sec : un jour sur 7 a au moins un feu, contre 1 sur 200 par air humide'"
                 }
               }
             },
@@ -140,7 +147,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Part des jours avec au moins un feu : 30 % des jours les plus humides, 40 % du milieu, 30 % les plus secs'"
+                  "Value": "'Part des jours avec au moins un feu, selon l''humidité de l''air'"
                 }
               }
             }
@@ -152,7 +159,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f_var_hr",
+        "name": "f_deciles",
         "field": {
           "Column": {
             "Expression": {
@@ -202,36 +209,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "c870fbee5900a3d31e44",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi meteo_decile"
-              }
-            },
-            "Property": "Type de jour"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "47a4cdd0d618ff61476e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi meteo_decile"
-              }
-            },
-            "Property": "Taux de jours avec feu"
-          }
-        },
-        "type": "Advanced"
+        }
       }
     ]
   }

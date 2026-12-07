@@ -47,8 +47,8 @@
                 }
               },
               "queryRef": "bi feu.Part des départs en zone prioritaire",
-              "nativeQueryRef": "Feux en communes prioritaires (%)",
-              "displayName": "Feux en communes prioritaires (%)"
+              "nativeQueryRef": "Part des feux dans les communes prioritaires",
+              "displayName": "Part des feux dans les communes prioritaires"
             }
           ]
         }
@@ -72,6 +72,32 @@
       }
     },
     "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "dataPoint": [
         {
           "properties": {
@@ -131,7 +157,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Feux en communes prioritaires, 2006-2025'"
+                  "Value": "'Part des feux dans les communes prioritaires'"
                 }
               }
             },
@@ -158,7 +184,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ces communes font 20 % de la surface'"
+                  "Value": "'46 % jusqu''en 2021, 21 à 34 % depuis'"
                 }
               }
             }

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "La météo et les feux : ce qui va ensemble",
+                    "value": "Les feux partent surtout quand l'air est sec et qu'il fait chaud ; le vent compte peu",
                     "textStyle": {
                       "fontSize": "18pt",
                       "color": "#C0582F",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Quels jours les feux sont-ils les plus fréquents ? Ce sont des liens statistiques (les deux varient ensemble), pas des preuves de cause : beaucoup de feux sont allumés par des activités humaines, la météo les favorise ou non.",
+                    "value": "Question : quels temps vont avec les jours de feu ? 12 départements de Nouvelle-Aquitaine, chaque jour de 2006 à 2025. Les jours sont répartis en 3 groupes : les 30 % les moins favorables au feu, les 40 % du milieu, les 30 % les plus favorables.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#6B6B6B"

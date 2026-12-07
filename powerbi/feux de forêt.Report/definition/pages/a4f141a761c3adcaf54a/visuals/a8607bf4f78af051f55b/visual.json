@@ -51,25 +51,6 @@
             }
           ]
         },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "bi commune"
-                    }
-                  },
-                  "Property": "Départs pour 1 000 ha"
-                }
-              },
-              "queryRef": "bi commune.Départs pour 1 000 ha",
-              "nativeQueryRef": "Feux pour 1 000 ha",
-              "displayName": "Feux pour 1 000 ha"
-            }
-          ]
-        },
         "X": {
           "projections": [
             {
@@ -221,7 +202,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Une bulle par commune : plus elle est grosse, plus il y a eu de feux'"
+                  "Value": "'Grosse bulle = beaucoup de feux'"
                 }
               }
             }
@@ -229,79 +210,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "32afae0f02007f0003af",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi commune"
-              }
-            },
-            "Property": "lat"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "18f74b4599feabc8bdf1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi commune"
-              }
-            },
-            "Property": "lon"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a5e1a89ebbeb9eb0f613",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi feu"
-              }
-            },
-            "Property": "Départs"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "04c6b47f10d6fa0266b5",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi commune"
-              }
-            },
-            "Property": "Commune prioritaire"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b38fc06c21f75525527c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi commune"
-              }
-            },
-            "Property": "Départs pour 1 000 ha"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

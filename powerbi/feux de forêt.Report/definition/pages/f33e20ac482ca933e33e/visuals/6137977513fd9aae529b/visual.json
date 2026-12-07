@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "SDIS 33 : service départemental d'incendie et de secours de la Gironde (les pompiers). Sources : base des feux de forêt BDIFF 2006-2025 ; interventions des pompiers, ministère de l'Intérieur, 2008-2024 (pas de chiffre de 2010 à 2013) ; comptes des collectivités OFGL 2012-2025. Un seul très grand feu peut faire bondir la surface brûlée d'une année (2022).",
+                    "value": "SDIS 33 : service départemental d'incendie et de secours de la Gironde (les pompiers). Sources : base nationale des feux de forêt BDIFF 2006-2025 ; interventions des pompiers, ministère de l'Intérieur, 2008-2024 (pas de chiffre de 2010 à 2013) ; comptes des collectivités OFGL 2012-2025.",
                     "textStyle": {
                       "fontSize": "8pt",
                       "color": "#6B6B6B"

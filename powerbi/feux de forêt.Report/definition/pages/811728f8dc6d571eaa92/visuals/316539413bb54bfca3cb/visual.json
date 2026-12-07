@@ -3,7 +3,7 @@
   "name": "316539413bb54bfca3cb",
   "position": {
     "x": 20,
-    "y": 88,
+    "y": 92,
     "z": 3000,
     "height": 285,
     "width": 620,
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chaque année, combien de feux et de quelle origine (Gironde, 2006-2025)'"
+                  "Value": "'Nombre de feux par année, selon leur origine'"
                 }
               }
             },
@@ -160,7 +160,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'La part « inconnue » est grande : on ne peut pas dire quelle cause fait monter ou baisser le total'"
+                  "Value": "'6 feux sur 10 ont une cause inconnue'"
                 }
               }
             }
@@ -222,50 +222,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "7c2ae777b6a3889baffd",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi feu"
-              }
-            },
-            "Property": "annee"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "ea429cf6aae55d1db4fb",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi feu"
-              }
-            },
-            "Property": "Départs"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "3c9206dfaefb901d1de9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi feu"
-              }
-            },
-            "Property": "Origine"
-          }
-        },
-        "type": "Categorical"
+        }
       }
     ]
   }

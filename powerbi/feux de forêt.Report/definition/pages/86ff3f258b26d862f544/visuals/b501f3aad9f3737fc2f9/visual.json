@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "1117a9091dd5ea5967e0",
+  "name": "b501f3aad9f3737fc2f9",
   "position": {
-    "x": 20,
-    "y": 88,
-    "z": 3000,
+    "x": 650,
+    "y": 92,
+    "z": 4000,
     "height": 285,
-    "width": 620,
-    "tabOrder": 3000
+    "width": 610,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -43,12 +43,12 @@
                       "Entity": "bi jour_departement"
                     }
                   },
-                  "Property": "Feux par jour"
+                  "Property": "Nombre de jours"
                 }
               },
-              "queryRef": "bi jour_departement.Feux par jour",
-              "nativeQueryRef": "Feux par jour",
-              "displayName": "Feux par jour"
+              "queryRef": "bi jour_departement.Nombre de jours",
+              "nativeQueryRef": "Nombre de jours",
+              "displayName": "Nombre de jours"
             }
           ]
         }
@@ -64,6 +64,26 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -76,7 +96,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C0582F'"
+                      "Value": "'#2A78D6'"
                     }
                   }
                 }
@@ -100,7 +120,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Plus le danger annoncé est fort, plus il y a de feux'"
+                  "Value": "'Combien de jours sont annoncés à chaque niveau ? (Gironde, 2 étés)'"
                 }
               }
             },
@@ -127,7 +147,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nombre moyen de feux par jour et par département, Nouvelle-Aquitaine, étés 2024 et 2025'"
+                  "Value": "'Renforcer dès « modéré » revient à environ 55 jours de renfort sur 2 étés'"
                 }
               }
             }
@@ -139,7 +159,60 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f_annee_m",
+        "name": "f_dep_nb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi jour_departement"
+              }
+            },
+            "Property": "departement"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "bi jour_departement",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "departement"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Gironde'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "f_annee_nb",
         "field": {
           "Column": {
             "Expression": {
@@ -196,11 +269,10 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
+        }
       },
       {
-        "name": "f_niv_m",
+        "name": "f_niv_nb",
         "field": {
           "Column": {
             "Expression": {
@@ -272,20 +344,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "a75e50925c8be5f937d2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi jour_departement"
-              }
-            },
-            "Property": "Feux par jour"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

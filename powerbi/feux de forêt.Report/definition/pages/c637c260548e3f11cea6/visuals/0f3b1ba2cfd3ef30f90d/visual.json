@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "0f3b1ba2cfd3ef30f90d",
   "position": {
     "x": 20,
     "y": 672,
     "z": 2000,
-    "width": 1240,
     "height": 46,
+    "width": 1240,
     "tabOrder": 2000
   },
   "visual": {
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Comment lire : un feu est « couvert » s'il a démarré un jour où le renfort était en place. Règle A : renfort seulement quand le danger annoncé la veille est « élevé » ou plus. Règle B : dès « modéré ». Règle C : dès « modéré » dans les 62 communes prioritaires (voir page 2), dès « élevé » ailleurs. Sources : feux recensés (BDIFF), danger annoncé par Météo-France (Météo des forêts). Seulement 2 étés observés : résultats à confirmer.",
+                    "value": "Un feu est « couvert » s'il a démarré un jour où le renfort était en place. Règle C : renfort dès « modéré » dans les 62 communes prioritaires (page 2), dès « élevé » ailleurs. Seulement 2 étés observés, dont 2024 très calme (25 feux) : à confirmer avec les étés suivants. Le coût d'une journée de renfort n'est pas connu (à demander au SDIS). Sources : feux BDIFF, danger annoncé Météo des forêts (Météo-France).",
                     "textStyle": {
                       "fontSize": "8pt",
-                      "color": "#6B6B6B"
+                      "color": "#6b6b6b"
                     }
                   }
                 ]

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2a2da7dd9b34c8e2cc16",
+  "position": {
+    "x": 650,
+    "y": 262,
+    "z": 5000,
+    "height": 250,
+    "width": 610,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "libelle"
+                }
+              },
+              "queryRef": "bi kpi_options.libelle",
+              "nativeQueryRef": "Règle",
+              "active": true,
+              "displayName": "Règle"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "Jours de renfort, communes prioritaires"
+                }
+              },
+              "queryRef": "bi kpi_options.Jours de renfort, communes prioritaires",
+              "nativeQueryRef": "Jours de renfort, 62 communes prioritaires",
+              "displayName": "Jours de renfort, 62 communes prioritaires"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi kpi_options"
+                    }
+                  },
+                  "Property": "Jours de renfort, reste du département"
+                }
+              },
+              "queryRef": "bi kpi_options.Jours de renfort, reste du département",
+              "nativeQueryRef": "Jours de renfort, reste du département",
+              "displayName": "Jours de renfort, reste du département"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi kpi_options"
+                  }
+                },
+                "Property": "libelle"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Combien de jours de renfort faut-il payer ? (2 étés)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'La règle C renforce longtemps seulement les 62 communes prioritaires'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6b2f6b23637b80fa7ca7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "libelle"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dff6402348f3922a49b0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "Jours de renfort, communes prioritaires"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "82ab44c3884528cdeb80",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "Jours de renfort, reste du département"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

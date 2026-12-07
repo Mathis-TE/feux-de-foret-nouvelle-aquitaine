@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Où concentrer les moyens en Gironde ?",
+                    "value": "62 communes, 20 % du territoire, concentrent 45 % des feux de Gironde",
                     "textStyle": {
                       "fontSize": "18pt",
                       "color": "#C0582F",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Chaque feu est rattaché à la commune où il a démarré. On repère les communes où les feux sont les plus nombreux, et celles où ils sont les plus fréquents pour leur taille.",
+                    "value": "Question : où positionner les moyens ? Chaque feu de 2006 à 2025 est placé dans la commune où il a démarré. Les « communes prioritaires » sont les 62 communes qui ont eu le plus de feux par km² entre 2006 et 2020.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#6B6B6B"

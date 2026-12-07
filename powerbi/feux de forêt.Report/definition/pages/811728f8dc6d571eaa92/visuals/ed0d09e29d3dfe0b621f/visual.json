@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "ed0d09e29d3dfe0b621f",
   "position": {
     "x": 860,
-    "y": 383,
+    "y": 387,
     "z": 7000,
-    "height": 283,
     "width": 400,
+    "height": 279,
     "tabOrder": 7000
   },
   "visual": {
@@ -21,9 +21,9 @@
                   {
                     "value": "Ce que les données ne permettent pas de dire",
                     "textStyle": {
-                      "fontWeight": "bold",
                       "fontSize": "12pt",
-                      "color": "#c0582f"
+                      "color": "#C0582F",
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Combien de temps un feu met à être éteint : la base nationale des feux donne l'heure de l'alerte, mais pas l'heure à laquelle le feu est maîtrisé ou éteint.",
+                    "value": "Combien de temps un feu met à être éteint : la base nationale des feux donne l'heure de l'alerte, pas l'heure à laquelle le feu est maîtrisé.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#6b6b6b"
+                      "color": "#6B6B6B"
                     }
                   }
                 ]
@@ -42,10 +42,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Si plus de pompiers éteignent plus vite : le nombre de pompiers engagés sur chaque feu n'est pas publié ; on ne connaît que des totaux par année et par département.",
+                    "value": "Si plus de pompiers éteignent plus vite : le nombre de pompiers engagés sur chaque feu n'est pas publié, seulement des totaux par année.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#6b6b6b"
+                      "color": "#6B6B6B"
                     }
                   }
                 ]
@@ -53,10 +53,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ce qu'on peut montrer à la place : la surface brûlée, qui dit jusqu'où le feu est allé, et la pluie des jours précédents (graphique à gauche).",
+                    "value": "À la place, on montre la surface brûlée (jusqu'où le feu est allé) et la pluie des jours précédents.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#6b6b6b"
+                      "color": "#6B6B6B"
                     }
                   }
                 ]

@@ -3,10 +3,10 @@
   "name": "9ef42c280b0e6337a665",
   "position": {
     "x": 954,
-    "y": 88,
+    "y": 92,
     "z": 6000,
     "width": 300,
-    "height": 92,
+    "height": 88,
     "tabOrder": 6000
   },
   "visual": {
@@ -27,8 +27,8 @@
                 }
               },
               "queryRef": "bi feu.Part des départs en zone prioritaire",
-              "nativeQueryRef": "Feux en communes prioritaires (%)",
-              "displayName": "Feux en communes prioritaires (%)"
+              "nativeQueryRef": "Part des feux dans les communes prioritaires",
+              "displayName": "Part des feux dans les communes prioritaires"
             }
           ]
         }
@@ -42,6 +42,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

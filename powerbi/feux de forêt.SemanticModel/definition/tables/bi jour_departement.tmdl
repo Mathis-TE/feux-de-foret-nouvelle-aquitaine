@@ -11,6 +11,11 @@ table 'bi jour_departement'
 		displayFolder: Météo et jours
 		lineageTag: ad492f10-d9e9-4fac-9242-366c29beddf6
 
+	measure 'Nombre de jours' = COUNTROWS('bi jour_departement')
+		formatString: #,0
+		displayFolder: Direction
+		lineageTag: 0d162e7b-cbf7-41d2-8ebb-3fc2e762ff1a
+
 	column date
 		dataType: dateTime
 		formatString: Long Date

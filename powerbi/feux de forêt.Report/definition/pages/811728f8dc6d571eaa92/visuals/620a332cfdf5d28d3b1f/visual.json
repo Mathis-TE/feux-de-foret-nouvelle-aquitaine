@@ -3,7 +3,7 @@
   "name": "620a332cfdf5d28d3b1f",
   "position": {
     "x": 650,
-    "y": 88,
+    "y": 92,
     "z": 4000,
     "height": 285,
     "width": 610,
@@ -79,6 +79,26 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -98,7 +118,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quelles causes brûlent le plus de surface ? (Gironde, 2006-2025)'"
+                  "Value": "'Part des feux et part des hectares brûlés, selon la cause'"
                 }
               }
             },
@@ -125,7 +145,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Part des feux et part de la surface brûlée, selon la cause'"
+                  "Value": "'Volontaires : 5 % des feux, 45 % des hectares (Landiras, 2022)'"
                 }
               }
             }
@@ -187,50 +207,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "1678b37b6c4c37b87bb5",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi feu"
-              }
-            },
-            "Property": "Cause du feu"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "1ba463b9963208add259",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi feu"
-              }
-            },
-            "Property": "Part des feux (cause)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "4d913eb2b06ad2fa82ad",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi feu"
-              }
-            },
-            "Property": "Part de la surface (cause)"
-          }
-        },
-        "type": "Advanced"
+        }
       }
     ]
   }

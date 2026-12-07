@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Quand renforcer les pompiers l'été 2027 ?",
+                    "value": "Renforcer dès le danger « modéré » couvre 79 feux sur 128, contre 8 au niveau « élevé »",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "18pt",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Les jours où le danger d'incendie est annoncé fort, le SDIS peut mettre plus de pompiers et de camions prêts à partir : c'est le « renfort ». On compare 3 règles possibles sur les étés 2024 et 2025 en Gironde.",
+                    "value": "Question : à partir de quel niveau de danger annoncé la veille faut-il renforcer les pompiers l'été ? Test sur les étés 2024 et 2025 en Gironde : 128 feux sont partis pendant les mois où le danger est publié (juin à septembre).",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#6b6b6b"

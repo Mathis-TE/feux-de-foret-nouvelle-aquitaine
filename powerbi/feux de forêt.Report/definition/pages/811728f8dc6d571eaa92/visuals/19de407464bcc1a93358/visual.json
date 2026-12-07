@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source : base nationale des feux de forêt (BDIFF) 2006-2025, météo Open-Meteo. La cause est déclarée après enquête et reste souvent inconnue. La surface brûlée dépend de quelques très grands feux : en 2022, trois feux (Landiras et La Teste-de-Buch) font à eux seuls 70 % de la surface brûlée de toute la période ; la part « acte volontaire » vient surtout du feu de Landiras. Les liens montrés sont des corrélations, pas des preuves de cause.",
+                    "value": "En 2022, trois feux (Landiras et La Teste-de-Buch) font à eux seuls 70 % des hectares brûlés de toute la période ; la part des feux volontaires vient surtout du feu de Landiras. Sources : base nationale des feux de forêt (BDIFF) 2006-2025, météo Open-Meteo. Les liens montrés sont des corrélations, pas des preuves de cause.",
                     "textStyle": {
                       "fontSize": "8pt",
                       "color": "#6B6B6B"

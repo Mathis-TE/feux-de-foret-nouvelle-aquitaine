@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Le danger annoncé la veille prévient-il bien des feux ?",
+                    "value": "Un jour annoncé « modéré » compte 5 fois plus de feux qu'un jour « faible »",
                     "textStyle": {
                       "fontSize": "18pt",
                       "color": "#C0582F",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Chaque jour d'été, Météo-France annonce pour chaque département un niveau de danger d'incendie : faible, modéré, élevé ou très élevé. On vérifie qu'il y a bien plus de feux les jours annoncés plus dangereux (étés 2024 et 2025).",
+                    "value": "Question : peut-on se fier au niveau de danger annoncé la veille par Météo-France pour décider du renfort ? Gironde, étés 2024 et 2025 (240 jours publiés). Faible = vert, modéré = jaune, élevé = orange, très élevé = rouge.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#6B6B6B"

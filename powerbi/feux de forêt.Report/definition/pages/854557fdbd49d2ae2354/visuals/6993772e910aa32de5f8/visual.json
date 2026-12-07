@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6993772e910aa32de5f8",
   "position": {
-    "x": 20,
-    "y": 383,
-    "z": 5000,
-    "height": 283,
-    "width": 400,
-    "tabOrder": 5000
+    "x": 650,
+    "y": 387,
+    "z": 6000,
+    "height": 279,
+    "width": 610,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -79,6 +79,26 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -98,7 +118,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jours chauds et secs : peu de jours, beaucoup de feux'"
+                  "Value": "'Jours chauds et secs : 13 % des jours de l''année, mais 46 % des feux'"
                 }
               }
             },
@@ -125,7 +145,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Plus de 23 °C et moins de 45 % d''humidité de l''air (2006-2025)'"
+                  "Value": "'Comparer, pour chaque type de jour, la part des jours et la part des feux'"
                 }
               }
             }

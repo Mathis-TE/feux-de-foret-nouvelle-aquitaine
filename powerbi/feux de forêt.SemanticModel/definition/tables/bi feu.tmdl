@@ -269,6 +269,22 @@ table 'bi feu'
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Taille du feu' = SWITCH('bi feu'[classe_taille], "1. < 1 ha", "Moins de 1 ha", "2. 1-10 ha", "1 à 10 ha", "3. 10-100 ha", "10 à 100 ha", "4. 100-1 000 ha", "100 à 1 000 ha", "Plus de 1 000 ha")
+		dataType: string
+		lineageTag: c09dc910-adb0-42bf-826f-6a33b02458ed
+		summarizeBy: none
+		sortByColumn: classe_taille
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mois de l''année' = SWITCH('bi feu'[mois], 1, "janv.", 2, "févr.", 3, "mars", 4, "avr.", 5, "mai", 6, "juin", 7, "juil.", 8, "août", 9, "sept.", 10, "oct.", 11, "nov.", 12, "déc.")
+		dataType: string
+		lineageTag: aff3a0bd-2589-45a0-9bb7-dbdceb9ba4f8
+		summarizeBy: none
+		sortByColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'bi feu' = m
 		mode: import
 		source =

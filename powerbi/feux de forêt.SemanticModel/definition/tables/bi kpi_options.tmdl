@@ -41,6 +41,36 @@ table 'bi kpi_options'
 		displayFolder: Contexte
 		lineageTag: 000aaf25-0ffc-4d66-abed-c62ee672e766
 
+	measure 'Feux tombés un jour de renfort' = SUM('bi kpi_options'[departs_couverts])
+		formatString: #,0
+		displayFolder: Direction
+		lineageTag: 2a6c481d-0bfc-477c-9e02-c23b0361c201
+
+	measure 'Feux des étés' = SUM('bi kpi_options'[departs_fenetre])
+		formatString: #,0
+		displayFolder: Direction
+		lineageTag: 93e73897-f72a-40f5-a80d-3897f82b683d
+
+	measure 'Feux couverts sur le total' = FORMAT(SUM('bi kpi_options'[departs_couverts]), "0") & " sur " & FORMAT(SUM('bi kpi_options'[departs_fenetre]), "0")
+		formatString: General
+		displayFolder: Direction
+		lineageTag: 2dac0df2-175a-452b-b3d1-0c9c7691aca1
+
+	measure 'Jours de renfort, communes prioritaires' = SUM('bi kpi_options'[jours_renfort_zone])
+		formatString: #,0
+		displayFolder: Direction
+		lineageTag: 58224772-5be2-4d2b-867d-79b328a40615
+
+	measure 'Jours de renfort, reste du département' = SUM('bi kpi_options'[jours_renfort_hors_zone])
+		formatString: #,0
+		displayFolder: Direction
+		lineageTag: 928013c4-765b-4b03-abda-1360241f8fc8
+
+	measure 'Jours de renfort sans aucun feu' = SUM('bi kpi_options'[jours_declenches_sans_depart])
+		formatString: #,0
+		displayFolder: Direction
+		lineageTag: f1a6f27d-6f88-4716-8d82-1cc4920618a7
+
 	column option
 		dataType: string
 		lineageTag: 3cf991ba-022b-4c53-aa5a-1dcc06f9713f
@@ -153,6 +183,22 @@ table 'bi kpi_options'
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jours_renfort_zone
+		dataType: int64
+		lineageTag: eb470c37-28f2-4d30-a9eb-c68197687279
+		summarizeBy: none
+		sourceColumn: jours_renfort_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column jours_renfort_hors_zone
+		dataType: int64
+		lineageTag: 5c56653e-cbd1-4515-9b59-d94b56f03d8b
+		summarizeBy: none
+		sourceColumn: jours_renfort_hors_zone
+
+		annotation SummarizationSetBy = Automatic
 
 	partition 'bi kpi_options' = m
 		mode: import

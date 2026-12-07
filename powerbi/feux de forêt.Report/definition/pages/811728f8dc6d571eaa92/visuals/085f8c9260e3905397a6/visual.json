@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pourquoi les feux partent, et jusqu'où ils brûlent",
+                    "value": "Les feux volontaires sont rares (1 sur 20) mais ont brûlé près de la moitié des hectares",
                     "textStyle": {
                       "fontSize": "18pt",
                       "color": "#C0582F",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Les feux de Gironde selon leur cause (acte volontaire, accident, imprudence, foudre) et la surface qu'ils brûlent, de 2006 à 2025. Attention : la cause n'est connue que pour environ 4 feux sur 10.",
+                    "value": "Question : pourquoi les feux partent-ils et jusqu'où brûlent-ils ? Gironde, 2006-2025. Attention : la cause n'est connue que pour 4 feux sur 10 (enquête souvent sans conclusion).",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#6B6B6B"

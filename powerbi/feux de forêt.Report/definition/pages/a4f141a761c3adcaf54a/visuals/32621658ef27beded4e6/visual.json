@@ -27,8 +27,8 @@
                 }
               },
               "queryRef": "bi commune.Départs pour 1 000 ha",
-              "nativeQueryRef": "Feux pour 1 000 ha",
-              "displayName": "Feux pour 1 000 ha"
+              "nativeQueryRef": "Feux pour 10 km²",
+              "displayName": "Feux pour 10 km²"
             }
           ]
         },
@@ -86,21 +86,21 @@
             "zoom": {
               "expr": {
                 "Literal": {
-                  "Value": "7.87D"
+                  "Value": "6.6D"
                 }
               }
             },
             "centerLatitude": {
               "expr": {
                 "Literal": {
-                  "Value": "44.78493161113667D"
+                  "Value": "44.82785780774615D"
                 }
               }
             },
             "centerLongitude": {
               "expr": {
                 "Literal": {
-                  "Value": "-0.6559182778710237D"
+                  "Value": "-0.6197290147288026D"
                 }
               }
             }
@@ -169,7 +169,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Où les feux sont les plus fréquents, à surface égale'"
+                  "Value": "'Où les feux sont les plus fréquents par km²'"
                 }
               }
             },
@@ -196,7 +196,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Plus la couleur est chaude, plus il y a de feux par hectare'"
+                  "Value": "'Couleur intense = beaucoup de feux par km²'"
                 }
               }
             }
@@ -204,51 +204,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "34df8eaa1d2a0ccfb028",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi commune"
-              }
-            },
-            "Property": "lat"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9834cb446805e188e144",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi commune"
-              }
-            },
-            "Property": "lon"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "dde897f71fd4bbedd939",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi commune"
-              }
-            },
-            "Property": "Départs pour 1 000 ha"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

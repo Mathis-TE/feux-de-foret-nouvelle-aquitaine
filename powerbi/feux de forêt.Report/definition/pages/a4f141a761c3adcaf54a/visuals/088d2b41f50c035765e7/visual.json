@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Commune prioritaire : une des 62 communes de Gironde qui ont eu le plus de feux par hectare entre 2006 et 2020 ; ensemble, elles couvrent 20 % du département. Le danger annoncé par Météo-France est donné pour tout le département, mais chaque feu est situé dans sa commune : c'est ce qui permet ces cartes. Source : base nationale des feux de forêt (BDIFF) 2006-2025. Une petite commune avec 1 ou 2 feux peut sortir haut au classement par hectare.",
+                    "value": "Le danger annoncé par Météo-France ne distingue pas les communes (un seul niveau par département) ; la commune vient de la base nationale des feux (BDIFF). Une petite commune avec 1 ou 2 feux peut sortir haut au classement par km². Depuis 2022, la part des feux dans les communes prioritaires baisse : la liste est à mettre à jour.",
                     "textStyle": {
                       "fontSize": "8pt",
                       "color": "#6B6B6B"

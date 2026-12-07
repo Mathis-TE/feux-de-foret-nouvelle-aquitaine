@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "32fe2b450fd75663b451",
+  "name": "900e5da3047a1a463827",
   "position": {
-    "x": 330,
-    "y": 398,
-    "z": 6000,
-    "height": 268,
-    "width": 930,
-    "tabOrder": 6000
+    "x": 20,
+    "y": 387,
+    "z": 5000,
+    "height": 279,
+    "width": 620,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -20,35 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "bi kpi_seuil"
+                      "Entity": "bi meteo_decile"
                     }
                   },
-                  "Property": "departement"
+                  "Property": "Type de jour"
                 }
               },
-              "queryRef": "bi kpi_seuil.departement",
-              "nativeQueryRef": "Département",
+              "queryRef": "bi meteo_decile.Type de jour",
+              "nativeQueryRef": "Type de jour",
               "active": true,
-              "displayName": "Département"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "bi kpi_seuil"
-                    }
-                  },
-                  "Property": "seuil_libelle"
-                }
-              },
-              "queryRef": "bi kpi_seuil.seuil_libelle",
-              "nativeQueryRef": "Renfort dès le niveau",
-              "displayName": "Renfort dès le niveau"
+              "displayName": "Type de jour"
             }
           ]
         },
@@ -59,15 +40,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "bi kpi_seuil"
+                      "Entity": "bi meteo_decile"
                     }
                   },
-                  "Property": "Couverture du seuil"
+                  "Property": "Taux de jours avec feu"
                 }
               },
-              "queryRef": "bi kpi_seuil.Couverture du seuil",
-              "nativeQueryRef": "Feux couverts (%)",
-              "displayName": "Feux couverts (%)"
+              "queryRef": "bi meteo_decile.Taux de jours avec feu",
+              "nativeQueryRef": "Jours avec au moins un feu (%)",
+              "displayName": "Jours avec au moins un feu (%)"
             }
           ]
         }
@@ -81,6 +62,43 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A78D6'"
+                    }
+                  }
                 }
               }
             }
@@ -102,7 +120,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Part des feux couverts selon le niveau qui déclenche le renfort'"
+                  "Value": "'Le vent ne fait pas partir plus de feux'"
                 }
               }
             },
@@ -129,7 +147,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gironde, Landes et Dordogne : renforcer dès « modéré » couvre beaucoup plus de feux, mais coûte plus de jours'"
+                  "Value": "'Part des jours avec au moins un feu, selon le vent'"
                 }
               }
             }
@@ -141,15 +159,15 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f_dep_ks",
+        "name": "f_vent",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "bi kpi_seuil"
+                "Entity": "bi meteo_decile"
               }
             },
-            "Property": "departement"
+            "Property": "variable"
           }
         },
         "type": "Categorical",
@@ -158,7 +176,7 @@
           "From": [
             {
               "Name": "t",
-              "Entity": "bi kpi_seuil",
+              "Entity": "bi meteo_decile",
               "Type": 0
             }
           ],
@@ -174,7 +192,7 @@
                             "Source": "t"
                           }
                         },
-                        "Property": "departement"
+                        "Property": "variable"
                       }
                     }
                   ],
@@ -182,21 +200,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Gironde'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Landes'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Dordogne'"
+                          "Value": "'Vent'"
                         }
                       }
                     ]

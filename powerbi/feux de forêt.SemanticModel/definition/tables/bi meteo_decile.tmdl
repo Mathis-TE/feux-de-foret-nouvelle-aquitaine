@@ -55,9 +55,9 @@ table 'bi meteo_decile'
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Type de jour' = SWITCH(TRUE(), 'bi meteo_decile'[decile] <= 3, "Jours humides", 'bi meteo_decile'[decile] <= 7, "Jours moyens", "Jours secs")
+	column 'Type de jour' = VAR g = SWITCH(TRUE(), 'bi meteo_decile'[decile] <= 3, 1, 'bi meteo_decile'[decile] <= 7, 2, 3) RETURN SWITCH('bi meteo_decile'[variable], "Humidité de l'air", SWITCH(g, 1, "Air humide", 2, "Air moyen", "Air sec"), "Humidité du sol", SWITCH(g, 1, "Sol humide", 2, "Sol moyen", "Sol sec"), "Température", SWITCH(g, 1, "Jours frais", 2, "Jours doux", "Jours chauds"), SWITCH(g, 1, "Peu de vent", 2, "Vent moyen", "Vent fort"))
 		dataType: string
-		lineageTag: 351ab4c7-b959-4337-8ac0-1e1cbc14b73e
+		lineageTag: 05483c92-d1af-4407-957a-0e5f549d7650
 		summarizeBy: none
 		sortByColumn: 'Ordre type de jour'
 
@@ -65,7 +65,7 @@ table 'bi meteo_decile'
 
 	column 'Ordre type de jour' = SWITCH(TRUE(), 'bi meteo_decile'[decile] <= 3, 1, 'bi meteo_decile'[decile] <= 7, 2, 3)
 		dataType: int64
-		lineageTag: 47a6386d-5ea1-442c-8c18-e473261fadde
+		lineageTag: 80405575-6038-4a77-81a0-e09c7ba62045
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "08d439a415dd1a66eaf1",
   "position": {
-    "x": 650,
-    "y": 88,
-    "z": 4000,
-    "height": 290,
-    "width": 610,
-    "tabOrder": 4000
+    "x": 840,
+    "y": 92,
+    "z": 5000,
+    "height": 285,
+    "width": 420,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -23,10 +23,10 @@
                       "Entity": "bi feu"
                     }
                   },
-                  "Property": "mois"
+                  "Property": "Mois de l'année"
                 }
               },
-              "queryRef": "bi feu.mois",
+              "queryRef": "bi feu.Mois de l'année",
               "nativeQueryRef": "Mois",
               "active": true,
               "displayName": "Mois"
@@ -52,26 +52,42 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "bi feu"
-                  }
-                },
-                "Property": "mois"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "dataPoint": [
         {
           "properties": {
@@ -104,7 +120,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nombre de feux par mois (2006-2025)'"
+                  "Value": "'Feux par mois (total 2006-2025)'"
                 }
               }
             },
@@ -131,7 +147,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Le danger n''est annoncé que de juin à septembre'"
+                  "Value": "'Pics en mars-avril et en juillet-août'"
                 }
               }
             }

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "8b9717a66a769a29ccec",
+  "name": "fab134782c22535367ac",
   "position": {
-    "x": 650,
-    "y": 500,
-    "z": 6000,
-    "height": 166,
-    "width": 610,
-    "tabOrder": 6000
+    "x": 430,
+    "y": 92,
+    "z": 4000,
+    "height": 285,
+    "width": 400,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -20,16 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "bi kpi_seuil"
+                      "Entity": "bi feu"
                     }
                   },
-                  "Property": "seuil_libelle"
+                  "Property": "annee"
                 }
               },
-              "queryRef": "bi kpi_seuil.seuil_libelle",
-              "nativeQueryRef": "Renfort dès le niveau",
+              "queryRef": "bi feu.annee",
+              "nativeQueryRef": "Année",
               "active": true,
-              "displayName": "Renfort dès le niveau"
+              "displayName": "Année"
             }
           ]
         },
@@ -40,18 +40,35 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "bi kpi_seuil"
+                      "Entity": "bi feu"
                     }
                   },
-                  "Property": "Couverture du seuil"
+                  "Property": "Surface brûlée (ha)"
                 }
               },
-              "queryRef": "bi kpi_seuil.Couverture du seuil",
-              "nativeQueryRef": "Feux couverts (%)",
-              "displayName": "Feux couverts (%)"
+              "queryRef": "bi feu.Surface brûlée (ha)",
+              "nativeQueryRef": "Surface brûlée (ha)",
+              "displayName": "Surface brûlée (ha)"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi feu"
+                  }
+                },
+                "Property": "annee"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -61,7 +78,20 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -76,9 +106,36 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C0582F'"
+                      "Value": "'#2A78D6'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "2005.5D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "2025.5D"
                 }
               }
             }
@@ -100,7 +157,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Avec une seule règle pour toute la Gironde'"
+                  "Value": "'Hectares brûlés par année'"
                 }
               }
             },
@@ -127,7 +184,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Part des feux couverts si on renforce dès ce niveau de danger'"
+                  "Value": "'2022 : 81 % des hectares de 20 ans'"
                 }
               }
             }
@@ -139,12 +196,12 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f_seuil_33",
+        "name": "f_sa_33",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "bi kpi_seuil"
+                "Entity": "bi feu"
               }
             },
             "Property": "code_dep"
@@ -156,7 +213,7 @@
           "From": [
             {
               "Name": "t",
-              "Entity": "bi kpi_seuil",
+              "Entity": "bi feu",
               "Type": 0
             }
           ],

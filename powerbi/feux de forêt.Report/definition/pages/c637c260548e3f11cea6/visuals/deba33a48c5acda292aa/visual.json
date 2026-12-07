@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "deba33a48c5acda292aa",
   "position": {
-    "x": 650,
-    "y": 294,
-    "z": 5000,
-    "height": 196,
-    "width": 610,
-    "tabOrder": 5000
+    "x": 650.13538262649479,
+    "y": 511.87129672855241,
+    "z": 6000,
+    "height": 159.83720568343688,
+    "width": 602.086161286075,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -63,15 +63,32 @@
                       "Entity": "bi kpi_options"
                     }
                   },
-                  "Property": "Couverture C"
+                  "Property": "Feux couverts sur le total"
                 }
               },
-              "queryRef": "bi kpi_options.Couverture C",
-              "nativeQueryRef": "Feux couverts (%)",
-              "displayName": "Feux couverts (%)"
+              "queryRef": "bi kpi_options.Feux couverts sur le total",
+              "nativeQueryRef": "Feux couverts",
+              "displayName": "Feux couverts"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi kpi_options"
+                  }
+                },
+                "Property": "libelle"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {
@@ -94,6 +111,39 @@
             }
           }
         }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "unfrozen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "showExpandCollapseButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -110,7 +160,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Été par été : part des feux couverts'"
+                  "Value": "'Été par été : feux couverts sur le total de l''été'"
                 }
               }
             },
@@ -136,7 +186,79 @@
             }
           }
         }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d6df10df915d386e7be3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "libelle"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "aaf4b3b7f5f1b23653c3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "saison"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ceb747077c0320ce15f3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi kpi_options"
+              }
+            },
+            "Property": "Feux couverts sur le total"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

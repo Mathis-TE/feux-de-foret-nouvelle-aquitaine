@@ -3,9 +3,9 @@
   "name": "57c34eabc6d1706a1081",
   "position": {
     "x": 20,
-    "y": 383,
+    "y": 387,
     "z": 5000,
-    "height": 283,
+    "height": 279,
     "width": 400,
     "tabOrder": 5000
   },
@@ -23,10 +23,10 @@
                       "Entity": "bi feu"
                     }
                   },
-                  "Property": "classe_taille"
+                  "Property": "Taille du feu"
                 }
               },
-              "queryRef": "bi feu.classe_taille",
+              "queryRef": "bi feu.Taille du feu",
               "nativeQueryRef": "Surface brûlée par le feu",
               "active": true,
               "displayName": "Surface brûlée par le feu"
@@ -52,23 +52,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "bi feu"
-                  }
-                },
-                "Property": "classe_taille"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -82,13 +65,19 @@
                 }
               }
             },
-            "labelPrecision": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "1D"
                 }
               }
-            },
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
@@ -115,19 +104,6 @@
             }
           }
         }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -144,7 +120,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'La plupart des feux restent petits'"
+                  "Value": "'8 feux sur 10 brûlent moins d''un hectare'"
                 }
               }
             },
@@ -171,7 +147,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nombre de feux selon la surface brûlée (Gironde, 2006-2025)'"
+                  "Value": "'Seuls 15 feux ont dépassé 100 hectares en 20 ans'"
                 }
               }
             }
@@ -233,36 +209,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "98ff7f650b2a896d61d0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi feu"
-              }
-            },
-            "Property": "classe_taille"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "aadab35a89d21dddb263",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bi feu"
-              }
-            },
-            "Property": "Départs"
-          }
-        },
-        "type": "Advanced"
+        }
       }
     ]
   }

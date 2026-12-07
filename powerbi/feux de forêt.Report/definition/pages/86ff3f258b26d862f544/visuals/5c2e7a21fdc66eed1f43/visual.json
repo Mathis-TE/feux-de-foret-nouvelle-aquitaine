@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "5c2e7a21fdc66eed1f43",
   "position": {
-    "x": 20,
-    "y": 398,
-    "z": 5000,
-    "width": 300,
-    "height": 268,
-    "tabOrder": 5000
+    "x": 850,
+    "y": 387,
+    "z": 6000,
+    "width": 410,
+    "height": 279,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "card",
@@ -47,6 +47,19 @@
             }
           }
         }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -63,7 +76,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Feux de Gironde en dehors de l''été, quand aucun danger n''est annoncé'"
+                  "Value": "'Part des feux de Gironde partis hors de l''été, quand aucun danger n''est annoncé (2024-2025)'"
                 }
               }
             },

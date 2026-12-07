@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Contexte : les feux et les pompiers de Gironde dans le temps",
+                    "value": "Moins de feux qu'il y a 20 ans, mais 2022 a brûlé à elle seule 28 700 hectares",
                     "textStyle": {
                       "fontSize": "18pt",
                       "color": "#C0582F",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Combien de feux, quelle surface brûlée, à quelle période de l'année, et ce que font et dépensent les pompiers de Gironde (SDIS 33). Tous les graphiques par année couvrent 2006-2025, la période étudiée : une courbe commence plus tard quand la source n'existe pas avant.",
+                    "value": "Gironde, 2006-2025 : nombre de feux, hectares brûlés, période de l'année, activité et dépenses des pompiers de Gironde (SDIS 33).",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#6B6B6B"
