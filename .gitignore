@@ -4,3 +4,7 @@
 # Jupyter
 .ipynb_checkpoints/
 __pycache__/
+
+# Ancien entrepôt DuckDB (remplacé par PostgreSQL)
+warehouse/
+*.duckdb
