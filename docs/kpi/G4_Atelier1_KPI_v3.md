@@ -1,9 +1,9 @@
 ---
 title: "Atelier 1 KPI : de la décision au premier chiffre"
-subtitle: "Groupe GXX · Ahmed ABBADI, Amine ASBANE, Mathis TE · MD5 HETIC 2026/2027 · version 3, mise à jour du 7 décembre 2026 (séance du 19 novembre 2026)"
+subtitle: "Groupe G4 · Ahmed ABBADI, Amine ASBANE, Mathis TE · MD5 HETIC 2026/2027 · version 3, mise à jour du 7 décembre 2026 (séance du 19 novembre 2026)"
 ---
 
-**Territoire :** Gironde (33) · **Décideur :** direction du SDIS 33 · **Fichier de calcul :** `GXX_Atelier1_calcul.ipynb`, à lancer depuis la racine du dépôt `feux-de-foret-nouvelle-aquitaine` une fois l'entrepôt PostgreSQL construit (voir le README). **Tableau de bord :** `powerbi/feux de forêt.pbip`, page « Décision D2 ».
+**Territoire :** Gironde (33) · **Décideur :** direction du SDIS 33 · **Fichier de calcul :** `G4_Atelier1_calcul.ipynb`, à lancer depuis la racine du dépôt `feux-de-foret-nouvelle-aquitaine` une fois l'entrepôt PostgreSQL construit (voir le README). **Tableau de bord :** `powerbi/feux de forêt.pbip`, page « Décision D2 ».
 
 Méthode et vocabulaire du polycopié « Définition de KPIs » (sections 1 à 9). Tous les chiffres sont produits par le notebook à partir de l'entrepôt PostgreSQL (couche gold) et peuvent être recalculés tels quels.
 

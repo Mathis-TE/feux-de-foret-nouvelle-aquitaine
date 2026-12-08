@@ -39,7 +39,7 @@ Rendu « de la décision au premier chiffre » (`docs/kpi/`) : trois règles de 
 5. **Quatre tests automatiques** (`gold.v_tests`) et **trois requêtes décisionnelles** R1-R3 (`sql/requetes_decisionnelles.sql`, résultats dans `docs/resultats-requetes.md`).
 6. **Docker** : `docker-compose.yml` lance PostgreSQL 17 (publié sur `localhost:5433`) et un conteneur Python 3.12 avec JupyterLab (`localhost:8888`). Le dépôt est monté dans le conteneur. Mode d'emploi dans le README.
 7. **Notebook refait** (`nouvelle_aquitaine.ipynb`) : partie 1 = statistiques des données brutes et bilan des données exploitées ou non ; partie 2 = réponses aux questions depuis PostgreSQL ; partie 3 = préparation du machine learning (cible `feu_lendemain`, corrélations, ACP, k-means des jours et des communes, plan de modélisation).
-8. **KPI v3** (`docs/kpi/GXX_Atelier1_KPI_v3.md`, `GXX_Atelier1_calcul.ipynb`) : KPI recalculés sur l'entrepôt.
+8. **KPI v3** (`docs/kpi/G4_Atelier1_KPI_v3.md`, `G4_Atelier1_calcul.ipynb`) : KPI recalculés sur l'entrepôt.
 9. **Rapport Power BI** (`powerbi/feux de forêt.pbip`), version « direction générale » : 6 pages dont le titre est la conclusion chiffrée, sans jargon (« feu », « renfort », « communes prioritaires ») :
    1. Quand renforcer ? (les 3 règles, été 2024 et 2025) ;
    2. Où renforcer ? (cartes, communes prioritaires) ;
