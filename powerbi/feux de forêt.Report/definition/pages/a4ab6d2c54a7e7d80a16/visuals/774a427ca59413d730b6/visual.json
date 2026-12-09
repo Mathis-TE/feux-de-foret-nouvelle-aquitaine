@@ -1,0 +1,184 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "774a427ca59413d730b6",
+  "position": {
+    "x": 20,
+    "y": 92,
+    "z": 3000,
+    "width": 620,
+    "height": 282,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi qr_distance_caserne"
+                    }
+                  },
+                  "Property": "distance_caserne"
+                }
+              },
+              "queryRef": "bi qr_distance_caserne.distance_caserne",
+              "nativeQueryRef": "Distance à la caserne la plus proche",
+              "displayName": "Distance à la caserne la plus proche"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi qr_distance_caserne"
+                        }
+                      },
+                      "Property": "part_feux_1ha_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi qr_distance_caserne.part_feux_1ha_pct)",
+              "nativeQueryRef": "Feux de 1 ha ou plus",
+              "displayName": "Feux de 1 ha ou plus"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi qr_distance_caserne"
+                        }
+                      },
+                      "Property": "part_feux_10ha_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi qr_distance_caserne.part_feux_10ha_pct)",
+              "nativeQueryRef": "Feux de 10 ha ou plus",
+              "displayName": "Feux de 10 ha ou plus"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi qr_distance_caserne"
+                  }
+                },
+                "Property": "distance_caserne"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Plus la caserne est loin, plus les feux dépassent 1 hectare'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gironde 2006-2025, selon la distance entre la commune et la caserne la plus proche'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

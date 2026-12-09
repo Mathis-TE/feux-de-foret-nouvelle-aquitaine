@@ -1,0 +1,56 @@
+table 'bi reco_cout_reference'
+	lineageTag: 86401efe-7b2e-510a-b862-61c488ab6700
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 93276701-7c48-5467-ac1b-79b7d7c1e0a7
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column poste
+		dataType: string
+		lineageTag: 21ff4f08-0c41-5603-8c8d-aac63e5cb6a7
+		summarizeBy: none
+		sourceColumn: poste
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column valeur
+		dataType: double
+		formatString: #,0
+		lineageTag: 5cbf4383-e735-59b7-8fea-1a3ef84f20f8
+		summarizeBy: sum
+		sourceColumn: valeur
+
+		annotation SummarizationSetBy = Automatic
+
+	column unite
+		dataType: string
+		lineageTag: c010393c-7f3b-53a7-9313-f1cbba206b5d
+		summarizeBy: none
+		sourceColumn: unite
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: 92b49d5f-739d-53b3-89b3-2268f9d0887d
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi reco_cout_reference' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_reco_cout_reference = Source{[Schema="bi",Item="reco_cout_reference"]}[Data]
+				in
+				    bi_reco_cout_reference
+
+	annotation PBI_ResultType = Table

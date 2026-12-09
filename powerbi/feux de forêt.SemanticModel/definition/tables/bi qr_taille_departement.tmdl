@@ -1,0 +1,74 @@
+table 'bi qr_taille_departement'
+	lineageTag: 2bded0c2-bb19-5858-a70e-77438f0556dd
+
+	column code_dep
+		dataType: string
+		lineageTag: 6da6e421-38ea-5405-9435-33eba90419a2
+		summarizeBy: none
+		sourceColumn: code_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column departement
+		dataType: string
+		lineageTag: 5e187182-d1b6-5789-b8c9-4ab1ebb38ec4
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux
+		dataType: int64
+		formatString: #,0
+		lineageTag: d081aa3f-0566-50d1-912f-2709b1e067ef
+		summarizeBy: sum
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_feux_10ha_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 39fceca3-dd41-5db1-aade-14f9b839f632
+		summarizeBy: sum
+		sourceColumn: part_feux_10ha_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_feux_10ha_sans_2022_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: fed8d1b9-77dc-5579-a6e7-73c471d7dc52
+		summarizeBy: sum
+		sourceColumn: part_feux_10ha_sans_2022_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_mediane_ha
+		dataType: double
+		formatString: 0.00
+		lineageTag: a0815413-6024-5470-a09b-4e5104f24b2f
+		summarizeBy: sum
+		sourceColumn: surface_mediane_ha
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_totale_ha
+		dataType: double
+		formatString: #,0
+		lineageTag: 9041b0fc-cc3b-5379-8d74-0e783bfa2ee9
+		summarizeBy: sum
+		sourceColumn: surface_totale_ha
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi qr_taille_departement' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_qr_taille_departement = Source{[Schema="bi",Item="qr_taille_departement"]}[Data]
+				in
+				    bi_qr_taille_departement
+
+	annotation PBI_ResultType = Table

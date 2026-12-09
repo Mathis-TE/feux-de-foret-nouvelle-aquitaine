@@ -1,0 +1,67 @@
+table 'bi qr_taille_meteo'
+	lineageTag: a1b5edb6-dcd6-585c-b9cf-3b1137f1a39f
+
+	column variable
+		dataType: string
+		lineageTag: 72acf15c-3cd6-5596-b30d-a8d175faab76
+		summarizeBy: none
+		sourceColumn: variable
+		sortByColumn: ordre_variable
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre_variable
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b4b9d32-df3f-5737-a91a-1050a18e6bcd
+		summarizeBy: none
+		sourceColumn: ordre_variable
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 12ada5ee-0796-56d6-b03e-17b94ff8c65c
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column classe
+		dataType: string
+		lineageTag: 66efa2a2-da9c-5358-850f-28914b09c721
+		summarizeBy: none
+		sourceColumn: classe
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4ec91c00-9601-5e75-84a1-21f478e67bec
+		summarizeBy: sum
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_feux_10ha_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 971c70ea-a07b-5a72-8501-4732da6dbd5c
+		summarizeBy: sum
+		sourceColumn: part_feux_10ha_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi qr_taille_meteo' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_qr_taille_meteo = Source{[Schema="bi",Item="qr_taille_meteo"]}[Data]
+				in
+				    bi_qr_taille_meteo
+
+	annotation PBI_ResultType = Table

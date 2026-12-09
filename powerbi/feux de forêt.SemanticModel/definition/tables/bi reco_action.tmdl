@@ -1,0 +1,91 @@
+table 'bi reco_action'
+	lineageTag: f56e0fad-c6aa-523e-a1a3-df200ef02ace
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: f9dc25a9-4eb2-5977-be57-4fc0da12dfdf
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: ebbc7e00-0e71-5a23-94dd-3826c2d52c3b
+		summarizeBy: none
+		sourceColumn: action
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column ce_que_montrent_les_donnees
+		dataType: string
+		lineageTag: 8c98e8ac-58e9-5e9a-ad19-96948aaebc0f
+		summarizeBy: none
+		sourceColumn: ce_que_montrent_les_donnees
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_des_feux_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 92d67ab2-e821-541e-ba8f-f5577db69b8c
+		summarizeBy: sum
+		sourceColumn: part_des_feux_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column cout
+		dataType: string
+		lineageTag: 2ed0944e-ed61-5407-a73f-e3a2d803480c
+		summarizeBy: none
+		sourceColumn: cout
+		sortByColumn: cout_ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cout_ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 29ea92a5-8a29-5325-9984-af2bb56fcf12
+		summarizeBy: none
+		sourceColumn: cout_ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column quand
+		dataType: string
+		lineageTag: 3b8813c1-e6ba-58b7-ab73-912cecd386e9
+		summarizeBy: none
+		sourceColumn: quand
+
+		annotation SummarizationSetBy = Automatic
+
+	column page
+		dataType: int64
+		formatString: 0
+		lineageTag: b9ee5ece-b0d9-5ab8-ba88-3e70e935f8a3
+		summarizeBy: none
+		sourceColumn: page
+
+		annotation SummarizationSetBy = Automatic
+
+	column objectif
+		dataType: string
+		lineageTag: 30735ccc-23bf-5e00-bac3-8fbfb2659f09
+		summarizeBy: none
+		sourceColumn: objectif
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi reco_action' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_reco_action = Source{[Schema="bi",Item="reco_action"]}[Data]
+				in
+				    bi_reco_action
+
+	annotation PBI_ResultType = Table

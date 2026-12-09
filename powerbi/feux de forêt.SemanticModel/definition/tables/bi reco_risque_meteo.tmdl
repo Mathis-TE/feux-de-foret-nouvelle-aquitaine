@@ -1,0 +1,76 @@
+table 'bi reco_risque_meteo'
+	lineageTag: 89e6929f-63a2-5011-a911-1cb8004df636
+
+	column variable
+		dataType: string
+		lineageTag: 436e2b07-8f20-531e-82b9-49552d13333b
+		summarizeBy: none
+		sourceColumn: variable
+		sortByColumn: ordre_variable
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre_variable
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ebaa230-d01d-5f02-9f8a-179d91f4a5c4
+		summarizeBy: none
+		sourceColumn: ordre_variable
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 095b128c-021a-57e8-9f3c-03970076544a
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column classe
+		dataType: string
+		lineageTag: c826ce84-478b-5f8f-980f-d009dde9bfac
+		summarizeBy: none
+		sourceColumn: classe
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_jours
+		dataType: int64
+		formatString: #,0
+		lineageTag: d55027c6-8ab2-557a-ad29-a3ea996bde7c
+		summarizeBy: sum
+		sourceColumn: nb_jours
+
+		annotation SummarizationSetBy = Automatic
+
+	column jours_avec_feu_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 0bf9c40d-dd2c-5f71-99c6-e076dba7fbae
+		summarizeBy: sum
+		sourceColumn: jours_avec_feu_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column feux_par_jour
+		dataType: double
+		formatString: 0.00
+		lineageTag: 37b14698-b81f-591d-87f9-5ad5e4cd3459
+		summarizeBy: sum
+		sourceColumn: feux_par_jour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi reco_risque_meteo' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_reco_risque_meteo = Source{[Schema="bi",Item="reco_risque_meteo"]}[Data]
+				in
+				    bi_reco_risque_meteo
+
+	annotation PBI_ResultType = Table

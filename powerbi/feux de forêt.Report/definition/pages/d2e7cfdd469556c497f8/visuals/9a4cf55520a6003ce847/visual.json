@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "9a4cf55520a6003ce847",
+  "position": {
+    "x": 20,
+    "y": 672,
+    "z": 2000,
+    "width": 1240,
+    "height": 46,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Approximations, en attendant d'autres données : densité d'habitants pour repérer la forêt proche des maisons (la carte des zones à débroussailler de l'IGN n'est pas encore chargée) ; 19 communes du littoral et du Bassin pour la pression touristique (capacité d'hébergement INSEE à charger). Reboisement : 2 000 à 4 000 € par hectare (DGPE, citée par le rapport du Sénat n° 856, 2022). Dépenses du SDIS 33 : comptes publiés par l'OFGL. Source de chaque coût publié : colonne Source du tableau.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

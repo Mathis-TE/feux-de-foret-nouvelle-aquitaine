@@ -1,0 +1,76 @@
+table 'bi reco_jour_risque'
+	lineageTag: 6773a602-0bd4-5908-b609-c3212f4777d4
+
+	column type_jour
+		dataType: string
+		lineageTag: 5ce16625-b9ff-50e0-badd-8b0d6a1baa9f
+		summarizeBy: none
+		sourceColumn: type_jour
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b3b05f7-ac32-5742-83e6-0329ab7ffa4a
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column jours_par_an
+		dataType: double
+		formatString: 0
+		lineageTag: 7e7cb2bc-811f-5934-b30e-56f989c108bb
+		summarizeBy: sum
+		sourceColumn: jours_par_an
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_des_jours_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 2d147e4b-e0c9-562c-82a2-72d18a73e7bd
+		summarizeBy: sum
+		sourceColumn: part_des_jours_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_des_feux_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 83d96989-b553-5a44-8f56-3c994315d04f
+		summarizeBy: sum
+		sourceColumn: part_des_feux_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_des_hectares_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 22a58fbf-01a8-53e8-9b32-80f58eed32db
+		summarizeBy: sum
+		sourceColumn: part_des_hectares_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column jours_avec_feu_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: d958075d-27db-5545-9739-4dc1fc08f0ea
+		summarizeBy: sum
+		sourceColumn: jours_avec_feu_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi reco_jour_risque' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_reco_jour_risque = Source{[Schema="bi",Item="reco_jour_risque"]}[Data]
+				in
+				    bi_reco_jour_risque
+
+	annotation PBI_ResultType = Table

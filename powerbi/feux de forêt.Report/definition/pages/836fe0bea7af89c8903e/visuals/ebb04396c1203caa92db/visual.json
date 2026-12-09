@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ebb04396c1203caa92db",
+  "position": {
+    "x": 20,
+    "y": 672,
+    "z": 2000,
+    "width": 1240,
+    "height": 46,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Mesuré : calculé dans notre entrepôt (Gironde 2006-2025). Approximation : indicateur indirect (densité d'habitants pour la forêt proche des maisons, communes du littoral pour le tourisme). Borne haute : valeur maximale possible. Source externe : la source exacte (document, page) est dans la dernière colonne. La part des feux dus aux mégots et l'effet du débroussaillement sur le nombre de feux ne sont pas mesurables avec les données ouvertes.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

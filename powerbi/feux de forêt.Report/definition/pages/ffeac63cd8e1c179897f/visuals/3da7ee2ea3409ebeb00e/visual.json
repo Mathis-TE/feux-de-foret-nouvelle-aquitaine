@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "3da7ee2ea3409ebeb00e",
+  "position": {
+    "x": 20,
+    "y": 6,
+    "z": 1000,
+    "width": 1240,
+    "height": 78,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Deux actions visent 80 % ou plus des hectares brûlés : renforcer les jours très secs et arrêter les feux avant 100 ha",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#C0582F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Pour chaque action, la part des feux et des hectares brûlés qu'elle concerne, mesurée sur 20 ans en Gironde.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+table 'bi reco_littoral'
+	lineageTag: f5e7d4d5-c9f1-56fd-817f-16ae2b7fd839
+
+	column groupe
+		dataType: string
+		lineageTag: ea7d6b3c-7085-571f-8515-1783bdb01c5d
+		summarizeBy: none
+		sourceColumn: groupe
+
+		annotation SummarizationSetBy = Automatic
+
+	column saison
+		dataType: string
+		lineageTag: f56f204c-e2b6-54fe-87d6-537bb46a77ec
+		summarizeBy: none
+		sourceColumn: saison
+		sortByColumn: ordre_saison
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre_saison
+		dataType: int64
+		formatString: 0
+		lineageTag: 3418ac63-443a-555a-9a22-b076a79b41d5
+		summarizeBy: none
+		sourceColumn: ordre_saison
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux
+		dataType: int64
+		formatString: #,0
+		lineageTag: b536b860-549d-5e9a-b7ec-4b3e3f8dcc00
+		summarizeBy: sum
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column feux_par_mois_100_km2
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4d770172-b8a2-5846-a653-df089a28c40f
+		summarizeBy: sum
+		sourceColumn: feux_par_mois_100_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi reco_littoral' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_reco_littoral = Source{[Schema="bi",Item="reco_littoral"]}[Data]
+				in
+				    bi_reco_littoral
+
+	annotation PBI_ResultType = Table

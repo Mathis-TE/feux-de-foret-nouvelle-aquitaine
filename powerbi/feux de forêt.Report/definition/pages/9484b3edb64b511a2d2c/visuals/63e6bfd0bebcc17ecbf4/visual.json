@@ -1,0 +1,339 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "63e6bfd0bebcc17ecbf4",
+  "position": {
+    "x": 20,
+    "y": 92,
+    "z": 3000,
+    "width": 1240,
+    "height": 574,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi objectif"
+                    }
+                  },
+                  "Property": "code"
+                }
+              },
+              "queryRef": "bi objectif.code",
+              "nativeQueryRef": "N°",
+              "displayName": "N°"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi objectif"
+                    }
+                  },
+                  "Property": "objectif"
+                }
+              },
+              "queryRef": "bi objectif.objectif",
+              "nativeQueryRef": "Objectif",
+              "displayName": "Objectif"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi objectif"
+                    }
+                  },
+                  "Property": "question"
+                }
+              },
+              "queryRef": "bi objectif.question",
+              "nativeQueryRef": "Question",
+              "displayName": "Question"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi objectif"
+                    }
+                  },
+                  "Property": "indicateur"
+                }
+              },
+              "queryRef": "bi objectif.indicateur",
+              "nativeQueryRef": "Indicateur suivi",
+              "displayName": "Indicateur suivi"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi objectif"
+                        }
+                      },
+                      "Property": "valeur_reference"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi objectif.valeur_reference)",
+              "nativeQueryRef": "Aujourd'hui",
+              "displayName": "Aujourd'hui"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi objectif"
+                    }
+                  },
+                  "Property": "situation_reference"
+                }
+              },
+              "queryRef": "bi objectif.situation_reference",
+              "nativeQueryRef": "Mesuré sur",
+              "displayName": "Mesuré sur"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi objectif"
+                        }
+                      },
+                      "Property": "cible"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi objectif.cible)",
+              "nativeQueryRef": "Cible",
+              "displayName": "Cible"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi objectif"
+                    }
+                  },
+                  "Property": "unite"
+                }
+              },
+              "queryRef": "bi objectif.unite",
+              "nativeQueryRef": "Unité",
+              "displayName": "Unité"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi objectif"
+                    }
+                  },
+                  "Property": "echeance"
+                }
+              },
+              "queryRef": "bi objectif.echeance",
+              "nativeQueryRef": "Échéance",
+              "displayName": "Échéance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi objectif"
+                    }
+                  },
+                  "Property": "formulation"
+                }
+              },
+              "queryRef": "bi objectif.formulation",
+              "nativeQueryRef": "Objectif SMART",
+              "displayName": "Objectif SMART"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi objectif"
+                    }
+                  },
+                  "Property": "sources"
+                }
+              },
+              "queryRef": "bi objectif.sources",
+              "nativeQueryRef": "Sources",
+              "displayName": "Sources"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi objectif"
+                  }
+                },
+                "Property": "code"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Les objectifs, classés par priorité'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

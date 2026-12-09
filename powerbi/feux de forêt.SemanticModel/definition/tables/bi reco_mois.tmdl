@@ -1,0 +1,48 @@
+table 'bi reco_mois'
+	lineageTag: a45c8d6a-4155-5442-a466-33b17b62e398
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 76283a2d-2dc8-513a-a91e-20dc4930c4f8
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column mois_libelle
+		dataType: string
+		lineageTag: 40f43caf-1475-5382-a6aa-64a38b54ed8b
+		summarizeBy: none
+		sourceColumn: mois_libelle
+		sortByColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column periode
+		dataType: string
+		lineageTag: 9a272e8d-a988-5b7b-a5b0-6dda668e40de
+		summarizeBy: none
+		sourceColumn: periode
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux
+		dataType: int64
+		formatString: #,0
+		lineageTag: e5165058-dfdf-5435-a0f7-caefeffc2ea2
+		summarizeBy: sum
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi reco_mois' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_reco_mois = Source{[Schema="bi",Item="reco_mois"]}[Data]
+				in
+				    bi_reco_mois
+
+	annotation PBI_ResultType = Table

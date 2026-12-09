@@ -1,0 +1,81 @@
+table 'bi reco_comparaison'
+	lineageTag: e6c18b68-47d8-5515-ae0a-54e3dde8fea6
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d56a254-1c50-5a54-b9fa-f3feb11847b5
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column comparaison
+		dataType: string
+		lineageTag: 1b90e4cd-256a-5e1e-b8d2-dfe6c313a499
+		summarizeBy: none
+		sourceColumn: comparaison
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column mesure
+		dataType: string
+		lineageTag: d88845ed-27d3-527e-8450-71877295a372
+		summarizeBy: none
+		sourceColumn: mesure
+
+		annotation SummarizationSetBy = Automatic
+
+	column valeur_a
+		dataType: double
+		formatString: #,0.0#
+		lineageTag: 5bb33c0d-9de3-5a6f-8688-3ac2389bfa29
+		summarizeBy: sum
+		sourceColumn: valeur_a
+
+		annotation SummarizationSetBy = Automatic
+
+	column valeur_b
+		dataType: double
+		formatString: #,0.0#
+		lineageTag: 9ed38770-64c7-598a-bec6-ef3a23c568a2
+		summarizeBy: sum
+		sourceColumn: valeur_b
+
+		annotation SummarizationSetBy = Automatic
+
+	column unite
+		dataType: string
+		lineageTag: 236c9074-c389-512e-af35-555521ddc511
+		summarizeBy: none
+		sourceColumn: unite
+
+		annotation SummarizationSetBy = Automatic
+
+	column a_retenir
+		dataType: string
+		lineageTag: 4bdf708d-a75b-526b-928c-27051ec4eff7
+		summarizeBy: none
+		sourceColumn: a_retenir
+
+		annotation SummarizationSetBy = Automatic
+
+	column statut
+		dataType: string
+		lineageTag: 58c8407b-f4c6-5368-b2bd-61f3887ed5e5
+		summarizeBy: none
+		sourceColumn: statut
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi reco_comparaison' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_reco_comparaison = Source{[Schema="bi",Item="reco_comparaison"]}[Data]
+				in
+				    bi_reco_comparaison
+
+	annotation PBI_ResultType = Table

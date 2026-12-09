@@ -1,0 +1,48 @@
+table 'bi reco_heure'
+	lineageTag: 09c90817-5759-59b3-b38a-2ff5a838a5c7
+
+	column heure
+		dataType: int64
+		formatString: 0
+		lineageTag: 08bc64c8-c01d-5be7-b9c5-c71bed46ea58
+		summarizeBy: none
+		sourceColumn: heure
+
+		annotation SummarizationSetBy = Automatic
+
+	column heure_libelle
+		dataType: string
+		lineageTag: 04ff4df8-590f-5674-a39c-955dee2c7e25
+		summarizeBy: none
+		sourceColumn: heure_libelle
+		sortByColumn: heure
+
+		annotation SummarizationSetBy = Automatic
+
+	column creneau
+		dataType: string
+		lineageTag: f25cc3dc-b117-586b-afe6-e5b9062fd309
+		summarizeBy: none
+		sourceColumn: creneau
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux
+		dataType: int64
+		formatString: #,0
+		lineageTag: a58db1ee-3199-558b-a0dc-bed91dcfdecb
+		summarizeBy: sum
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi reco_heure' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_reco_heure = Source{[Schema="bi",Item="reco_heure"]}[Data]
+				in
+				    bi_reco_heure
+
+	annotation PBI_ResultType = Table
