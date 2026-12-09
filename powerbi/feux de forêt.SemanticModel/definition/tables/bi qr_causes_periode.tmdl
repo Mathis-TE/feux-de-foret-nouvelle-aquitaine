@@ -1,0 +1,76 @@
+table 'bi qr_causes_periode'
+	lineageTag: 83770761-b367-5145-a33c-2e2e2d78c47c
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e3a12d1-1509-511b-a3e6-66028c9b5935
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column periode
+		dataType: string
+		lineageTag: b017717f-217f-55fa-96a5-238f1dea3c2c
+		summarizeBy: none
+		sourceColumn: periode
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9cd093b0-36e9-52a5-9e09-f1d85f4a8908
+		summarizeBy: sum
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column cause_connue_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 54332ea4-4cff-5731-bbee-3fa1126da077
+		summarizeBy: sum
+		sourceColumn: cause_connue_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column accident_imprudence_pct_connues
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 3529957e-9a45-55a7-8140-d6c99a48c122
+		summarizeBy: sum
+		sourceColumn: accident_imprudence_pct_connues
+
+		annotation SummarizationSetBy = Automatic
+
+	column malveillance_pct_connues
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 3ca46221-b318-5efe-87d4-6ba4d1519f29
+		summarizeBy: sum
+		sourceColumn: malveillance_pct_connues
+
+		annotation SummarizationSetBy = Automatic
+
+	column naturelle_pct_connues
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 6a912a7a-3c77-5417-9c95-1a08fcb1998d
+		summarizeBy: sum
+		sourceColumn: naturelle_pct_connues
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi qr_causes_periode' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_qr_causes_periode = Source{[Schema="bi",Item="qr_causes_periode"]}[Data]
+				in
+				    bi_qr_causes_periode
+
+	annotation PBI_ResultType = Table

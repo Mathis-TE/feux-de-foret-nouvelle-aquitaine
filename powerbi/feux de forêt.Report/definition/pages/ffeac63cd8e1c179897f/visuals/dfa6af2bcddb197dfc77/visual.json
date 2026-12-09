@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "dfa6af2bcddb197dfc77",
+  "position": {
+    "x": 20,
+    "y": 672,
+    "z": 2000,
+    "width": 1240,
+    "height": 46,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Chiffres mesurés : Gironde 2006-2025, base nationale des feux BDIFF et météo Open-Meteo (réanalyse ERA5). Ils disent ce que chaque action concerne, pas combien de feux elle éviterait : aucune donnée ne mesure encore l'effet de ces actions. Moyennes annuelles très marquées par 2022 (28 728 ha). Les actions se recoupent : ne pas additionner les lignes.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

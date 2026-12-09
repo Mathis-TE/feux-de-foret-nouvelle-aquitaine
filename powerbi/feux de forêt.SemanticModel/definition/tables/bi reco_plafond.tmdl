@@ -1,0 +1,49 @@
+table 'bi reco_plafond'
+	lineageTag: b1341829-9b77-5cb0-88b4-c58c77796224
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a2e4663-bee3-5172-9a4b-fdcef6a9a7b8
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle
+		dataType: string
+		lineageTag: 632432b2-8176-569a-8fa0-d8b830b2ad08
+		summarizeBy: none
+		sourceColumn: libelle
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_evitee_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: b908dbb8-b8d7-540f-b950-8e1b92a4f722
+		summarizeBy: sum
+		sourceColumn: surface_evitee_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column feux_concernes_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: ed37c859-8c48-5f83-a951-28df02bb241f
+		summarizeBy: sum
+		sourceColumn: feux_concernes_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi reco_plafond' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_reco_plafond = Source{[Schema="bi",Item="reco_plafond"]}[Data]
+				in
+				    bi_reco_plafond
+
+	annotation PBI_ResultType = Table

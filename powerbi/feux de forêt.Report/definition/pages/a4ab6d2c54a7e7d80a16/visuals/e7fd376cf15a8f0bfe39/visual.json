@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "e7fd376cf15a8f0bfe39",
+  "position": {
+    "x": 20,
+    "y": 672,
+    "z": 2000,
+    "width": 1240,
+    "height": 46,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Sources : feux BDIFF (bdiff.agriculture.gouv.fr) 2006-2025 ; météo Open-Meteo (réanalyse ERA5) ; casernes BD TOPO de l'IGN (2026) ; centre des communes geo.api.gouv.fr. Distance à vol d'oiseau depuis le centre de la commune ; le délai d'arrivée des secours n'est pas publié. La vitesse de propagation n'est pas mesurable (la BDIFF ne donne pas la durée des feux). Liens observés, pas des causes prouvées.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

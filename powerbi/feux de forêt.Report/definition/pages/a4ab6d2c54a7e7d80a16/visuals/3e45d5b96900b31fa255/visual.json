@@ -1,0 +1,204 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "3e45d5b96900b31fa255",
+  "position": {
+    "x": 20,
+    "y": 384,
+    "z": 5000,
+    "width": 620,
+    "height": 282,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi qr_causes_periode"
+                    }
+                  },
+                  "Property": "periode"
+                }
+              },
+              "queryRef": "bi qr_causes_periode.periode",
+              "nativeQueryRef": "Période",
+              "displayName": "Période"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi qr_causes_periode"
+                        }
+                      },
+                      "Property": "accident_imprudence_pct_connues"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi qr_causes_periode.accident_imprudence_pct_connues)",
+              "nativeQueryRef": "Accident, imprudence, travaux",
+              "displayName": "Accident, imprudence, travaux"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi qr_causes_periode"
+                        }
+                      },
+                      "Property": "malveillance_pct_connues"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi qr_causes_periode.malveillance_pct_connues)",
+              "nativeQueryRef": "Malveillance",
+              "displayName": "Malveillance"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi qr_causes_periode"
+                        }
+                      },
+                      "Property": "cause_connue_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi qr_causes_periode.cause_connue_pct)",
+              "nativeQueryRef": "Feux dont la cause est connue",
+              "displayName": "Feux dont la cause est connue"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi qr_causes_periode"
+                  }
+                },
+                "Property": "periode"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Les feux volontaires passent de 6 % à 31 % des causes connues'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gironde, part des causes connues ; la cause n''est connue que pour 4 feux sur 10'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

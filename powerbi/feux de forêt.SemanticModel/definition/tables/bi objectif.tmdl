@@ -1,0 +1,114 @@
+table 'bi objectif'
+	lineageTag: c9cf7a67-aff8-56cb-9fd8-ef76eb241c90
+
+	column rang
+		dataType: int64
+		formatString: 0
+		lineageTag: ccc51659-311c-5778-ba65-3c207f6c6ad7
+		summarizeBy: none
+		sourceColumn: rang
+
+		annotation SummarizationSetBy = Automatic
+
+	column code
+		dataType: string
+		lineageTag: 7e204e4c-e597-5a18-a089-81d1ccdd39f3
+		summarizeBy: none
+		sourceColumn: code
+		sortByColumn: rang
+
+		annotation SummarizationSetBy = Automatic
+
+	column objectif
+		dataType: string
+		lineageTag: 437de99e-d3d7-5f83-b0c0-2ad44225fc47
+		summarizeBy: none
+		sourceColumn: objectif
+		sortByColumn: rang
+
+		annotation SummarizationSetBy = Automatic
+
+	column question
+		dataType: string
+		lineageTag: a642d9c0-0510-5516-8109-d976c8a4b220
+		summarizeBy: none
+		sourceColumn: question
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicateur
+		dataType: string
+		lineageTag: 677a0c9a-b829-54a1-b054-1c6e5abf265d
+		summarizeBy: none
+		sourceColumn: indicateur
+
+		annotation SummarizationSetBy = Automatic
+
+	column situation_reference
+		dataType: string
+		lineageTag: 71ecd97f-1436-5794-a72e-86330e2333a6
+		summarizeBy: none
+		sourceColumn: situation_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column valeur_reference
+		dataType: double
+		formatString: #,0.0#
+		lineageTag: 4a21cd0d-89b1-57d3-b23b-ba1b705616ad
+		summarizeBy: sum
+		sourceColumn: valeur_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column cible
+		dataType: double
+		formatString: #,0.0#
+		lineageTag: f6722dd1-f7db-5d65-8d0b-6434e31c050d
+		summarizeBy: sum
+		sourceColumn: cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column unite
+		dataType: string
+		lineageTag: 06bfd0d5-fb1b-540b-ad31-98800bbbc448
+		summarizeBy: none
+		sourceColumn: unite
+
+		annotation SummarizationSetBy = Automatic
+
+	column echeance
+		dataType: string
+		lineageTag: 7b6007b9-9be6-55b2-b6fd-1a7b03488421
+		summarizeBy: none
+		sourceColumn: echeance
+
+		annotation SummarizationSetBy = Automatic
+
+	column formulation
+		dataType: string
+		lineageTag: c403a505-1a62-5222-9a83-6f7ca9e69db7
+		summarizeBy: none
+		sourceColumn: formulation
+
+		annotation SummarizationSetBy = Automatic
+
+	column sources
+		dataType: string
+		lineageTag: 3c7b7f2d-d13d-532e-b4c4-f3ef89642561
+		summarizeBy: none
+		sourceColumn: sources
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi objectif' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_objectif = Source{[Schema="bi",Item="objectif"]}[Data]
+				in
+				    bi_objectif
+
+	annotation PBI_ResultType = Table

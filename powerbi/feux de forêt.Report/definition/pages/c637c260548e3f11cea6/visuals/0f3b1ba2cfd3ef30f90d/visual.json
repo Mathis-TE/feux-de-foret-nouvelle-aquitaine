@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Un feu est « couvert » s'il a démarré un jour où le renfort était en place. Règle C : renfort dès « modéré » dans les 62 communes prioritaires (page 2), dès « élevé » ailleurs. Seulement 2 étés observés, dont 2024 très calme (25 feux) : à confirmer avec les étés suivants. Le coût d'une journée de renfort n'est pas connu (à demander au SDIS). Sources : feux BDIFF, danger annoncé Météo des forêts (Météo-France).",
+                    "value": "Un feu est « couvert » s'il a démarré un jour où le renfort était en place. Règle C : renfort dès « modéré » dans les 62 communes prioritaires (page 2), dès « élevé » ailleurs. Seulement 2 étés observés, dont 2024 très calme (25 feux) : à confirmer avec les étés suivants. Le coût d'une journée de renfort n'est pas connu (à demander au SDIS). Sources : feux BDIFF (bdiff.agriculture.gouv.fr, 2006-2025) ; danger annoncé : Météo des forêts, Météo-France (data.gouv.fr, étés 2024-2025).",
                     "textStyle": {
                       "fontSize": "8pt",
                       "color": "#6b6b6b"

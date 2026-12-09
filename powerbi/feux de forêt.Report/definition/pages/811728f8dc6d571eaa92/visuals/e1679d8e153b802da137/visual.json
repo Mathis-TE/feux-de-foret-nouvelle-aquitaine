@@ -147,7 +147,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'1 sur 5 après une semaine pluvieuse'"
+                  "Value": "'1 sur 5 après une semaine pluvieuse (12 départements de Nouvelle-Aquitaine)'"
                 }
               }
             }

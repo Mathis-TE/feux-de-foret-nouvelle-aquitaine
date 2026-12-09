@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "a47676774e02480f0b69",
+  "position": {
+    "x": 20,
+    "y": 6,
+    "z": 1000,
+    "width": 1240,
+    "height": 78,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Les constats en chiffres : chaque situation comparée à une autre",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#C0582F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Situation A face à situation B, ce qu'il faut en retenir et d'où vient le chiffre.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+table 'bi reco_interface'
+	lineageTag: 319a7b87-0121-50ba-91b6-757eb4e3413f
+
+	column classe_densite
+		dataType: int64
+		formatString: 0
+		lineageTag: 797e0953-7467-5caf-86de-e41b670bdd77
+		summarizeBy: none
+		sourceColumn: classe_densite
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_commune
+		dataType: string
+		lineageTag: b5f8a71f-dd7e-5ea8-93da-c6f60fc3ef52
+		summarizeBy: none
+		sourceColumn: type_commune
+		sortByColumn: classe_densite
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_communes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 42fba361-1894-57a4-9936-b1685de88fe1
+		summarizeBy: sum
+		sourceColumn: nb_communes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_feux
+		dataType: int64
+		formatString: #,0
+		lineageTag: a4a05bae-b622-583f-8319-1fed2fc665cc
+		summarizeBy: sum
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column feux_pour_10_km2
+		dataType: double
+		formatString: 0.00
+		lineageTag: 7465cc08-6847-5624-9757-683438d17e44
+		summarizeBy: sum
+		sourceColumn: feux_pour_10_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column ha_brules_par_feu
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8b3b9954-bd6f-575e-a370-a2ae0c36eead
+		summarizeBy: sum
+		sourceColumn: ha_brules_par_feu
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_des_feux_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: f4bcb7cd-79c4-5037-a5d9-878aeaa63992
+		summarizeBy: sum
+		sourceColumn: part_des_feux_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi reco_interface' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_reco_interface = Source{[Schema="bi",Item="reco_interface"]}[Data]
+				in
+				    bi_reco_interface
+
+	annotation PBI_ResultType = Table

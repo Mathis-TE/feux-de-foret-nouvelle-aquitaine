@@ -1,0 +1,75 @@
+table 'bi reco_cible'
+	lineageTag: 945e8ab7-6429-55b8-8ad1-207c353dd02d
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: d36c0290-e3eb-5c2b-a764-49feeab1b6fe
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: 48c1f667-73c7-57b6-8cbb-d6558c6a79bf
+		summarizeBy: none
+		sourceColumn: action
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cible
+		dataType: string
+		lineageTag: 008abbe1-ada0-5fa1-b30a-af244f990e5c
+		summarizeBy: none
+		sourceColumn: cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_des_feux_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: c647ceea-a27d-5d8d-92dd-0ea8d16bfbc5
+		summarizeBy: sum
+		sourceColumn: part_des_feux_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_des_hectares_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 6b52490b-25e7-540e-9f9d-386f0b6882bf
+		summarizeBy: sum
+		sourceColumn: part_des_hectares_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column feux_par_an
+		dataType: double
+		formatString: #,0
+		lineageTag: 85e819b0-2c12-52da-96d6-bd2ef44ee1f2
+		summarizeBy: sum
+		sourceColumn: feux_par_an
+
+		annotation SummarizationSetBy = Automatic
+
+	column hectares_par_an
+		dataType: double
+		formatString: #,0
+		lineageTag: 71175fc3-f3be-5ca6-bced-a12b36eaad97
+		summarizeBy: sum
+		sourceColumn: hectares_par_an
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi reco_cible' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_reco_cible = Source{[Schema="bi",Item="reco_cible"]}[Data]
+				in
+				    bi_reco_cible
+
+	annotation PBI_ResultType = Table

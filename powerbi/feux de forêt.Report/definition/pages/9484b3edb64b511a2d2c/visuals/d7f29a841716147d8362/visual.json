@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "d7f29a841716147d8362",
+  "position": {
+    "x": 20,
+    "y": 6,
+    "z": 1000,
+    "width": 1240,
+    "height": 78,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cinq objectifs chiffrés, partis de la situation d'aujourd'hui, avant toute recommandation",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#C0582F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Pour chaque question : l'indicateur suivi, sa valeur aujourd'hui (situation de référence), la cible et l'échéance. Les recommandations des pages suivantes servent ces objectifs.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

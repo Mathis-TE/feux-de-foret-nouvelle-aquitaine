@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Attention : un lien n'est pas une cause. Un jour chaud et sec ne provoque pas de feu ; il rend plus probable qu'une étincelle ou une imprudence devienne un feu. « Jour chaud et sec » : plus de 23 °C et moins de 45 % d'humidité de l'air au plus sec de la journée. Données : météo Open-Meteo, feux BDIFF.",
+                    "value": "Attention : un lien n'est pas une cause. « Jour chaud et sec » : plus de 23 °C et moins de 45 % d'humidité de l'air au plus sec de la journée. Données : météo Open-Meteo, feux BDIFF.",
                     "textStyle": {
                       "fontSize": "8pt",
                       "color": "#6B6B6B"

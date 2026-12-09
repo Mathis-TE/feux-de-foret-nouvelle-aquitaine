@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "2328b097720613a6f8d0",
+  "position": {
+    "x": 20,
+    "y": 672,
+    "z": 2000,
+    "width": 1240,
+    "height": 46,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Gironde, 2006-2025 (base nationale des feux de forêt BDIFF). Actions 1 et 8 : étés 2024 et 2025 (danger annoncé par Météo-France). Le coût de chaque action n'est pas publié (coût d'une journée de renfort à demander au SDIS 33) : les coûts publiés sont page 13. Sources : feux BDIFF 2006-2025 ; danger Météo-France (étés 2024-2025) ; météo Open-Meteo (ERA5) ; population geo.api.gouv.fr ; casernes BD TOPO (IGN). Chaque action sert un objectif SMART (page 10).",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

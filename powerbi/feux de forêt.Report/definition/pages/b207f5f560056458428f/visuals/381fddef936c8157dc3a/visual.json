@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "381fddef936c8157dc3a",
+  "position": {
+    "x": 20,
+    "y": 6,
+    "z": 1000,
+    "width": 1240,
+    "height": 78,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "26 jours très secs par an font 92 % des hectares brûlés : c'est là qu'il faut renforcer",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#C0582F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Un jour très sec (air sous 35 % d'humidité) se repère la veille. Combien de feux et d'hectares ces jours-là ?",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

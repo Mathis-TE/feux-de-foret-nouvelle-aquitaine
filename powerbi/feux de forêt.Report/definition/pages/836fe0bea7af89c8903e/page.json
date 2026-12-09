@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "836fe0bea7af89c8903e",
+  "displayName": "8 · Les constats en chiffres",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}
