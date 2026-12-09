@@ -1,12 +1,14 @@
 # Réponses aux questions (hors machine learning)
 
-Dernière mise à jour : 2026-12-07
+Dernière mise à jour : 2026-12-08
 
 Chaque réponse vient d'une requête sur l'entrepôt PostgreSQL : le code SQL est dans [`sql/questions.sql`](../sql/questions.sql) et [`sql/requetes_decisionnelles.sql`](../sql/requetes_decisionnelles.sql), les tableaux complets dans [resultats-requetes.md](resultats-requetes.md) (régénéré par `python pipeline/requetes.py`). Les termes suivent le [glossaire](glossaire.md).
 
+**Sources de tous les chiffres de ce document [mesuré].** Feux : BDIFF (bdiff.agriculture.gouv.fr, 2006-2025). Danger annoncé : Météo des forêts, Météo-France (data.gouv.fr, saisons 2024-2026). Météo : Open-Meteo, réanalyse ERA5 (2006-2025). Communes : geo.api.gouv.fr et COG INSEE 2026. Satellite : NASA FIRMS, VIIRS (2012-2025). Interventions : DGSCGC (2008-2024). Dépenses : OFGL, comptes des SDIS (2012-2025). Chaque code de question (LOC-1, IND-2…) renvoie à sa requête dans `sql/questions.sql`. Les questions en « pourquoi ? » sont dans [questions-recherche.md](questions-recherche.md).
+
 **Rappel des deux décisions.** D1 : où concentrer les moyens du SDIS 33. D2 : à partir de quel niveau de la Météo des forêts déclencher le dispositif renforcé pour l'été 2027.
 
-**Limites communes.** La BDIFF s'arrête fin 2025 : le feu de Saumos de juillet 2026 n'y figure pas. La Météo des forêts n'est comparable aux feux que sur deux saisons (2024 et 2025), et la Gironde n'y a connu que 5 jours « élevé ». FIRMS n'est disponible que pour VIIRS 2012-2017.
+**Limites communes.** La BDIFF s'arrête fin 2025 : le feu de Saumos de juillet 2026 n'y figure pas. La Météo des forêts n'est comparable aux feux que sur deux saisons (2024 et 2025), et la Gironde n'y a connu que 5 jours « élevé ». FIRMS (VIIRS) couvre 2012-2025 : 28 188 détections en Nouvelle-Aquitaine [mesuré, `silver.detection`].
 
 ## Synthèse pour la direction
 
@@ -79,10 +81,10 @@ Un jour « modéré » en Gironde ressemble, en nombre de départs, à un jour �
 - **AMP-2 — Conditions des grands feux.** Sur les 15 grands feux, chaleur (jusqu'à 36 °C) et air sec (humidité minimale 19 à 44 %) dominent ; 4 sont partis en avril (Cissac-Médoc 2017 après 18 jours sans pluie, Avensan 2021). Aucun n'a de niveau Météo des forêts (tous avant 2024).
 - **CAU-1 — Causes.** Cause inconnue pour 61,5 % des feux. Parmi les causes connues : naturelle 36 %, accidentelle 26 %, involontaire (particulier) 14 %, malveillance 13 %, travaux 10 %. La malveillance pèse peu en nombre mais beaucoup en surface (15 946 ha).
 
-### Détection satellite (D1, guet) — Nouvelle-Aquitaine, VIIRS 2012-2017
-- **DET-1 — Feux détectés.** 0,7 % des feux de moins de 1 ha, 6 % des 1-10 ha, 22 % des 10-100 ha et 4 sur 6 des feux de 100 ha ou plus. Le satellite ne remplace pas le guet pour les petits feux.
-- **DET-2 — Délai satellite / alerte.** Pour les 61 feux rapprochés, la première détection arrive en médiane 0,2 h à 1,6 h après l'alerte ; 22 ont été vus avant l'alerte. Deux passages par jour seulement : le satellite confirme plus qu'il n'alerte.
-- **DET-3 — Détections sans feu enregistré.** 96 % des 5 912 points « végétation » de la région ne correspondent à aucun feu de forêt BDIFF (brûlages agricoles, feux hors forêt) ; 388 points sont des sources industrielles fixes.
+### Détection satellite (D1, guet) — Nouvelle-Aquitaine, VIIRS 2012-2025
+- **DET-1 — Feux détectés.** 1,0 % des feux de moins de 1 ha (41 sur 3 947), 7,3 % des 1-10 ha, 29,8 % des 10-100 ha et 57,1 % des feux de 100 ha ou plus (16 sur 28) [mesuré, BDIFF + FIRMS 2012-2025]. Le satellite ne remplace pas le guet pour les petits feux.
+- **DET-2 — Délai satellite / alerte.** Pour les 206 feux rapprochés, la première détection arrive en médiane 0,2 h après l'alerte pour les feux de moins de 10 ha, 0,7 h pour les 10-100 ha et 6,0 h pour les feux de 100 ha ou plus ; 69 ont été vus avant l'alerte [mesuré]. Deux passages par jour seulement : le satellite confirme plus qu'il n'alerte.
+- **DET-3 — Détections sans feu enregistré.** 94,3 % des 17 272 points « végétation » de la région ne correspondent à aucun feu de forêt BDIFF (brûlages agricoles, feux hors forêt) ; 428 points sont des sources industrielles fixes [mesuré].
 
 ### Moyens du SDIS (contexte D1)
 - **SDIS-1 — Part des feux de végétation dans l'activité.** De 0,1 % à 0,9 % des interventions du SDIS 33 selon l'année (175 sur 134 117 en 2024). La lutte contre les feux de forêt est une part minime de l'activité annuelle, très concentrée sur quelques semaines.
@@ -95,4 +97,3 @@ Un jour « modéré » en Gironde ressemble, en nombre de départs, à un jour �
 | Seuil actuel de déclenchement | Information interne au SDIS | Demander au SDIS 33 |
 | Coût d'une journée de dispositif renforcé, budget 2027 | Les comptes OFGL ne l'isolent pas | Demander au SDIS 33 |
 | Effet de la saison 2026 (dont le feu de Saumos) | BDIFF 2026 non publiée | Intégrer dès publication ; la Météo des forêts 2026 est déjà chargée |
-| Détection satellite après 2017 | Fichiers FIRMS non téléchargés | Relancer `python pipeline/telecharger_sources.py --sources firms` |

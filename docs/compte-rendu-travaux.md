@@ -28,18 +28,18 @@ Elle demande aussi de situer la Gironde dans la région et en France. Échéance
 
 ### Phase 2 (19/11) : atelier KPI
 
-Rendu « de la décision au premier chiffre » (`docs/kpi/`) : trois règles de renfort comparées (A « élevé » partout, B « modéré » partout, C « modéré » dans une zone prioritaire de 20 % de la surface, « élevé » ailleurs), arbre de KPI, fiches, test de sensibilité.
+Rendu « de la décision au premier chiffre » (`kpi/`) : trois règles de renfort comparées (A « élevé » partout, B « modéré » partout, C « modéré » dans une zone prioritaire de 20 % de la surface, « élevé » ailleurs), arbre de KPI, fiches, test de sensibilité.
 
 ### Phase 3 (7/12) : passage à PostgreSQL et entrepôt complet
 
 1. **PostgreSQL au lieu de DuckDB** (D009) : base partagée, lisible directement par Power BI. Connexion par les variables `PG*` du `.env` (modèle : `.env.example`).
 2. **Pipeline réécrit** (`pipeline/pipeline_medaillon.py` + `sql/*.sql`) : bronze (brut, tout en texte, avec fichier et ligne d'origine), silver (typage, unités, codes harmonisés, dédoublonnage, contrôles qualité), gold (étoile), puis vues `bi` pour Power BI.
 3. **Commune historisée (SCD2)** avec les mouvements de communes de l'INSEE (D010, D011) : chaque feu pointe vers la version de sa commune en vigueur le jour de l'alerte ; aucun feu n'est perdu (avant, 20 feux de Gironde l'étaient à cause de 6 communes fusionnées).
-4. **Sources réintégrées ou ajoutées** : NASA FIRMS VIIRS 2012-2017 (D012), interventions des SIS (DGSCGC, 2008-2024) et comptes des SDIS (OFGL, 2012-2025) comme contexte des moyens (D013). Météo des forêts France entière, saisons 2024 à 2026.
+4. **Sources réintégrées ou ajoutées** : NASA FIRMS VIIRS 2012-2025 (D012), interventions des SIS (DGSCGC, 2008-2024) et comptes des SDIS (OFGL, 2012-2025) comme contexte des moyens (D013). Météo des forêts France entière, saisons 2024 à 2026.
 5. **Quatre tests automatiques** (`gold.v_tests`) et **trois requêtes décisionnelles** R1-R3 (`sql/requetes_decisionnelles.sql`, résultats dans `docs/resultats-requetes.md`).
 6. **Docker** : `docker-compose.yml` lance PostgreSQL 17 (publié sur `localhost:5433`) et un conteneur Python 3.12 avec JupyterLab (`localhost:8888`). Le dépôt est monté dans le conteneur. Mode d'emploi dans le README.
 7. **Notebook refait** (`nouvelle_aquitaine.ipynb`) : partie 1 = statistiques des données brutes et bilan des données exploitées ou non ; partie 2 = réponses aux questions depuis PostgreSQL ; partie 3 = préparation du machine learning (cible `feu_lendemain`, corrélations, ACP, k-means des jours et des communes, plan de modélisation).
-8. **KPI v3** (`docs/kpi/G4_Atelier1_KPI_v3.md`, `G4_Atelier1_calcul.ipynb`) : KPI recalculés sur l'entrepôt.
+8. **KPI v3** (`kpi/G4_Atelier1_KPI_v3.md`, `G4_Atelier1_calcul.ipynb`) : KPI recalculés sur l'entrepôt.
 9. **Rapport Power BI** (`powerbi/feux de forêt.pbip`), version « direction générale » : 6 pages dont le titre est la conclusion chiffrée, sans jargon (« feu », « renfort », « communes prioritaires ») :
    1. Quand renforcer ? (les 3 règles, été 2024 et 2025) ;
    2. Où renforcer ? (cartes, communes prioritaires) ;
@@ -63,7 +63,7 @@ Rendu « de la décision au premier chiffre » (`docs/kpi/`) : trois règles de 
 | `sql/kpi_powerbi.sql` | Vues `bi` lues par Power BI |
 | `sql/requetes_decisionnelles.sql`, `sql/questions.sql` | Requêtes de décision et questions de l'analyse |
 | `nouvelle_aquitaine.ipynb` | Exploration, réponses, préparation ML |
-| `docs/kpi/` | Rendu de l'atelier KPI (v2, v3) |
+| `kpi/` | Rendu de l'atelier KPI (v2, v3) |
 | `docs/entrepot/` | Graphe de connaissance, architecture médaillon, sources, modèle UML |
 | `docs/powerbi/` | Guide du rapport Power BI |
 | `powerbi/feux de forêt.pbip` | Rapport Power BI (modèle sémantique + 6 pages) |
@@ -131,7 +131,7 @@ Deux bornes restent **fixes par choix de méthode** : la zone prioritaire est d�
 
 - **Données à demander au SDIS** : règle de déclenchement actuelle, coût d'une journée de dispositif renforcé, budget 2027 en jours, dates et secteurs de déploiement réel 2021-2025 (sans eux, impossible de dire si les feux partis sous renfort restent plus petits).
 - **Météo des forêts** : seulement deux saisons comparables avec la BDIFF (2024 et 2025).
-- **FIRMS** : VIIRS 2012-2017 seulement ; presque aucun petit feu vu par le satellite.
+- **FIRMS** : VIIRS 2012-2025 ; 1 % seulement des feux de moins de 1 ha vus par le satellite (DET-1).
 - **Ajout d'une année** : l'entrepôt suit tout seul, mais il faut ensuite actualiser Power BI et **réécrire les titres des pages**, qui sont des conclusions chiffrées fixes. Les axes « année » du rapport sont bornés à 2006-2025, et `sql/questions.sql` contient des colonnes par période (2006-10, …, 2021-25) à prolonger à la main.
 - **BDIFF partielle** : `gold.periode` suppose que la dernière année de la BDIFF est complète.
 - **Documents à rafraîchir** : `docs/rapport.md` (18/11) décrit encore l'entrepôt DuckDB ; les images `docs/entrepot/img/*.png` ne sont pas régénérées.

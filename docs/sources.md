@@ -1,6 +1,6 @@
 # Sources de données
 
-Le projet *Feux de forêt Nouvelle-Aquitaine* repose sur **5 sources essentielles**. Chacune tient un rôle que les autres ne couvrent pas :
+Le projet *Feux de forêt Nouvelle-Aquitaine* repose sur **5 sources essentielles**, complétées par **4 sources de contexte** (historique des communes, activité et comptes des pompiers, casernes). Chacune tient un rôle que les autres ne couvrent pas :
 
 | Rôle | Source |
 |---|---|
@@ -9,6 +9,10 @@ Le projet *Feux de forêt Nouvelle-Aquitaine* repose sur **5 sources essentielle
 | Référentiel : la clé commune → département | 3. geo.api.gouv.fr |
 | Variables explicatives de la prédiction | 4. Open-Meteo |
 | Détection par satellite | 5. NASA FIRMS |
+| Historique des communes (fusions) | 6. COG INSEE |
+| Activité des pompiers | 7. DGSCGC |
+| Dépenses des pompiers | 8. OFGL |
+| Position des casernes | 9. IGN BD TOPO |
 
 Les fiches de qualité et la matrice questions × sources sont dans [`docs/entrepot/03-sources-de-donnees.md`](entrepot/03-sources-de-donnees.md).
 
@@ -20,7 +24,11 @@ Les fiches de qualité et la matrice questions × sources sont dans [`docs/entre
 | 2 | Archives de la Météo des forêts | Météo-France | Indice à évaluer | `meteo_foret_na.csv`, `meteo_foret_france.csv` | `fait_prevision_danger` | Licence Ouverte 2.0 |
 | 3 | API Découpage administratif (communes) | Etalab / INSEE | Référentiel | `communes_na.csv` | `dim_commune` | Licence Ouverte 2.0 |
 | 4 | Open-Meteo Historical Weather (réanalyse ERA5) | Open-Meteo / ECMWF | Variables explicatives | `meteo_quotidienne/<dep>.csv` | `fait_meteo_jour` | CC BY 4.0, API gratuite non commerciale |
-| 5 | NASA FIRMS (MODIS / VIIRS) | NASA | Détection | `firms/<capteur>_<année>.csv` | `fait_detection_satellite` | Libre, mention de source demandée |
+| 5 | NASA FIRMS (VIIRS, 2012-2025) | NASA | Détection | `firms/<capteur>_<année>.csv` | `fait_detection_satellite` | Libre, mention de source demandée |
+| 6 | Code officiel géographique, mouvements de communes 2026 ([fiche](sources/fiche-cog-insee.md)) | INSEE | Historique du territoire | `referentiels/insee_mvt_communes_na.csv` | `dim_commune` (SCD2) | Licence Ouverte 2.0 |
+| 7 | Statistiques des services d'incendie et de secours ([fiche](sources/fiche-dgscgc-interventions.md)) | Ministère de l'Intérieur (DGSCGC) | Activité des SDIS | `interventions/interventions*.csv` | `fait_activite_sdis` | Licence Ouverte 2.0 |
+| 8 | Comptes des SDIS ([fiche](sources/fiche-ofgl-comptes-sdis.md)) | OFGL | Dépenses des SDIS | `comptes_sdis/comptes_sdis_*.csv` | `fait_finances_sdis` | Licence Ouverte 2.0 |
+| 9 | BD TOPO, casernes de pompiers ([fiche](sources/fiche-bdtopo-casernes.md)) | IGN | Distance des secours | `referentiels/casernes_bdtopo.csv` | `dim_caserne` | Licence Ouverte 2.0 (Etalab) |
 
 ## Téléchargement local
 
@@ -92,7 +100,7 @@ python pipeline/telecharger_sources.py --forcer mdf          # retélécharger u
 ## 5. NASA FIRMS, points chauds MODIS et VIIRS
 - **Lien :** https://firms.modaps.eosdis.nasa.gov/api/area/. Une clé gratuite (`FIRMS_MAP_KEY`) est nécessaire.
 - **Requête :** `/api/area/csv/{clé}/{source}/-1.8,42.75,2.65,47.2/5/{date}`, par tranches de 5 jours. Sources : `VIIRS_SNPP_SP` (depuis 2012, 375 m) et `MODIS_SP` (depuis 2000, 1 km).
-- **Fichiers :** `data/firms/<source>_<année>.csv`.
+- **Fichiers :** `data/firms/<source>_<année>.csv`. Chargé : VIIRS 2012-2025, 28 188 détections en Nouvelle-Aquitaine après dédoublonnage ([fiche](sources/fiche-firms.md)).
 - **Pourquoi elle est essentielle :** c'est la seule source de **détection** du projet. Elle situe un feu en position, date et heure indépendamment de l'alerte, ce qui permet de mesurer le délai entre détection et alerte.
 - **Limite :** FIRMS détecte aussi les brûlages agricoles et les sites industriels. Il faut filtrer sur la confiance et croiser avec la BDIFF.
 - **Licence :** NASA soutient le partage ouvert et complet des données ; à toute transmission à un tiers, il faut une mention qui cite FIRMS (https://earthdata.nasa.gov/firms) et LANCE.

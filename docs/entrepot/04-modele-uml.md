@@ -1,6 +1,6 @@
 # 4. Modèle de la base de données (UML)
 
-Le modèle est construit **à partir des données que l'on va exploiter**, et seulement d'elles. Chaque classe est alimentée par une des 7 sources retenues (indiquée en stéréotype). Chaque attribut correspond à un champ source précis et sert au moins une question atomique, ou un contrôle de qualité.
+Le modèle est construit **à partir des données que l'on va exploiter**, et seulement d'elles. Chaque classe est alimentée par une des 8 sources retenues (indiquée en stéréotype). Chaque attribut correspond à un champ source précis et sert au moins une question atomique, ou un contrôle de qualité.
 
 Deux niveaux :
 1. **Diagramme de classes UML (conceptuel)** : les objets et leurs associations, indépendamment de la technique.
@@ -18,7 +18,10 @@ Deux niveaux :
 | 5 | NASA FIRMS | Détection satellite | `data/firms/*.csv` | `DetectionSatellite` | `fait_detection_satellite` |
 | 6 | DGSCGC (statistiques des SDIS) | Activité des SDIS | `data/interventions/interventions*.csv` | `SDIS`, `ActiviteAnnuelle` | `fait_activite_sdis` |
 | 7 | OFGL (comptes des SDIS) | Budget des SDIS | `data/comptes_sdis/comptes_sdis_*.csv` | `BudgetAnnuel`, `AgregatFinancier` | `fait_finances_sdis`, `dim_agregat_financier` |
+| 8 | IGN BD TOPO (casernes de pompiers) | Distance des secours (QR3) | `data/referentiels/casernes_bdtopo.csv` | `Caserne` | `dim_caserne` |
 | — | Calendrier (dérivé) | Axe temporel | — | `Jour` | `dim_date` |
+| — | Bornes des sources (dérivé) | Période d'étude calculée (D015) | — | `PeriodeEtude` | `periode` |
+| — | Contrôle de qualité (dérivé) | Feux sans version de commune à leur date | — | `RejetRattachementCommune` | `rejet_rattachement_commune` |
 | — | Dérivée des sources 1, 2, 4 | Apprentissage | `data/dataset_modele.csv` | `JourDepartement` | `ml_departement_jour` |
 
 ## 4.1 Diagramme de classes UML (conceptuel)
@@ -56,9 +59,38 @@ classDiagram
         +Date date
         +Integer annee
         +Integer mois
+        +Integer jour
         +Integer jourAnnee
         +Integer jourSemaine
+        +Boolean estWeekEnd
         +Boolean saisonFeux
+    }
+    class Caserne {
+        <<BD TOPO IGN>>
+        +Integer caserneId
+        +String codeInsee
+        +String typeCentre
+        +Boolean enService
+        +Float lon
+        +Float lat
+    }
+    class PeriodeEtude {
+        <<dérivée>>
+        +Date dateDebutCalendrier
+        +Date dateFinCalendrier
+        +Integer anneeDebutBdiff
+        +Integer anneeFinBdiff
+        +Date dateDebutMl
+        +Date dateFinMl
+        +Integer anneeDebutComparable
+        +Integer anneeFinComparable
+    }
+    class RejetRattachementCommune {
+        <<contrôle qualité>>
+        +String incendieId
+        +String codeInsee
+        +String nomCommune
+        +Date dateAlerte
     }
     class Incendie {
         <<BDIFF>>
@@ -161,6 +193,11 @@ classDiagram
     Incendie "0..*" --> "1" Cause : a pour cause
     Departement "1" -- "0..*" PrevisionDanger : concerne
     Jour "1" -- "0..*" PrevisionDanger : jour cible
+    Jour "1" -- "0..*" PrevisionDanger : jour d'émission
+    Departement "1" -- "0..*" Caserne : compte
+    Caserne ..> VersionCommune : située dans (codeInsee)
+    RejetRattachementCommune ..> Incendie : feu sans version de commune à sa date
+    PeriodeEtude ..> Jour : bornes du calendrier et des tables dérivées
     PrevisionDanger "0..*" --> "1" NiveauDanger : niveau
     Departement "1" -- "0..*" ObservationMeteo : relevée pour
     Jour "1" -- "0..*" ObservationMeteo : du jour
@@ -179,6 +216,10 @@ classDiagram
 - **Une détection satellite** est un point chaud vu par VIIRS ou MODIS. Elle est rattachée à la commune la plus proche (moins de 5 km) et, quand c'est possible, à un feu BDIFF de la même commune actuelle à un jour près. Beaucoup de points n'ont pas de feu BDIFF : brûlages, sites industriels, feux non forestiers.
 - **Le SDIS** n'a que des données **annuelles** : activité (DGSCGC) et budget (OFGL). Elles servent au contexte des décisions, pas à l'analyse jour par jour.
 - **La prévision de danger** est portée par un département, un jour cible et une échéance (J+1 ou J+2). Elle garde sa date d'émission pour qu'un feu soit comparé au niveau **annoncé la veille**.
+- **Deux liens entre `Jour` et `PrevisionDanger`** : le jour cible (le jour dont on prévoit le danger) et le jour d'émission (le jour où la carte est publiée). En base, `dim_date` joue donc deux rôles pour `fait_prevision_danger` (`date_id` et `date_emission_id`) : c'est une *dimension à rôles multiples*.
+- **`Caserne`** vient de la BD TOPO de l'IGN (casernes de pompiers en service, position du bâtiment). Elle sert à la distance entre chaque commune et la caserne la plus proche (question QR3).
+- **`PeriodeEtude`** garde les dates de début et de fin de chaque source ; le calendrier et les tables dérivées la lisent, pour qu'aucune date ne soit écrite en dur (D015).
+- **`RejetRattachementCommune`** liste les feux qu'on n'a pas pu rattacher à la version de leur commune à la date du feu (contrôle de qualité, test T4).
 - **Les flèches pointillées** (dépendances) montrent ce qui est agrégé dans `JourDepartement` : les feux (cible), la météo (cumuls et sécheresse) et le niveau annoncé la veille (référence).
 
 ## 4.2 Attributs exploités et justification
@@ -214,153 +255,192 @@ classDiagram
 
 ## 4.3 Modèle physique gold (schéma en étoile)
 
+<!-- DEBUT erDiagram genere par pipeline/generer_docs.py -->
+_Généré par `pipeline/generer_docs.py` le 2026-12-09. Ne pas modifier à la main : relancer le script._
+
 ```mermaid
 erDiagram
+    dim_departement ||--o{ dim_caserne : "code_dep"
     dim_departement ||--o{ dim_commune : "code_dep"
-    dim_date ||--o{ fait_incendie : "date_id"
-    dim_commune ||--o{ fait_incendie : "commune_sk (version à la date)"
-    dim_departement ||--o{ fait_incendie : "code_dep"
-    dim_cause ||--o{ fait_incendie : "cause_id"
-
-    dim_date ||--o{ fait_prevision_danger : "date_id (jour cible)"
-    dim_departement ||--o{ fait_prevision_danger : "code_dep"
-    dim_niveau_danger ||--o{ fait_prevision_danger : "niveau"
-
-    dim_date ||--o{ fait_meteo_jour : "date_id"
-    dim_departement ||--o{ fait_meteo_jour : "code_dep"
-
-    dim_date ||--o{ fait_detection_satellite : "date_id"
-    dim_commune |o--o{ fait_detection_satellite : "commune_sk"
-    fait_incendie |o--o{ fait_detection_satellite : "incendie_id"
-
     dim_departement ||--o{ fait_activite_sdis : "code_dep"
-    dim_departement ||--o{ fait_finances_sdis : "code_dep"
+    dim_commune |o--o{ fait_detection_satellite : "commune_sk"
+    dim_date ||--o{ fait_detection_satellite : "date_id"
+    fait_incendie |o--o{ fait_detection_satellite : "incendie_id"
     dim_agregat_financier ||--o{ fait_finances_sdis : "agregat_id"
-
-    dim_date ||--o{ ml_departement_jour : "date_id"
+    dim_departement ||--o{ fait_finances_sdis : "code_dep"
+    dim_cause ||--o{ fait_incendie : "cause_id"
+    dim_departement ||--o{ fait_incendie : "code_dep"
+    dim_commune ||--o{ fait_incendie : "commune_sk"
+    dim_date ||--o{ fait_incendie : "date_id"
+    dim_departement ||--o{ fait_meteo_jour : "code_dep"
+    dim_date ||--o{ fait_meteo_jour : "date_id"
+    dim_departement ||--o{ fait_prevision_danger : "code_dep"
+    dim_date ||--o{ fait_prevision_danger : "date_emission_id"
+    dim_date ||--o{ fait_prevision_danger : "date_id"
+    dim_niveau_danger ||--o{ fait_prevision_danger : "niveau"
     dim_departement ||--o{ ml_departement_jour : "code_dep"
-
-    dim_date {
-        INTEGER date_id PK "AAAAMMJJ"
-        DATE date UK
-        SMALLINT annee
-        SMALLINT mois
-        SMALLINT jour_semaine
-        SMALLINT jour_annee
-        BOOLEAN est_week_end
-        BOOLEAN est_saison_feux
-    }
-    dim_departement {
-        VARCHAR code_dep PK
-        VARCHAR nom
-        BOOLEAN est_nouvelle_aquitaine
-    }
-    dim_commune {
-        INTEGER commune_sk PK "clé de substitution"
-        VARCHAR code_insee "UK avec date_debut"
-        VARCHAR nom
-        VARCHAR code_dep FK
-        DATE date_debut
-        DATE date_fin "NULL = en vigueur"
-        BOOLEAN est_courante
-        VARCHAR code_insee_actuel
-        VARCHAR origine "COG ou BDIFF"
-        DOUBLE lat
-        DOUBLE lon
-        DOUBLE surface_ha
-        INTEGER population
-    }
+    dim_date ||--o{ ml_departement_jour : "date_id"
     dim_agregat_financier {
-        INTEGER agregat_id PK
-        VARCHAR libelle UK
-        VARCHAR famille
+        integer agregat_id PK
+        character_varying libelle
+        character_varying famille
+    }
+    dim_caserne {
+        integer caserne_id PK
+        character_varying code_insee
+        character_varying code_dep FK
+        character_varying type_centre
+        boolean en_service
+        double_precision lon
+        double_precision lat
     }
     dim_cause {
-        INTEGER cause_id PK
-        VARCHAR libelle UK
-        VARCHAR famille
+        integer cause_id PK
+        character_varying libelle
+        character_varying famille
+    }
+    dim_commune {
+        integer commune_sk PK
+        character_varying code_insee
+        character_varying nom
+        character_varying code_dep FK
+        date date_debut
+        date date_fin
+        boolean est_courante
+        character_varying code_insee_actuel
+        character_varying origine
+        double_precision lat
+        double_precision lon
+        double_precision surface_ha
+        integer population
+    }
+    dim_date {
+        integer date_id PK
+        date date
+        smallint annee
+        smallint mois
+        smallint jour
+        smallint jour_semaine
+        smallint jour_annee
+        boolean est_week_end
+        boolean est_saison_feux
+    }
+    dim_departement {
+        character_varying code_dep PK
+        character_varying nom
+        boolean est_nouvelle_aquitaine
     }
     dim_niveau_danger {
-        SMALLINT niveau PK
-        VARCHAR libelle
-        VARCHAR couleur
-    }
-    fait_incendie {
-        VARCHAR incendie_id PK "annee-numero"
-        INTEGER date_id FK
-        TIME heure_alerte
-        INTEGER commune_sk FK
-        VARCHAR code_dep FK
-        INTEGER cause_id FK
-        DOUBLE surface_parcourue_ha
-        DOUBLE surface_foret_ha
-        VARCHAR precision_surfaces
-        BOOLEAN donnee_partielle
-    }
-    fait_prevision_danger {
-        INTEGER date_id PK,FK "jour cible"
-        VARCHAR code_dep PK,FK
-        SMALLINT echeance_j PK "1 ou 2"
-        INTEGER date_emission_id FK
-        SMALLINT niveau FK
-    }
-    fait_meteo_jour {
-        INTEGER date_id PK,FK
-        VARCHAR code_dep PK,FK
-        DOUBLE tmax_c
-        DOUBLE tmoy_c
-        DOUBLE pluie_mm
-        DOUBLE vent_max_kmh
-        DOUBLE rafale_max_kmh
-        DOUBLE hr_min_pct
-        DOUBLE etp_mm
-        DOUBLE humidite_sol_m3m3
-    }
-    fait_detection_satellite {
-        VARCHAR detection_id PK
-        INTEGER date_id FK
-        TIME heure_utc
-        INTEGER commune_sk FK "NULL si > 5 km"
-        DOUBLE lat
-        DOUBLE lon
-        VARCHAR capteur
-        VARCHAR confiance
-        DOUBLE frp_mw
-        VARCHAR jour_nuit
-        SMALLINT type_point
-        VARCHAR incendie_id FK "NULL si aucun feu BDIFF"
+        smallint niveau PK
+        character_varying libelle
+        character_varying couleur
     }
     fait_activite_sdis {
-        SMALLINT annee PK
-        VARCHAR service PK
-        VARCHAR code_dep FK
-        INTEGER nb_feux_vegetation
-        INTEGER nb_incendies
-        INTEGER nb_interventions
+        smallint annee PK
+        character_varying service PK
+        character_varying code_dep FK
+        integer nb_feux_vegetation
+        integer nb_incendies
+        integer nb_interventions
+    }
+    fait_detection_satellite {
+        character_varying detection_id PK
+        integer date_id FK
+        time_without_time_zone heure_utc
+        integer commune_sk FK
+        double_precision lat
+        double_precision lon
+        character_varying capteur
+        character_varying confiance
+        double_precision frp_mw
+        character_varying jour_nuit
+        smallint type_point
+        character_varying incendie_id FK
     }
     fait_finances_sdis {
-        SMALLINT annee PK
-        VARCHAR code_dep PK,FK
-        INTEGER agregat_id PK,FK
-        NUMERIC montant_eur
-        DOUBLE montant_eur_par_hab
+        smallint annee PK
+        character_varying code_dep PK,FK
+        integer agregat_id PK,FK
+        numeric montant_eur
+        double_precision montant_eur_par_hab
+    }
+    fait_incendie {
+        character_varying incendie_id PK
+        integer date_id FK
+        time_without_time_zone heure_alerte
+        integer commune_sk FK
+        character_varying code_dep FK
+        integer cause_id FK
+        double_precision surface_parcourue_ha
+        double_precision surface_foret_ha
+        character_varying precision_surfaces
+        boolean donnee_partielle
+    }
+    fait_meteo_jour {
+        integer date_id PK,FK
+        character_varying code_dep PK,FK
+        double_precision tmax_c
+        double_precision tmoy_c
+        double_precision pluie_mm
+        double_precision vent_max_kmh
+        double_precision rafale_max_kmh
+        double_precision hr_min_pct
+        double_precision etp_mm
+        double_precision humidite_sol_m3m3
+    }
+    fait_prevision_danger {
+        integer date_id PK,FK
+        character_varying code_dep PK,FK
+        smallint echeance_j PK
+        integer date_emission_id FK
+        smallint niveau FK
     }
     ml_departement_jour {
-        INTEGER date_id FK
-        VARCHAR code_dep FK
-        INTEGER nb_feux
-        DOUBLE surface_brulee_ha
-        INTEGER feu
-        INTEGER feu_lendemain
-        SMALLINT niveau_mdf_j1
-        DOUBLE pluie_7j_mm
-        DOUBLE pluie_30j_mm
-        DOUBLE tmax_moy_7j_c
-        DOUBLE etp_30j_mm
-        DOUBLE bilan_hydrique_30j_mm
-        INTEGER jours_sans_pluie
+        integer date_id PK,FK
+        character_varying code_dep PK,FK
+        double_precision tmax_c
+        double_precision tmoy_c
+        double_precision pluie_mm
+        double_precision vent_max_kmh
+        double_precision rafale_max_kmh
+        double_precision hr_min_pct
+        double_precision etp_mm
+        double_precision humidite_sol_m3m3
+        date date
+        smallint mois
+        smallint jour_annee
+        integer jour_semaine
+        boolean est_saison_feux
+        bigint nb_feux
+        double_precision surface_brulee_ha
+        smallint niveau_mdf_j1
+        integer feu
+        double_precision pluie_7j_mm
+        double_precision pluie_30j_mm
+        double_precision tmax_moy_7j_c
+        double_precision etp_30j_mm
+        integer feu_lendemain
+        double_precision bilan_hydrique_30j_mm
+        bigint jours_sans_pluie
+    }
+    periode {
+        date date_debut_calendrier
+        date date_fin_calendrier
+        integer annee_debut_bdiff
+        integer annee_fin_bdiff
+        date date_debut_ml
+        date date_fin_ml
+        integer annee_debut_comparable
+        integer annee_fin_comparable
+    }
+    rejet_rattachement_commune {
+        text incendie_id
+        text code_insee
+        text nom_commune
+        date date_alerte
     }
 ```
+<!-- FIN erDiagram -->
 
 
 ### Grain de chaque table de faits

@@ -1,10 +1,18 @@
 # Glossaire — Nouvelle-Aquitaine (feux de forêt, SDIS 33)
 
-Dernière mise à jour : 2026-12-07
+Dernière mise à jour : 2026-12-08
 
 Ce glossaire fixe le sens de chaque terme employé dans les questions, les indicateurs, l'entrepôt et le tableau de bord. Il part des termes inconnus des trois analyses de la commande (`docs/analyse/`), puis des termes rencontrés en ouvrant les sources. Les règles renvoient au [journal des décisions](journal-decisions.md) (numéros Dxxx). Un terme n'est jamais supprimé : il passe au statut « obsolète », avec la raison et la date.
 
 Les exemples sont des valeurs réelles lues dans l'entrepôt (`gold`) construit par `pipeline/pipeline_medaillon.py`.
+
+**Comment lire ce glossaire.** Il est écrit pour une personne qui ne connaît ni les feux de forêt, ni le métier de pompier, ni la technique des données. Il a quatre parties :
+1. les fiches détaillées ci-dessous (termes de la commande et des sources, avec leurs règles de calcul) ;
+2. [les termes du métier](#termes-du-métier-en-mots-simples) ;
+3. [les sources et les mots de la statistique](#sources-et-mots-de-la-statistique-en-mots-simples) ;
+4. [les termes de la technique des données](#termes-de-la-technique-des-données-en-mots-simples).
+
+Les termes des indicateurs (jour très sec, couverture, zone prioritaire, commune éloignée d'une caserne…) et du cours de KPI (situation de référence, bruit, seuil d'alerte, attribution, baseline, ROI, hypothèse critique…) sont dans le [glossaire du dossier KPI](../kpi/G4_KPI_decisions_glossaire.md#h2-glossaire) : ils n'y sont pas recopiés, pour qu'une définition n'existe qu'à un seul endroit.
 
 ---
 
@@ -154,6 +162,18 @@ Les exemples sont des valeurs réelles lues dans l'entrepôt (`gold`) construit 
 - **Statut :** validé.
 - **Origine de la définition :** documentation Météo-France des archives Météo des forêts.
 - **Ajouté par :** groupe (rapport sur les données), repris le 2026-12-07.
+
+## Évapotranspiration (ETP)
+
+- **Définition :** quantité d'eau que le sol et les plantes rendent à l'air dans une journée, par évaporation du sol et transpiration des feuilles. Plus elle est forte (chaleur, soleil, vent, air sec), plus la végétation se dessèche si la pluie ne compense pas.
+- **Sources et colonnes :** Open-Meteo `et0_fao_evapotranspiration` ; entrepôt : `gold.fait_meteo_jour.etp_mm`, `gold.ml_departement_jour.etp_mm` et `etp_30j_mm` (somme sur 30 jours).
+- **Divergences :** Open-Meteo publie l'évapotranspiration **de référence** (ET0, méthode FAO-56 Penman-Monteith) : celle d'un gazon bien arrosé, calculée à partir de la température, de l'humidité, du vent et du rayonnement. Ce n'est pas l'eau réellement perdue par la forêt, qui est plus faible quand le sol est déjà sec. Elle mesure donc la « demande » de l'air en eau, pas une perte observée.
+- **Règle retenue :** ET0 utilisée telle quelle comme mesure de la demande en eau de l'air ; elle entre dans le [bilan hydrique](#bilan-hydrique-30-jours) (pluie − ETP sur 30 jours), dans le score de danger qui sert de proxy avant 2024 (atelier KPI) et dans les variables du machine learning (D003).
+- **Unité ou granularité :** millimètres d'eau par jour (1 mm = 1 litre par m²) ; un département × un jour.
+- **Exemple :** Gironde, 12/07/2022 (départ du feu de Landiras) : 7,23 mm, pour 34,9 °C et aucune pluie ; moyenne de juillet 2006-2025 : 4,7 mm par jour, de janvier : 0,8 mm.
+- **Statut :** validé.
+- **Origine de la définition :** FAO, *Crop evapotranspiration*, Irrigation and Drainage Paper 56 (1998) ; documentation Open-Meteo.
+- **Ajouté par :** Mathis TE, 2026-12-08.
 
 ## Feu de forêt
 
@@ -353,10 +373,95 @@ Les exemples sont des valeurs réelles lues dans l'entrepôt (`gold`) construit 
 
 ---
 
+## Termes du métier, en mots simples
+
+| Terme | En mots simples | Dans le projet | Exemple |
+|---|---|---|---|
+| **Pompiers de Gironde (SDIS 33)** | Le service public qui éteint les feux et porte secours en Gironde. « 33 » est le numéro du département. | Commanditaire du projet (voir la fiche « SDIS / SIS »). | 215 M€ de dépenses en 2025 [OFGL]. |
+| **Caserne (centre d'incendie et de secours, CIS)** | Le bâtiment d'où partent les pompiers et leurs camions. | Position tirée de la BD TOPO de l'IGN ; table `gold.dim_caserne`. | 74 casernes en service en Gironde. |
+| **Attaque initiale** | Les premiers pompiers envoyés sur un feu qui vient de naître, pour l'éteindre avant qu'il grandisse. | Non mesurée : la BDIFF ne dit pas quand les secours arrivent. | Plus de 80 % des feux naissants sont éteints en Aquitaine [Sénat 2022, rapport n° 856]. |
+| **Délai d'intervention** | Le temps entre l'alerte et l'arrivée des pompiers sur le feu. | Non publié ; demandé au SDIS 33 ([demandes-sdis33.md](demandes-sdis33.md)). Remplacé par la distance à la caserne. | — |
+| **Pré-positionnement** | Placer à l'avance un camion et son équipe près d'une zone à risque, pour arriver plus vite. | Action de l'objectif O2. | — |
+| **Guet (tour de guet)** | Des personnes postées en hauteur qui surveillent la forêt pour repérer les fumées. | Coût publié par la chambre régionale des comptes (CRC 2023). | 21 tours en Gironde, 3 575 861 € sur 2017-2022 [CRC 2023]. |
+| **Propagation** | La façon dont le feu s'étend : vers où, à quelle vitesse. | Non mesurable avec les données ouvertes (pas de durée des feux). On mesure la taille finale. | — |
+| **Massif landais** | La grande forêt de pins plantée entre la Gironde, les Landes et le Lot-et-Garonne. | Gironde et Landes comparées en QR1. | — |
+| **Lande** | Terrain couvert d'herbes hautes, de bruyères et d'ajoncs, qui brûle facilement. | Comptée dans la surface parcourue. | — |
+| **Brûlage** | Feu allumé volontairement pour éliminer des végétaux coupés (jardin, champ). Interdit ou encadré en période sèche. | Une cause possible d'imprudence ; visible aussi par satellite (FIRMS). | — |
+| **Reboisement** | Replanter des arbres après un feu. | Coût de 2 000 à 4 000 € par hectare [DGPE, cité par le Sénat, rapport n° 856, 2022]. | Rapport Power BI, page « Débroussaillement, tourisme, coûts ». |
+| **DDTM 33** | Direction départementale des territoires et de la mer de la Gironde : le service de l'État qui contrôle notamment le débroussaillement. | Source à solliciter pour les contrôles de débroussaillement. | — |
+| **Recherche des causes (RCCI)** | Équipes de pompiers, gendarmes et forestiers qui enquêtent sur l'origine d'un feu. | Objectif O3 (connaître la cause). | — |
+| **Chambre régionale des comptes (CRC)** | Juridiction qui contrôle les comptes des collectivités et publie des rapports. | Rapport 2023 sur le SDIS de la Gironde, volet forêt. | — |
+| **Sécurité civile (DGSCGC)** | La direction du ministère de l'Intérieur qui publie les statistiques des pompiers. | Source des interventions des SDIS (2008-2024). | — |
+| **OFGL** | Observatoire des finances et de la gestion publique locales : publie les comptes des collectivités, dont les SDIS. | Source des dépenses du SDIS 33 (2012-2025). | — |
+
+## Sources et mots de la statistique, en mots simples
+
+| Terme | En mots simples | Dans le projet | Exemple |
+|---|---|---|---|
+| **BDIFF** | La base officielle de tous les feux de forêt de France depuis 2006, tenue par le ministère de l'Agriculture. | Source des feux ([fiche](sources/fiche-bdiff.md)). | 52 811 feux en France, 3 555 en Gironde (2006-2025). |
+| **Open-Meteo et réanalyse ERA5** | Un service gratuit qui donne la météo passée de chaque jour. ERA5 est une reconstitution de la météo par un modèle européen qui combine toutes les mesures. | Source de la météo ([fiche](sources/fiche-open-meteo.md)), un point par département. | — |
+| **NASA FIRMS** | Les feux vus depuis l'espace par des satellites de la NASA, deux passages par jour. | Détections 2012-2025 en Nouvelle-Aquitaine ([fiche](sources/fiche-firms.md)). | 28 188 détections. |
+| **BD TOPO** | La carte numérique très détaillée de la France faite par l'IGN (bâtiments, routes, équipements). | Source des casernes ([fiche](sources/fiche-bdtopo-casernes.md)). | — |
+| **COG INSEE** | La liste officielle des communes tenue par l'INSEE, avec l'historique des fusions. | Rattache un feu ancien à sa commune d'aujourd'hui ([fiche](sources/fiche-cog-insee.md)). | — |
+| **Licence Ouverte** | Une licence de l'État qui autorise à réutiliser une donnée, à condition de citer la source. | Licence de la Météo des forêts, de la BD TOPO, du COG. | — |
+| **Millésime** | L'année de version d'une donnée (la liste des communes change chaque 1er janvier). | COG 2026. | — |
+| **Maille** | La taille du « carreau » auquel une donnée est donnée : commune, département, pays. | La BDIFF est à la commune, la Météo des forêts au département. | — |
+| **Grain (granularité)** | Ce que représente une ligne d'une table. | Une ligne de `fait_incendie` = un feu. | — |
+| **Moyenne** | La somme des valeurs divisée par leur nombre. Très sensible à une valeur extrême. | — | 1 773 ha brûlés par an en moyenne, mais 354 sans 2022. |
+| **Médiane, écart-type, corrélation, proxy** | Voir le [glossaire du dossier KPI](../kpi/G4_KPI_decisions_glossaire.md#termes-des-métriques-et-des-données). | — | — |
+| **Décile** | On range les jours du moins favorable au plus favorable au feu et on les coupe en 10 groupes de même taille. | Graphiques météo du rapport. | — |
+| **Approximation** | Une donnée disponible utilisée à la place d'une donnée qui n'existe pas. | Densité d'habitants à la place des terrains débroussaillés. | — |
+| **Borne haute (plafond)** | La plus grande valeur possible d'un chiffre, quand on ne connaît pas sa valeur exacte. | Le mégot fait au plus 14 % des causes connues. | — |
+| **[mesuré], [sourcé], [estimé], [non trouvé]** | D'où vient un chiffre : calculé sur nos données, lu dans un document cité, calculé à partir des deux, introuvable. | Chaque chiffre du projet porte un de ces statuts. | — |
+
+## Termes de la technique des données, en mots simples
+
+| Terme | En mots simples | Dans le projet |
+|---|---|---|
+| **Donnée** | Une information enregistrée : une date, un nombre, un nom. | — |
+| **Table** | Un tableau de données : des lignes (un feu, un jour) et des colonnes (date, surface…). | `gold.fait_incendie`. |
+| **Base de données** | Un logiciel qui range des tables et permet de les interroger. | PostgreSQL, base `feux`. |
+| **PostgreSQL** | Un logiciel de base de données gratuit et très répandu. | Lancé avec Docker sur le PC (port 5433). |
+| **SQL, requête** | Le langage pour interroger une base ; une requête est une question écrite dans ce langage. | Fichiers `sql/*.sql`. |
+| **Vue** | Une requête enregistrée sous un nom, qu'on lit comme une table ; elle se recalcule à chaque lecture. | Schéma `bi` (vues lues par Power BI). |
+| **Schéma** | Un dossier qui regroupe des tables dans une base. | `bronze`, `silver`, `gold`, `bi`. |
+| **Entrepôt de données** | Une base faite pour analyser : les données de plusieurs sources y sont nettoyées et reliées. | L'ensemble du projet. |
+| **Architecture médaillon (bronze, argent, or)** | Trois étages de rangement : bronze = la donnée telle qu'elle arrive ; silver (argent) = nettoyée ; gold (or) = prête à analyser. | [02-architecture-medaillon.md](entrepot/02-architecture-medaillon.md). |
+| **Schéma en étoile, table de faits, dimension** | Une table centrale d'événements (les faits : chaque feu) reliée à des tables de description (les dimensions : la date, la commune, la cause). | [04-modele-uml.md](entrepot/04-modele-uml.md). |
+| **Clé primaire, clé étrangère** | Une colonne qui identifie chaque ligne sans doublon / une colonne qui pointe vers la clé d'une autre table pour les relier. | `fait_incendie.commune_sk` pointe vers `dim_commune`. |
+| **Jointure** | Relier deux tables par une colonne commune. | Feu ↔ météo du même jour et du même département. |
+| **Dimension historisée (SCD2)** | Une table qui garde toutes les versions d'un objet dans le temps, avec leurs dates de début et de fin. | Une commune fusionnée garde son ancien nom pour les feux d'avant la fusion. |
+| **Pipeline** | Le programme qui enchaîne toutes les étapes : lire les sources, nettoyer, relier, calculer. | `pipeline/pipeline_medaillon.py`, environ 1 minute. |
+| **Idempotence** | Relancer le pipeline donne exactement le même résultat, sans doublon. | Vérifié le 7/12 (deux lancements, mêmes chiffres). |
+| **Test de qualité** | Une vérification automatique : par exemple « aucun feu sans commune ». | Tests T1 à T4 (`gold.v_tests`). |
+| **Dédoublonnage** | Supprimer les lignes présentes en double. | Une ligne par feu (année + numéro). |
+| **Dictionnaire de données** | La liste de toutes les tables et colonnes, avec leur type et leur sens. | [dictionnaire-donnees.md](dictionnaire-donnees.md), généré par script. |
+| **Lignage (lineage)** | Le chemin d'une donnée, de sa source jusqu'au rapport. | [lignage.md](lignage.md), généré par script. |
+| **UML, diagramme de classes** | Un dessin normalisé qui montre les objets (feu, commune…) et leurs liens. | [04-modele-uml.md](entrepot/04-modele-uml.md). |
+| **Graphe de connaissance (ontologie)** | Un réseau de notions reliées par des liens nommés (« un feu se produit dans une commune »). | [01-graphe-de-connaissance.md](entrepot/01-graphe-de-connaissance.md). |
+| **Docker** | Un outil qui fait tourner un logiciel dans une « boîte » prête à l'emploi, identique sur tous les ordinateurs. | PostgreSQL et Python du projet (`docker-compose.yml`). |
+| **CSV** | Un fichier texte de tableau, avec les colonnes séparées par des virgules ou des points-virgules. | Fichiers de `data/`. |
+| **API** | Une adresse web qu'un programme interroge pour recevoir des données. | Open-Meteo, geo.api.gouv.fr, FIRMS. |
+| **Power BI, rapport, page, visuel** | Le logiciel de Microsoft qui fait les tableaux de bord ; un rapport a des pages, chaque page des graphiques (visuels). | `powerbi/feux de forêt.pbip`, 13 pages. |
+| **Mesure (DAX)** | Un calcul défini une fois dans Power BI (par exemple « nombre de feux ») et réutilisé dans les graphiques. | 19 mesures. |
+| **Notebook** | Un document qui mélange du texte, du code et ses résultats. | `nouvelle_aquitaine.ipynb`. |
+| **Machine learning (apprentissage automatique)** | Des méthodes qui apprennent à prévoir à partir d'exemples passés. | Préparé dans le notebook, partie 3 (pas encore de modèle entraîné). |
+| **ACP, k-means** | Deux méthodes de statistique : l'ACP résume beaucoup de variables en quelques axes ; k-means range des éléments en groupes qui se ressemblent. | Notebook, partie 3. |
+| **Git, commit** | L'outil qui garde l'historique des fichiers ; un commit est une version enregistrée avec un message. | Dépôt `feux-de-foret-nouvelle-aquitaine`. |
+| **RGPD, minimisation** | La loi européenne sur les données personnelles ; minimiser, c'est ne garder que les données utiles. | [minimisation.md](minimisation.md). |
+| **Pseudonymisation** | Remplacer un nom par un code. La donnée reste personnelle. | Aucune donnée personnelle dans le projet. |
+
+---
+
 ### Termes inconnus des analyses individuelles écartés
 
 | Terme | Proposé par | Raison |
 |---|---|---|
 | Territoire national | Mathis TE | Fixé par le périmètre : France entière dans la BDIFF (outre-mer compris), Hexagone et Corse dans la Météo des forêts ; précisé dans « Département ». |
 | Moyens humains | Mathis TE, Ahmed ABBADI | Aucune source ouverte ; à demander au SDIS 33. Le terme « Moyens financiers du SDIS » couvre la partie budgétaire. |
-| Guet | Mathis TE | Contenu du dispositif renforcé, sans donnée ; décrit dans « Dispositif renforcé ». |
+| Guet | Mathis TE | Contenu du dispositif renforcé, sans donnée ; décrit dans « Dispositif renforcé ». Défini en mots simples le 8/12 (termes du métier), avec son coût publié. |
+| Fréquence (des incendies) | Amine ASBANE | Pas un terme à part : c'est le nombre de feux par an ou par km² (« Densité de feux » dans le glossaire du dossier KPI). |
+| Intensité (des incendies) | Amine ASBANE | Aucune source ouverte ne mesure l'énergie d'un feu (la puissance radiative de FIRMS n'est disponible que pour les feux vus par satellite) ; remplacée par la taille finale (feux de 10 ha ou plus, « Grand feu »). |
+| Zone à risque | Amine ASBANE | Remplacé par « zone prioritaire » (glossaire du dossier KPI), définie par le nombre de feux par km². |
+| Maille | Amine ASBANE | Défini le 8/12 (sources et mots de la statistique). |
+| Horizon de prévision | Amine ASBANE | Fixé par la commande : la veille (J+1) pour le renfort ; voir « Échéance J+1 / J+2 ». Les horizons saison et décennie sont hors périmètre. |

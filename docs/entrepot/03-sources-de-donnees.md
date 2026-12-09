@@ -10,7 +10,11 @@ Le modèle repose sur **5 sources essentielles**, une par rôle et sans doublon.
 | S2 | Archives Météo des forêts | **Indice à évaluer** : le seuil de déclenchement (Q2, Q3) | 1 département × 1 jour × échéance J+1 / J+2 | depuis juin 2024, de juin à septembre | data.gouv.fr, sans clé | ✅ saisons 2024, 2025, 2026 en local |
 | S3 | geo.api.gouv.fr | **Référentiel** : clé commune → département, coordonnées | 1 commune | courant | API sans clé | ✅ en local |
 | S4 | Open-Meteo (réanalyse ERA5) | **Variables explicatives** de la prédiction | 1 département × 1 jour | 2006-2025 | API sans clé (non commercial) | ✅ 12 départements en local |
-| S5 | NASA FIRMS (MODIS, VIIRS) | **Détection** par satellite | 1 point chaud | 2006 → (MODIS), 2012 → (VIIRS) | API, clé gratuite | 🟡 à télécharger (clé obtenue) |
+| S5 | NASA FIRMS (VIIRS) | **Détection** par satellite | 1 point chaud | 2012-2025 | API, clé gratuite | ✅ 28 188 détections en local |
+| S6 | COG INSEE, mouvements de communes | **Historique** des communes (fusions) | 1 mouvement | 1943-2026 | insee.fr, sans clé | ✅ 344 mouvements en Nouvelle-Aquitaine |
+| S7 | DGSCGC, statistiques des SIS | **Contexte** : activité des pompiers | 1 service × 1 année | 2008-2024 (sans 2010-2013 pour les feux de végétation) | data.gouv.fr | ✅ en local |
+| S8 | OFGL, comptes des SDIS | **Contexte** : dépenses des pompiers | 1 SDIS × 1 année × 1 agrégat | 2012-2025 | data.ofgl.fr | ✅ en local |
+| S9 | IGN BD TOPO, casernes de pompiers | **Distance des secours** (QR3) | 1 bâtiment | situation 2026 | WFS data.geopf.fr | ✅ 297 casernes (5 départements), 74 en Gironde |
 
 ## 3.2 Fiches d'identité
 

@@ -56,6 +56,7 @@ createdb feux                          # une fois
 cp .env.example .env                   # puis renseigner le mot de passe PostgreSQL (et la clé FIRMS)
 python pipeline/pipeline_medaillon.py  # bronze -> silver -> gold, puis les 4 tests
 python pipeline/requetes.py            # requêtes de décision et questions -> docs/resultats-requetes.md
+python pipeline/generer_docs.py        # dictionnaire, lignage, rapport qualité, schéma en étoile (générés depuis la base)
 ```
 
 Le pipeline s'arrête en erreur si un test bloquant échoue.
@@ -66,7 +67,17 @@ Le pipeline s'arrête en erreur si un test bloquant échoue.
 |---|---|
 | [docs/entrepot/02-architecture-medaillon.md](docs/entrepot/02-architecture-medaillon.md) | Couches, transformations, résultat de l'exécution |
 | [docs/entrepot/04-modele-uml.md](docs/entrepot/04-modele-uml.md) | Diagramme de classes, étoile gold, matrice en bus, dimension historisée, tests |
-| [docs/glossaire.md](docs/glossaire.md) | Glossaire des données |
+| [docs/spec.md](docs/spec.md) | Fil conducteur : le raisonnement étape par étape et toutes les formules |
+| [docs/glossaire.md](docs/glossaire.md) | Glossaire (métier, sources, technique), écrit pour un lecteur non initié |
+| [docs/questions-recherche.md](docs/questions-recherche.md) | Questions de recherche (pourquoi un feu devient grand, distance des casernes, causes humaines, climat, habitat) |
+| [kpi/README.md](kpi/README.md) | Dossier KPI : diagnostic, objectifs SMART, fiches d'indicateurs, bruit, attribution, classement, ROI, décisions et glossaire KPI |
+| [docs/recommandations-sdis.md](docs/recommandations-sdis.md) | Recommandations au SDIS 33, chacune liée à un objectif SMART |
+| [docs/demandes-sdis33.md](docs/demandes-sdis33.md) | Données à demander au SDIS 33 |
+| [docs/dictionnaire-donnees.md](docs/dictionnaire-donnees.md) | Dictionnaire de données (généré) |
+| [docs/lignage.md](docs/lignage.md) | Lignage, du fichier source au rapport (généré) |
+| [docs/rapport-qualite.md](docs/rapport-qualite.md) | Rapport de qualité (généré) |
+| [docs/minimisation.md](docs/minimisation.md) | Tableau de minimisation (RGPD) |
+| [docs/sources.md](docs/sources.md) et [docs/sources/](docs/sources/) | Sources, licences et fiches d'identité |
 | [docs/journal-decisions.md](docs/journal-decisions.md) | Journal des décisions |
 | [docs/reponses-questions.md](docs/reponses-questions.md) | Réponses aux questions (hors machine learning) |
 | [docs/resultats-requetes.md](docs/resultats-requetes.md) | Résultats bruts des requêtes (généré) |
