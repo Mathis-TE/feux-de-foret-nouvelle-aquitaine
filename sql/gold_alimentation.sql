@@ -78,6 +78,12 @@ FROM (
 ) v
 LEFT JOIN silver.commune c ON c.code_insee = v.code_insee AND v.est_courante;
 
+-- ------------------------------ dim_caserne ------------------------------
+INSERT INTO gold.dim_caserne
+SELECT caserne_id, code_insee, code_dep, type_centre, en_service, lon, lat
+FROM silver.caserne
+WHERE code_dep IN (SELECT code_dep FROM gold.dim_departement);
+
 -- ------------------------------ dim_cause ------------------------------
 INSERT INTO gold.dim_cause
 SELECT row_number() OVER (ORDER BY cause), cause,
@@ -207,6 +213,9 @@ SELECT date_id, code_dep, tmax_c, tmoy_c, pluie_mm, vent_max_kmh, rafale_max_kmh
             THEN row_number() OVER (PARTITION BY code_dep, periode_ ORDER BY date) - 1 END AS jours_sans_pluie
 FROM cumuls;
 ALTER TABLE gold.ml_departement_jour ADD PRIMARY KEY (date_id, code_dep);
+ALTER TABLE gold.ml_departement_jour
+    ADD FOREIGN KEY (date_id) REFERENCES gold.dim_date (date_id),
+    ADD FOREIGN KEY (code_dep) REFERENCES gold.dim_departement (code_dep);
 
 -- Pyrénées-Atlantiques : pas de données BDIFF en 2010-2011 -> cible inconnue, pas 0
 UPDATE gold.ml_departement_jour SET nb_feux = NULL, surface_brulee_ha = NULL, feu = NULL

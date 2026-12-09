@@ -268,19 +268,21 @@ SELECT ca.libelle AS cause, ca.famille, count(*) AS feux,
 FROM gold.fait_incendie f JOIN gold.dim_cause ca USING (cause_id)
 WHERE f.code_dep = '33' GROUP BY ca.libelle, ca.famille ORDER BY feux DESC;
 
--- @ DET-1 | Quelle part des feux a été détectée par satellite, selon leur surface ? (Nouvelle-Aquitaine, 2012-2017, VIIRS seul)
+-- @ DET-1 | Quelle part des feux a été détectée par satellite, selon leur surface ? (Nouvelle-Aquitaine, période FIRMS chargée, VIIRS)
 WITH f AS (
     SELECT f.incendie_id, f.surface_parcourue_ha AS s,
            EXISTS (SELECT 1 FROM gold.fait_detection_satellite x WHERE x.incendie_id = f.incendie_id) AS detecte
     FROM gold.fait_incendie f JOIN gold.dim_date d USING (date_id) JOIN gold.dim_departement dp USING (code_dep)
-    WHERE dp.est_nouvelle_aquitaine AND d.annee BETWEEN 2012 AND 2017
+    WHERE dp.est_nouvelle_aquitaine
+      AND f.date_id BETWEEN (SELECT min(date_id) FROM gold.fait_detection_satellite)
+                        AND (SELECT max(date_id) FROM gold.fait_detection_satellite)
 )
 SELECT CASE WHEN s < 1 THEN '< 1 ha' WHEN s < 10 THEN '1-10 ha' WHEN s < 100 THEN '10-100 ha' ELSE '>= 100 ha' END AS taille,
        count(*) AS feux, count(*) FILTER (WHERE detecte) AS detectes,
        round(100.0 * count(*) FILTER (WHERE detecte) / count(*), 1) AS detectes_pct
 FROM f GROUP BY 1 ORDER BY min(s);
 
--- @ DET-2 | Quel délai sépare la première détection satellite de l'alerte ? (feux rapprochés, Nouvelle-Aquitaine, 2012-2017)
+-- @ DET-2 | Quel délai sépare la première détection satellite de l'alerte ? (feux rapprochés, Nouvelle-Aquitaine, période FIRMS chargée)
 WITH p AS (
     SELECT x.incendie_id,
            min(((dd.date + x.heure_utc) AT TIME ZONE 'UTC') AT TIME ZONE 'Europe/Paris') AS premiere_detection_locale
@@ -299,7 +301,7 @@ SELECT CASE WHEN s < 10 THEN '< 10 ha' WHEN s < 100 THEN '10-100 ha' ELSE '>= 10
        round((percentile_cont(0.5) WITHIN GROUP (ORDER BY delai_h))::numeric, 1) AS delai_median_h
 FROM r GROUP BY 1 ORDER BY min(s);
 
--- @ DET-3 | Combien de détections satellite ne correspondent à aucun feu enregistré ? (Nouvelle-Aquitaine, 2012-2017)
+-- @ DET-3 | Combien de détections satellite ne correspondent à aucun feu enregistré ? (Nouvelle-Aquitaine, période FIRMS chargée)
 SELECT CASE type_point WHEN 0 THEN 'végétation présumée' WHEN 2 THEN 'autre source fixe (industrie)'
                        WHEN 3 THEN 'en mer' ELSE 'autre' END AS type_detection,
        count(*) AS detections, count(incendie_id) AS rapprochees_bdiff,

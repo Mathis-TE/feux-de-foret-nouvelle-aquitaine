@@ -51,6 +51,17 @@ CREATE TABLE gold.dim_commune (
     CHECK (est_courante = (date_fin IS NULL))
 );
 
+-- Caserne de pompiers (BD TOPO IGN). Rattachée à sa commune d'implantation (référentiel courant).
+CREATE TABLE gold.dim_caserne (
+    caserne_id       INTEGER PRIMARY KEY,
+    code_insee       VARCHAR(5) NOT NULL,           -- commune d'implantation
+    code_dep         VARCHAR(3) NOT NULL REFERENCES gold.dim_departement (code_dep),
+    type_centre      VARCHAR    NOT NULL,           -- CIS, CSP, CS, CPI, SDIS ou ? (non renseigné)
+    en_service       BOOLEAN    NOT NULL,
+    lon              DOUBLE PRECISION NOT NULL,
+    lat              DOUBLE PRECISION NOT NULL
+);
+
 CREATE TABLE gold.dim_cause (
     cause_id         INTEGER PRIMARY KEY,
     libelle          VARCHAR NOT NULL UNIQUE,       -- valeur BDIFF « Nature »

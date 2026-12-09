@@ -199,6 +199,17 @@ FROM bronze.sdis_comptes
 WHERE "CBUDG" = '1';
 
 -- ---------------------------------------------------------------------
+-- Casernes de pompiers (IGN, BD TOPO, classe « zone d'activité ou d'intérêt », nature « Caserne de pompiers »),
+-- Gironde et départements voisins (17, 24, 40, 47). Position = centre du bâtiment.
+-- ---------------------------------------------------------------------
+CREATE TABLE silver.caserne AS
+SELECT row_number() OVER (ORDER BY insee_commune, lon, lat)::int AS caserne_id,
+       lpad(insee_commune, 5, '0') AS code_insee, left(lpad(insee_commune, 5, '0'), 2) AS code_dep,
+       type AS type_centre, en_service = '1' AS en_service,
+       lon::double precision AS lon, lat::double precision AS lat
+FROM bronze.bdtopo_casernes;
+
+-- ---------------------------------------------------------------------
 -- Contrôles de qualité : une règle = un nombre de lignes en défaut
 -- ---------------------------------------------------------------------
 CREATE TABLE silver.controles_qualite AS
@@ -222,5 +233,7 @@ UNION ALL SELECT 'meteo : humidité relative hors 0..100',
 UNION ALL SELECT 'meteo : pluie négative', count(*) FILTER (WHERE pluie_mm < 0), count(*) FROM silver.meteo_jour
 UNION ALL SELECT 'firms : détection hors Nouvelle-Aquitaine (aucune commune à moins de 5 km)',
        count(*) FILTER (WHERE code_insee IS NULL), count(*) FROM silver.detection
+UNION ALL SELECT 'caserne : type de centre non renseigné dans la BD TOPO',
+       count(*) FILTER (WHERE type_centre = '?'), count(*) FROM silver.caserne
 UNION ALL SELECT 'sdis : feux de végétation non renseignés (fichiers 2010-2013)',
        count(*) FILTER (WHERE nb_feux_vegetation IS NULL), count(*) FROM silver.sdis_activite;

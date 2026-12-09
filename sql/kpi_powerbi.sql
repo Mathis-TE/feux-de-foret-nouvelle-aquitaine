@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Schéma bi : vues prêtes pour Power BI (une vue = une table du rapport).
 -- Recréé à chaque exécution du pipeline, après la couche gold.
--- Les KPI suivent l'atelier KPI (docs/kpi/G4_Atelier1_KPI_v2.pdf) :
+-- Les KPI suivent l'atelier KPI (kpi/G4_Atelier1_KPI_v2.pdf) :
 --   KPI de décision C  : couverture des départs par le dispositif renforcé
 --   P1                 : part des départs dans la zone prioritaire
 --   P2 / P3            : couverture temporelle du seuil dans / hors zone
