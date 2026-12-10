@@ -8,7 +8,7 @@ Chaque réponse vient d'une requête sur l'entrepôt PostgreSQL : le code SQL es
 
 **Rappel des deux décisions.** D1 : où concentrer les moyens du SDIS 33. D2 : à partir de quel niveau de la Météo des forêts déclencher le dispositif renforcé pour l'été 2027.
 
-**Limites communes.** La BDIFF s'arrête fin 2025 : le feu de Saumos de juillet 2026 n'y figure pas. La Météo des forêts n'est comparable aux feux que sur deux saisons (2024 et 2025), et la Gironde n'y a connu que 5 jours « élevé ». FIRMS (VIIRS) couvre 2012-2025 : 28 188 détections en Nouvelle-Aquitaine [mesuré, `silver.detection`].
+**Limites communes.** La BDIFF s'arrête fin 2025 : le feu de Saumos de juillet 2026 n'y figure pas. La Météo des forêts n'est comparable aux feux que sur deux saisons (2024 et 2025), et la Gironde n'y a connu que 5 jours « élevé ». FIRMS (VIIRS) couvre 2012-2025 : 28 188 détections dans le rectangle de téléchargement, dont 17 703 rattachées à une commune de Nouvelle-Aquitaine (à 5 km ou moins) [mesuré, `silver.detection`].
 
 ## Synthèse pour la direction
 

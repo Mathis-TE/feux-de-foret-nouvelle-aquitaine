@@ -400,7 +400,7 @@ Les termes des indicateurs (jour très sec, couverture, zone prioritaire, commun
 |---|---|---|---|
 | **BDIFF** | La base officielle de tous les feux de forêt de France depuis 2006, tenue par le ministère de l'Agriculture. | Source des feux ([fiche](sources/fiche-bdiff.md)). | 52 811 feux en France, 3 555 en Gironde (2006-2025). |
 | **Open-Meteo et réanalyse ERA5** | Un service gratuit qui donne la météo passée de chaque jour. ERA5 est une reconstitution de la météo par un modèle européen qui combine toutes les mesures. | Source de la météo ([fiche](sources/fiche-open-meteo.md)), un point par département. | — |
-| **NASA FIRMS** | Les feux vus depuis l'espace par des satellites de la NASA, deux passages par jour. | Détections 2012-2025 en Nouvelle-Aquitaine ([fiche](sources/fiche-firms.md)). | 28 188 détections. |
+| **NASA FIRMS** | Les feux vus depuis l'espace par des satellites de la NASA, deux passages par jour. | Détections 2012-2025 autour de la Nouvelle-Aquitaine ([fiche](sources/fiche-firms.md)). | 28 188 détections, dont 17 703 rattachées à une commune de la région. |
 | **BD TOPO** | La carte numérique très détaillée de la France faite par l'IGN (bâtiments, routes, équipements). | Source des casernes ([fiche](sources/fiche-bdtopo-casernes.md)). | — |
 | **COG INSEE** | La liste officielle des communes tenue par l'INSEE, avec l'historique des fusions. | Rattache un feu ancien à sa commune d'aujourd'hui ([fiche](sources/fiche-cog-insee.md)). | — |
 | **Licence Ouverte** | Une licence de l'État qui autorise à réutiliser une donnée, à condition de citer la source. | Licence de la Météo des forêts, de la BD TOPO, du COG. | — |

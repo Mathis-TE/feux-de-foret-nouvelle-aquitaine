@@ -101,9 +101,9 @@ Deux bornes restent **fixes par choix de méthode** : la zone prioritaire est d�
 
 | Vérification | Résultat |
 |---|---|
-| Pipeline sur les données réelles | OK, environ 1 minute. 52 811 feux, 71 232 prévisions, 87 660 jours de météo, 11 188 détections FIRMS, 87 660 lignes d'apprentissage. |
+| Pipeline sur les données réelles | OK, environ 1 minute. 52 811 feux, 71 232 prévisions, 87 660 jours de météo, 28 188 détections FIRMS (dont 17 703 rattachées à une commune de la région), 87 660 lignes d'apprentissage. |
 | Deux exécutions successives | Résultats identiques (aucun doublon, mêmes chiffres). |
-| Contrôles qualité | 0 défaut sur les surfaces, les dates, les niveaux, l'humidité et la pluie. Défauts documentés, qui sont des limites des sources : 25 620 causes inconnues sur 52 811, 396 lignes d'interventions sans feux de végétation (fichiers 2010-2013), 4 886 détections FIRMS hors région, 137 feux sur un code de commune disparu (rattrapés par l'historique). |
+| Contrôles qualité | 0 défaut sur les surfaces, les dates, les niveaux, l'humidité et la pluie. Défauts documentés, qui sont des limites des sources : 25 620 causes inconnues sur 52 811, 396 lignes d'interventions sans feux de végétation (fichiers 2010-2013), 10 485 détections FIRMS hors région, 137 feux sur un code de commune disparu (rattrapés par l'historique). |
 | Tests T1-T4 | T1, T2, T3 OK (dont la non-perte : même nombre de feux et même surface que le brut). T4 : alerte non bloquante sur 11 feux codés sur une commune déjà fusionnée à leur date, aucun en Gironde (D011). |
 | Bornes calculées (D015) | Toutes les tables gold et vues `bi` identiques à la version précédente (aux arrondis de calcul près). |
 | Ajout d'un feu fictif en 2027 | Avant : le pipeline échouait (clé de date absente du calendrier). Après : calendrier étendu à 2027, le feu est chargé, les tests passent. |

@@ -100,10 +100,43 @@ python pipeline/telecharger_sources.py --forcer mdf          # retélécharger u
 ## 5. NASA FIRMS, points chauds MODIS et VIIRS
 - **Lien :** https://firms.modaps.eosdis.nasa.gov/api/area/. Une clé gratuite (`FIRMS_MAP_KEY`) est nécessaire.
 - **Requête :** `/api/area/csv/{clé}/{source}/-1.8,42.75,2.65,47.2/5/{date}`, par tranches de 5 jours. Sources : `VIIRS_SNPP_SP` (depuis 2012, 375 m) et `MODIS_SP` (depuis 2000, 1 km).
-- **Fichiers :** `data/firms/<source>_<année>.csv`. Chargé : VIIRS 2012-2025, 28 188 détections en Nouvelle-Aquitaine après dédoublonnage ([fiche](sources/fiche-firms.md)).
+- **Fichiers :** `data/firms/<source>_<année>.csv`. Chargé : VIIRS 2012-2025, 28 188 détections après dédoublonnage dans le rectangle de téléchargement, dont 17 703 à 5 km ou moins d'une commune de Nouvelle-Aquitaine (les 10 485 autres sont hors région) ([fiche](sources/fiche-firms.md)).
 - **Pourquoi elle est essentielle :** c'est la seule source de **détection** du projet. Elle situe un feu en position, date et heure indépendamment de l'alerte, ce qui permet de mesurer le délai entre détection et alerte.
 - **Limite :** FIRMS détecte aussi les brûlages agricoles et les sites industriels. Il faut filtrer sur la confiance et croiser avec la BDIFF.
 - **Licence :** NASA soutient le partage ouvert et complet des données ; à toute transmission à un tiers, il faut une mention qui cite FIRMS (https://earthdata.nasa.gov/firms) et LANCE.
+
+
+## 6. Code officiel géographique, mouvements de communes (INSEE)
+- **Lien :** https://www.insee.fr/fr/information/8740222 (Code officiel géographique au 1er janvier 2026, fichier des mouvements de communes).
+- **Producteur :** INSEE.
+- **Accès :** téléchargement du fichier national sur insee.fr, filtré sur les 12 départements de Nouvelle-Aquitaine. Le site est bloqué depuis l'environnement cloud : le fichier a été récupéré depuis le navigateur du poste.
+- **Fichier :** `data/referentiels/insee_mvt_communes_na.csv`, 344 mouvements du 09/07/2006 au 01/01/2026.
+- **Pourquoi elle sert :** elle donne l'historique des fusions et changements de nom, qui construit la dimension commune historisée (D010). Fiche : [fiche-cog-insee.md](sources/fiche-cog-insee.md).
+- **Licence :** Licence Ouverte 2.0.
+
+## 7. Interventions des services d'incendie et de secours (DGSCGC)
+- **Lien :** https://www.data.gouv.fr/datasets/interventions-realisees-par-les-services-d-incendie-et-de-secours
+- **Producteur :** ministère de l'Intérieur, Direction générale de la sécurité civile et de la gestion des crises (DGSCGC).
+- **Accès :** un CSV par année sur data.gouv.fr, séparateur `;`, encodage Latin-1.
+- **Fichiers :** `data/interventions/interventions<année>.csv`, 17 fichiers (2008 à 2024), 1 677 lignes.
+- **Pourquoi elle sert :** elle situe l'activité des pompiers (feux de végétation, incendies, total des interventions) par département et par année (D013). Fiche : [fiche-dgscgc-interventions.md](sources/fiche-dgscgc-interventions.md).
+- **Licence :** Licence Ouverte.
+
+## 8. Comptes des SDIS (OFGL)
+- **Lien :** https://www.data.gouv.fr/datasets/comptes-des-sdis-2012-2025 (aussi sur https://data.ofgl.fr).
+- **Producteur :** Observatoire des finances et de la gestion publique locales (OFGL), à partir des comptes de gestion de la DGFiP.
+- **Accès :** export CSV, séparateur `;`.
+- **Fichier :** `data/comptes_sdis/comptes_sdis_2012_2025.csv`, 84 420 lignes, exercices 2012 à 2025.
+- **Pourquoi elle sert :** elle donne les dépenses et recettes de chaque SDIS ; seul le budget principal et 9 agrégats sont gardés (D013). Fiche : [fiche-ofgl-comptes-sdis.md](sources/fiche-ofgl-comptes-sdis.md).
+- **Licence :** Licence Ouverte 2.0.
+
+## 9. BD TOPO, casernes de pompiers (IGN)
+- **Lien :** https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-TOPO (fiche du produit BD TOPO). Service utilisé pour l'extraction : `https://data.geopf.fr/wfs/ows`, couche `BDTOPO_V3:zone_d_activite_ou_d_interet`, filtre `nature = 'Caserne de pompiers'`.
+- **Producteur :** Institut national de l'information géographique et forestière (IGN), Géoplateforme.
+- **Accès :** requête WFS pour les départements 17, 24, 33, 40 et 47, réponse réduite à un CSV (commune, type de centre, en service, longitude et latitude du centre de l'emprise). Le service est bloqué depuis l'environnement cloud : l'extraction a été faite depuis le navigateur du poste.
+- **Fichier :** `data/referentiels/casernes_bdtopo.csv`, 297 casernes, situation au 8/12/2026.
+- **Pourquoi elle sert :** elle permet de mesurer la distance entre chaque commune et la caserne la plus proche (QR3, D017). Fiche : [fiche-bdtopo-casernes.md](sources/fiche-bdtopo-casernes.md).
+- **Licence :** Licence Ouverte 2.0 (Etalab), citer « IGN, BD TOPO ».
 
 ---
 

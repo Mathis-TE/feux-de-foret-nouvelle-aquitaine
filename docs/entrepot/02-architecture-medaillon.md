@@ -122,7 +122,7 @@ flowchart LR
 | Code INSEE absent du référentiel courant (NA), rattrapé par l'historique | 137 / 8 947 |
 | Niveau Météo des forêts hors 1..4 | 0 / 71 232 |
 | Humidité ou pluie hors bornes | 0 / 87 660 |
-| FIRMS : détection sans commune NA à moins de 5 km | 4 886 / 11 188 |
+| FIRMS : détection sans commune NA à moins de 5 km | 10 485 / 28 188 |
 | SDIS : feux de végétation non renseignés (2010-2013) | 396 / 1 677 |
 
 | Table gold | Lignes |
@@ -130,7 +130,7 @@ flowchart LR
 | `fait_incendie` | 52 811 (France, 2006-2025) |
 | `fait_prevision_danger` | 71 232 (France, saisons 2024 à 2026, J+1 et J+2) |
 | `fait_meteo_jour` | 87 660 (12 départements NA, 2006-2025) |
-| `fait_detection_satellite` | 11 188 (VIIRS 2012-2017, emprise NA ; 6 302 rattachées à une commune, 243 à un feu BDIFF) |
+| `fait_detection_satellite` | 28 188 (VIIRS 2012-2025, rectangle autour de la NA ; 17 703 rattachées à une commune, 982 à un feu BDIFF) |
 | `fait_activite_sdis` | 1 677 (services × années, 2008-2024) |
 | `fait_finances_sdis` | 11 671 (départements × années × 9 agrégats, 2012-2025) |
 | `ml_departement_jour` | 87 660 (12 départements × 7 305 jours) |
