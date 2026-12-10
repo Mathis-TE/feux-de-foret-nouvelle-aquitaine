@@ -29,8 +29,8 @@ Les données du projet traversent six étapes. Chaque étape lit uniquement la p
 | 1. Bronze | schéma `bronze` | copie fidèle, tout en texte, avec l'origine de chaque ligne | 9 tables, 295 489 lignes |
 | 2. Silver | schéma `silver` | types, unités, codes harmonisés, doublons retirés, historique des communes, contrôles qualité | 11 tables |
 | 3. Gold | schéma `gold` | modèle en étoile : 8 dimensions, 6 tables de faits, 1 table d'apprentissage, 4 tests | 16 tables + 1 vue de tests |
-| 4. BI | schéma `bi` | 38 vues qui calculent les indicateurs, une vue par tableau du rapport | 38 vues |
-| 5. Power BI | `powerbi/feux de forêt.pbip` | import de 32 vues `bi` et de `gold.v_tests`, 6 relations, 36 mesures DAX | 33 tables importées |
+| 4. BI | schéma `bi` | 41 vues qui calculent les indicateurs, une vue par tableau du rapport | 41 vues |
+| 5. Power BI | `powerbi/feux de forêt.pbip` | import de 35 vues `bi` et de `gold.v_tests`, 6 relations, 36 mesures DAX | 36 tables importées |
 
 Le tout est rejoué par une seule commande, `python pipeline/pipeline_medaillon.py`, en une minute environ (durée citée par [compte-rendu-travaux.md](compte-rendu-travaux.md)). Chaque exécution reconstruit bronze, silver, gold et bi à l'identique : c'est l'**idempotence** (glossaire). Seul le journal `meta.journal_chargement` s'allonge d'une ligne par source.
 
@@ -62,6 +62,7 @@ Les fichiers de code concernés, dans l'ordre d'exécution :
 | 7 | `sql/recherche.sql` | vues bi des questions de recherche (`bi.qr_*`) |
 | 8 | `sql/recommandations.sql` | vues bi des recommandations (`bi.reco_*`) |
 | 9 | `sql/kpi_bruit.sql` | vues bi du bruit des indicateurs et des objectifs SMART |
+| 10 | `sql/territoires.sql` | vues bi de comparaison des territoires (Nouvelle-Aquitaine, France) |
 
 ---
 
@@ -285,7 +286,7 @@ Le test T3 est la preuve centrale de la généalogie : entre le fichier BDIFF et
 
 ## 7. Étape 4 : bi, les vues préparées pour Power BI
 
-**Principe.** Power BI ne lit jamais directement les tables gold : il lit 38 **vues** du schéma `bi`. Chaque vue fait les jointures et les calculs une fois pour toutes, en SQL, là où on peut les relire et les tester. Une vue n'est pas une copie : elle se recalcule à chaque lecture, donc elle reste toujours alignée sur gold. Le tableau complet « vue → tables lues » est dans [lignage.md](lignage.md).
+**Principe.** Power BI ne lit jamais directement les tables gold : il lit 41 **vues** du schéma `bi`. Chaque vue fait les jointures et les calculs une fois pour toutes, en SQL, là où on peut les relire et les tester. Une vue n'est pas une copie : elle se recalcule à chaque lecture, donc elle reste toujours alignée sur gold. Le tableau complet « vue → tables lues » est dans [lignage.md](lignage.md).
 
 ### 7.1 Vues de base (`sql/kpi_powerbi.sql`)
 
@@ -314,6 +315,10 @@ Le test T3 est la preuve centrale de la généalogie : entre le fichier BDIFF et
 
 `bi.kpi_serie` (20 : séries annuelles des indicateurs), `bi.kpi_bruit` (10 : moyenne, écart-type, bornes, tendance), `bi.kpi_i5_cinq_ans` (16 : indicateur I5 sur 5 ans glissants), `bi.objectif` (5 : objectifs SMART, situation de référence mesurée et cible).
 
+### 7.5 Comparaison des territoires (`sql/territoires.sql`, ajouté le 10/12)
+
+`bi.territoire_departement` (13 : les 12 départements de Nouvelle-Aquitaine et la région entière ; feux et hectares par an et pour 100 km², part des hectares de 2022, cause connue, jours très secs, dépenses du SDIS par habitant), `bi.territoire_france` (93 : départements de métropole classés par hectares brûlés, avec et sans 2022 ; le code « 97 » est exclu, voir section 11), `bi.territoire_annee` (60 : feux et hectares par an pour la Gironde, les Landes et les autres départements de la région). Surfaces : somme des communes (`bi.commune`) ; années : `gold.periode`.
+
 ---
 
 ## 8. Étape 5 : le modèle Power BI
@@ -322,7 +327,7 @@ Le test T3 est la preuve centrale de la généalogie : entre le fichier BDIFF et
 
 - **Connexion.** Chaque table du modèle est une requête Power Query `PostgreSQL.Database("localhost:5433", "feux")` qui lit **une vue** `bi` (ou `gold.v_tests`). Le port 5433 est celui publié par le conteneur Docker du projet (README).
 - **Mode import.** Power BI copie le résultat des vues dans le fichier au moment de l'actualisation. Pour voir de nouvelles données, il faut relancer le pipeline **puis** actualiser le rapport.
-- **Tables importées : 33.** 32 vues `bi` et `gold.v_tests`. Six vues ne sont pas importées : elles servent d'étape intermédiaire à d'autres vues ou sont lues par le dossier KPI (`kpi/`) : `bi.qr_commune_caserne`, `bi.qr_zone_elargie`, `bi.reco_commune`, `bi.kpi_serie`, `bi.kpi_bruit`, `bi.kpi_i5_cinq_ans`.
+- **Tables importées : 36.** 35 vues `bi` et `gold.v_tests`. Six vues ne sont pas importées : elles servent d'étape intermédiaire à d'autres vues ou sont lues par le dossier KPI (`kpi/`) : `bi.qr_commune_caserne`, `bi.qr_zone_elargie`, `bi.reco_commune`, `bi.kpi_serie`, `bi.kpi_bruit`, `bi.kpi_i5_cinq_ans`.
 - **Relations : 6.** `bi feu`, `bi detection` et `bi zone_prioritaire` sont reliées à `bi commune` par `code_insee_actuel` ; `bi feu`, `bi detection` et `bi jour_departement` ont chacune une table de dates créée automatiquement par Power BI.
 - **Mesures DAX : 36** (glossaire « Mesure (DAX) »), réparties dans 10 tables, dont 14 dans `bi kpi_options` et 8 dans `bi feu`. Elles font seulement des sommes, des comptes et des rapports sur les colonnes déjà calculées en SQL.
 

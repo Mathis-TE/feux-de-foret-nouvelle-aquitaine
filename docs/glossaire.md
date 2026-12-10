@@ -442,7 +442,7 @@ Les termes des indicateurs (jour très sec, couverture, zone prioritaire, commun
 | **Docker** | Un outil qui fait tourner un logiciel dans une « boîte » prête à l'emploi, identique sur tous les ordinateurs. | PostgreSQL et Python du projet (`docker-compose.yml`). |
 | **CSV** | Un fichier texte de tableau, avec les colonnes séparées par des virgules ou des points-virgules. | Fichiers de `data/`. |
 | **API** | Une adresse web qu'un programme interroge pour recevoir des données. | Open-Meteo, geo.api.gouv.fr, FIRMS. |
-| **Power BI, rapport, page, visuel** | Le logiciel de Microsoft qui fait les tableaux de bord ; un rapport a des pages, chaque page des graphiques (visuels). | `powerbi/feux de forêt.pbip`, 13 pages. |
+| **Power BI, rapport, page, visuel** | Le logiciel de Microsoft qui fait les tableaux de bord ; un rapport a des pages, chaque page des graphiques (visuels). | `powerbi/feux de forêt.pbip`, 14 pages. |
 | **Mesure (DAX)** | Un calcul défini une fois dans Power BI (par exemple « nombre de feux ») et réutilisé dans les graphiques. | 19 mesures. |
 | **Notebook** | Un document qui mélange du texte, du code et ses résultats. | `nouvelle_aquitaine.ipynb`. |
 | **Machine learning (apprentissage automatique)** | Des méthodes qui apprennent à prévoir à partir d'exemples passés. | Préparé dans le notebook, partie 3 (pas encore de modèle entraîné). |
