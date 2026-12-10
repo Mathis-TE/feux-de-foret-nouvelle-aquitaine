@@ -152,7 +152,7 @@ Les jours très secs pèsent lourd : 7 % des jours, mais 28 % des feux et 92 % d
 **Résultat 2 : tourisme [mesuré, `bi.reco_littoral`].** Les 19 communes du littoral ont plus de feux par km² que le reste de la Gironde, de +36 % en juillet-août et de +44 % le reste de l'année. Le littoral brûle plus toute l'année : on ne voit pas d'effet propre à l'été touristique.
 
 **Ce que les données ne disent pas.**
-- La densité d'habitants est une *approximation* de l'interface forêt-habitat, pas une mesure des terrains débroussaillés. Le taux de débroussaillement réel par commune est **[non trouvé]** ; le zonage des obligations (IGN) dit où il faut débroussailler, pas où c'est fait. Repère national : environ 30 % des obligations de débroussaillement seraient respectées [sourcé, Banque des Territoires, sept. 2026, p. 15].
+- La densité d'habitants est une *approximation* de l'interface forêt-habitat, pas une mesure des terrains débroussaillés. Le taux de débroussaillement réel par commune est **[non trouvé]** ; le zonage des obligations (IGN) dit où il faut débroussailler, pas où c'est fait. Repère national : environ 30 % des obligations de débroussaillement seraient respectées [sourcé, [mission parlementaire sur les feux de forêt, rapport du 26/09/2026](https://www.banquedesterritoires.fr/sites/default/files/2026-09/Rapport%20_Feux%20de%20for%C3%AAt%2027092026.pdf), p. 15].
 - La fréquentation touristique par commune n'est pas chargée (INSEE, capacité d'hébergement : à ajouter).
 
 **Objectif lié : O4** : sur 2026-2030, les communes périurbaines n'ont pas plus de feux par km² que les communes rurales.

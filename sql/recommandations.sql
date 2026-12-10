@@ -81,12 +81,12 @@ FROM b LEFT JOIN d USING (annee);
 -- Coûts publiés : chaque chiffre relu dans sa source (document et page)
 CREATE OR REPLACE VIEW bi.reco_cout_reference AS
 SELECT * FROM (VALUES
-  (1, 'Éviter un feu : 1 € de prévention', 29::numeric, '€ de lutte évités (au plus)', 'Banque des Territoires, rapport feux de forêt, sept. 2026, p. 13'),
+  (1, 'Éviter un feu : 1 € de prévention', 29::numeric, '€ de lutte évités (au plus)', 'Mission parlementaire sur les feux de forêt, rapport du 26/09/2026 (publié par la Banque des Territoires), p. 13'),
   (2, 'Replanter un hectare de forêt brûlée (bas)', 2000, '€ par hectare', 'Sénat, rapport n° 856 « Feux de forêt et de végétation », 2022 (chiffre DGPE)'),
   (3, 'Replanter un hectare de forêt brûlée (haut)', 4000, '€ par hectare', 'Sénat, rapport n° 856, 2022 (chiffre DGPE)'),
-  (4, 'Argent public pour replanter Landiras et La Teste (2022)', 50000000, '€ (environ, 20 800 ha)', 'Sénat, rapport n° 856, 2022'),
-  (5, 'Crédit d''impôt débroussaillement (proposition)', 5000, '€ par foyer au plus (50 % des dépenses)', 'Banque des Territoires, sept. 2026, p. 18'),
-  (6, 'Débroussaillements obligatoires réalisés en France (2025)', 30, '%', 'Banque des Territoires, sept. 2026, p. 15 (chiffre du ministère de l''Environnement)')
+  (4, 'Argent public pour replanter Landiras et La Teste (2022)', 50000000, '€ (estimation du Sénat : 20 800 ha, part de l''État de 60 à 80 %)', 'Sénat, rapport n° 856, 2022, partie reconstitution forestière'),
+  (5, 'Crédit d''impôt débroussaillement (proposition)', 5000, '€ par foyer au plus (50 % des dépenses)', 'Mission parlementaire sur les feux de forêt, rapport du 26/09/2026, p. 18'),
+  (6, 'Débroussaillements obligatoires réalisés en France (2025)', 30, '%', 'Mission parlementaire sur les feux de forêt, rapport du 26/09/2026, p. 15 (chiffre du ministère de l''Environnement)')
 ) v(ordre, poste, valeur, unite, source);
 
 -- Tableau des recommandations : un chiffre calculé par action
@@ -286,7 +286,7 @@ SELECT ordre, comparaison, mesure, valeur_a, valeur_b, unite, replace(a_retenir,
          'Le débroussaillement protège les maisons ; son effet sur le nombre de feux n''est pas mesuré', 'Source externe : dossier de presse feux de forêt 2026, ministères de l''Intérieur et de la Transition écologique, p. 12'
   UNION ALL
   SELECT 14, 'Débroussaillements obligatoires réellement faits en France (2025)', 'Part réalisée', 30, NULL, '%',
-         '7 sur 10 ne sont pas faits', 'Source externe : Banque des Territoires, rapport feux de forêt, sept. 2026, p. 15 (chiffre du ministère de l''Environnement)'
+         '7 sur 10 ne sont pas faits', 'Source externe : mission parlementaire sur les feux de forêt, rapport du 26/09/2026, p. 15 (chiffre du ministère de l''Environnement)'
   UNION ALL
   SELECT 15, 'Feux d''origine humaine en France', 'Part des feux', 90, NULL, '%',
          'La moitié vient d''une simple imprudence', 'Source externe : dossier de presse feux de forêt 2026, ministères de l''Intérieur et de la Transition écologique, p. 4'
