@@ -1,12 +1,8 @@
 # feux-de-foret-nouvelle-aquitaine
-## Étudiants 
-Ahmed ABBADI<br>
+## Étudiants >
 Amine ASBANE<br>
 Mathis TE<br>
 
-## Rendus 
-# Data Visualisation
-docs/rendus/Rendu Datavisualisation décisionnelle.md
 
 ## Entrepôt de données (PostgreSQL)
 
