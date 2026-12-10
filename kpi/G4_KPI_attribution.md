@@ -5,7 +5,7 @@ subtitle: "Groupe G4 · Ahmed ABBADI, Amine ASBANE, Mathis TE · MD5 HETIC 2026/
 
 Partie **E** de la consigne. Le plan du dossier est dans le [README](README.md). Il porte sur l'objectif de rang 1, **O1** (renfort les jours très secs), dont le ROI est en [G](G4_KPI_objectifs_classement_ROI.md#g-dossier-de-roi-de-lobjectif-de-rang-1-o1). Les indicateurs I1, I2 et I10 sont définis dans les [fiches](G4_KPI_fiches_indicateurs.md) et n'y sont pas recopiés.
 
-La recommandation n'est pas déployée. Ce plan dit d'abord ce qui se vérifie déjà sur les données disponibles, puis comment attribuer le reste une fois la règle appliquée (saisons 2027-2029).
+La recommandation n'est pas déployée. Ce plan dit d'abord ce qui se vérifie déjà sur les données disponibles, puis comment attribuer le reste une fois la règle appliquée (saisons 2027-2031, bilan d'étape sur 2027-2029).
 
 # E.0 Ce qui se vérifie déjà sur les données [mesuré]
 
@@ -17,9 +17,9 @@ La recommandation n'est pas déployée. Ce plan dit d'abord ce qui se vérifie d
 
 | Élément | Contenu |
 |---|---|
-| Action évaluée | Renfort déclenché les jours très secs en Gironde, saisons 2027-2029 (O1). |
+| Action évaluée | Renfort déclenché les jours très secs en Gironde, saisons 2027-2031 (O1), bilan d'étape sur 2027-2029. |
 | Indicateur suivi | I10 : hectares brûlés par jour très sec. I1 est suivi à côté pour vérifier que la règle est appliquée. |
-| Variation attendue | Une baisse d'au moins 13,3 % des hectares par jour très sec (seuil de rentabilité de la lecture centrale, G.4) ; 34,7 % dans la lecture prudente. |
+| Variation attendue | Une baisse d'au moins 13,3 % des hectares par jour très sec (seuil de rentabilité de la lecture centrale au coût d'un jour de guet, G.4), 26,1 % au coût d'un jour de colonne de renfort ; 34,7 à 68,0 % dans la lecture prudente. |
 | Référence | Médiane 2016-2025 des hectares par jour très sec en Gironde, sans renfort ciblé connu. |
 | Bruit | Non estimable de façon stable : deux années (2017, 2022) portent l'essentiel des hectares (fiche I10). C'est la principale difficulté du plan. |
 
@@ -46,7 +46,7 @@ Une corrélation entre renfort et baisse des hectares ne dirait pas pourquoi les
 
 # E.4 La règle de lecture, fixée avant de regarder les résultats
 
-1. **Calcul de l'effet :** (médiane des hectares par jour très sec en Gironde 2027-2029 ÷ médiane 2016-2025) comparé au même rapport pour le groupe témoin. L'effet est la différence entre les deux rapports.
+1. **Calcul de l'effet :** (médiane des hectares par jour très sec en Gironde 2027-2031 ÷ médiane 2016-2025 ; premier calcul sur 2027-2029) comparé au même rapport pour le groupe témoin. L'effet est la différence entre les deux rapports.
 2. **On conclut à un effet si** les trois conditions sont réunies :
    - la Gironde baisse d'au moins 13,3 % de plus que le témoin ;
    - la règle a été appliquée, avec I1 d'au moins 32 % chaque saison ;
@@ -56,7 +56,7 @@ Une corrélation entre renfort et baisse des hectares ne dirait pas pourquoi les
 
 # E.5 Les limites
 
-- Trois saisons ne suffisent pas pour un phénomène dominé par de rares grands feux : sans grand feu en 2027-2029, le plan conclura probablement « les données ne permettent pas de trancher ».
+- Trois saisons ne suffisent pas pour un phénomène dominé par de rares grands feux : sans grand feu en 2027-2029, le bilan d'étape conclura probablement « les données ne permettent pas de trancher » ; c'est pourquoi le verdict porte sur les cinq saisons 2027-2031, comme le ROI.
 - Sans les dates de renfort réel, on mesure l'effet d'une **règle**, pas d'un **renfort** : si le SDIS n'applique pas la règle à la lettre, l'effet est dilué.
 - Le plan ne permet pas de séparer l'effet du renfort de celui des autres actions lancées en même temps en Gironde (O2, O4, O5).
 - La règle est calculée sur la météo observée le jour même ; la décision réelle se prend la veille sur une prévision.

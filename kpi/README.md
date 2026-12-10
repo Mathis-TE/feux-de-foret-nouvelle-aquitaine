@@ -24,10 +24,10 @@ Ahmed ABBADI, Amine ASBANE, Mathis TE · MD5 HETIC 2026/2027 · cours de Marine 
 
 | Rang | Objectif | Question | Cible |
 |---|---|---|---|
-| 1 | O1 · Renfort les jours très secs | Q1, Q6 | 32 % des feux d'été sous renfort, au plus 26 jours par an (2027-2029) |
-| 2 | O5 · Zone prioritaire élargie | Q2 | 47 % des feux dans la zone (2027-2029), contre 31 % aujourd'hui |
+| 1 | O1 · Renfort les jours très secs | Q1, Q6 | 32 % des feux d'été sous renfort, contre 6,3 % aujourd'hui, au plus 26 jours par an (2027-2031, bilan d'étape fin 2029) |
+| 2 | O5 · Zone prioritaire élargie | Q2 | 47 % des feux dans la zone (2027-2031, bilan d'étape fin 2029), contre 31 % aujourd'hui |
 | 3 | O3 · Causes connues | Q5 | 65 % des feux avec une cause connue, contre 45 % |
-| 4 | O4 · Feux près des habitations | Q5, Q9 | Pas plus de feux par km² en périurbain qu'en rural (2026-2030) |
+| 4 | O4 · Feux près des habitations | Q5, Q9 | Pas plus de feux par km² en périurbain qu'en rural (2027-2031) |
 | 5 | O2 · Communes éloignées des casernes | Q4, Q7 | De 31,6 % à 23,8 % de feux de 1 ha ou plus (2027-2031) |
 
 ## Hors du dossier KPI (non évalués ici)

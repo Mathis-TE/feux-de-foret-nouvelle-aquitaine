@@ -20,6 +20,7 @@ Ce fichier couvre les parties **B** (objectifs), **F** (classement) et **G** (do
 
 - **[CRC 2023]** Chambre régionale des comptes Nouvelle-Aquitaine, [rapport d'observations définitives sur le SDIS de la Gironde, volet forêt, délibéré le 29 août 2023](https://www.ccomptes.fr/sites/default/files/2024-01/NAR2024-003.pdf).
 - **[BdT 2026]** Banque des Territoires, [« Sapeurs-pompiers volontaires : de nouveaux montants d'indemnités horaires »](https://www.banquedesterritoires.fr/sapeurs-pompiers-volontaires-de-nouveaux-montants-dindemnites-horaires), 2 octobre 2026 (arrêté du 29 septembre 2026).
+- **[Sénat 2026]** Sénat, avis n° 162 (2026-2027), tome XIII « Sécurité civile », [synthèse](https://www.senat.fr/rap/a26-162-13/a26-162-13-syn.pdf) : 72 colonnes de renfort mobilisées en France en 2026, compensation par l'État estimée à 18 M€.
 - **[DF 2022]** Départements de France (A. Accary, J.-L. Gleyze), [« Feux de forêt 2022 et évolution de la politique de sécurité civile »](https://www.gironde.fr/sites/default/files/2023-03/FEUX-FORET_Rapport_Flash_10-2022.pdf), octobre 2022.
 - **[Sénat 2022]** Sénat, rapport d'information n° 856, [« Feux de forêt et de végétation : prévenir l'embrasement »](https://www.senat.fr/rap/r21-856/r21-856_mono.html), août 2022.
 - **[DGPE / Sénat 2022]** Sénat, rapport n° 856, [chapitre sur la reconstitution forestière](https://www.senat.fr/rap/r21-856/r21-85610.html) : « le prix moyen de la reconstitution forestière serait de 2 à 4 000 euros l'hectare », chiffre de la Direction générale de la performance économique et environnementale des entreprises (DGPE, ministère de l'Agriculture), plants et entretien compris. C'est le même chiffre que la page 8 du rapport Power BI.
@@ -61,20 +62,22 @@ Le groupe a formulé dix objectifs, un ou deux par question. Après fusion des d
 
 Chaque cible ci-dessous est tirée d'une valeur mesurée, jamais choisie librement. Les fiches des indicateurs (définition, formule, référence, bruit, seuil d'alerte) sont dans [`G4_KPI_fiches_indicateurs.md`](G4_KPI_fiches_indicateurs.md) : elles ne sont pas recopiées ici.
 
+**Un seul horizon pour les cinq objectifs : les saisons 2027 à 2031** (décision K04). 2027 est le premier été où une nouvelle règle peut s'appliquer (commande). Cinq saisons, parce que O2 et O4 reposent sur peu de feux et ne se lisent que sur cinq ans, et parce que le ROI (G) est calculé sur cinq ans. Les objectifs lus chaque année (O1, O3, O5) ont un bilan d'étape fin 2029, après trois saisons. Les périodes de référence, elles, diffèrent pour une raison de méthode : O1 sur les étés 2024-2025 (seuls étés où le niveau de danger annoncé est connu ; la cible, elle, vient de 2006-2025), O5 sur 2022-2025 (années qui n'ont pas servi à tracer la zone élargie), O2, O3 et O4 sur 2021-2025 (cinq dernières années connues).
+
 ### O1. Concentrer le renfort sur les jours très secs, l'été comme au printemps (Q1, Q6, décision D2)
 
 | Étape | Formulation |
 |---|---|
 | Action (pas un objectif) | Déclencher le dispositif renforcé les *jours très secs* : humidité minimale de l'air sous 35 % (`bi.reco_jour_risque`), règle choisie le 9/12/2026 parmi 25 combinaisons essayées (notebook, piste 3.5), y compris en mars-avril, quand la Météo des forêts n'est pas publiée. |
 | Objectif (non SMART) | Que le renfort soit en place les jours où partent les feux. |
-| Objectif SMART | **Sur les saisons 2027, 2028 et 2029, au moins 32 % des feux de juin à septembre en Gironde partent un jour où le renfort est en place, avec au plus 26 jours de renfort par an en moyenne. Bilan chaque octobre, sur la BDIFF validée.** |
+| Objectif SMART | **Sur les saisons 2027 à 2031, au moins 32 % des feux de juin à septembre en Gironde partent un jour où le renfort est en place, avec au plus 26 jours de renfort par an en moyenne. Bilan chaque octobre, sur la BDIFF validée ; bilan d'étape sur 2027-2029, verdict sur 2027-2031.** |
 
 - **Décision éclairée :** choisir la règle de déclenchement de l'été 2027, demandée par la commande.
-- **Situation de référence :** la règle actuelle est [non trouvé]. Repères sur les 128 feux des étés 2024-2025 [mesuré, `bi.kpi_options`] : 6,3 % couverts avec l'option A (5 jours), 21,9 % avec C (15,1 jours-équivalents), 61,7 % avec B (55 jours).
+- **Situation de référence : 6,3 %** [mesuré, `bi.kpi_options`, `bi.objectif`]. La règle actuelle du SDIS est [non trouvé] ; on prend donc le renfort au niveau « élevé » de la Météo des forêts (option A) : 8 des 128 feux des étés 2024-2025 couverts, avec 5 jours de renfort. Autres repères : 21,9 % avec C (15,1 jours-équivalents), 61,7 % avec B (55 jours).
 - **D'où viennent 32 % et 26 jours [mesuré] :** sur 2006-2025, la règle « jours très secs » aurait couvert 752 des 2 323 feux d'été (32,4 %), avec 26 jours très secs par an en moyenne. Sur les étés 2024-2025, elle couvre 66 feux sur 127 (52 %).
 - **Pourquoi cette règle [mesuré, notebook piste 3.5] :** sur 25 combinaisons d'humidité (30 à 50 %) et de jours sans pluie (0 à 10), « humidité sous 35 % » retient 7,1 % des jours pour 28,0 % des feux et 91,7 % des hectares (57,9 % sans 2022). L'ancienne règle (« sous 40 % et au moins 5 jours sans pluie ») retenait plus de jours (8,0 %) pour moins d'hectares (80,0 %, 47,6 % sans 2022).
 - **Volet printemps (ancien O4, fusionné) [mesuré] :** 719 feux sont partis en mars-avril de 2006 à 2025, alors qu'aucun niveau de danger n'est publié à cette période. La même règle en aurait couvert 166, soit 23,1 % (l'ancienne règle : 31,0 %). Le printemps est le point faible de la nouvelle règle : à suivre avec I4. Indicateur secondaire I4.
-- **L'écart visé dépasse-t-il le bruit ?** Non pour une saison seule (de 6 % à 51 % selon les années) ; c'est pourquoi l'objectif se lit sur la moyenne de trois saisons (fiche I1).
+- **L'écart visé dépasse-t-il le bruit ?** Non pour une saison seule (de 6 % à 51 % selon les années) ; c'est pourquoi l'objectif se lit en moyenne sur trois saisons au moins (fiche I1) : un bilan d'étape fin 2029, puis chaque année jusqu'en 2031.
 - **Limite :** cet objectif dit que le renfort est au bon endroit au bon moment. Il ne dit pas qu'il réduit les hectares brûlés. C'est la question Q3, sans donnée aujourd'hui (voir G et E).
 
 ### O2. Rapprocher les secours des communes éloignées pour que les feux y restent petits (Q4, Q7, décision D1)
@@ -99,7 +102,7 @@ Chaque cible ci-dessous est tirée d'une valeur mesurée, jamais choisie libreme
 |---|---|
 | Action | Faire une enquête de cause sur chaque feu. |
 | Objectif | Savoir pourquoi les feux partent. |
-| Objectif SMART | **Dès 2027, et chaque année jusqu'en 2029, la cause est connue pour au moins 65 % des feux de Gironde inscrits dans la BDIFF.** |
+| Objectif SMART | **Dès 2027, et chaque année jusqu'en 2031 (bilan d'étape fin 2029), la cause est connue pour au moins 65 % des feux de Gironde inscrits dans la BDIFF.** |
 
 - **Décision éclairée :** savoir quelles actions de prévention viser (Q5 : les feux d'origine humaine peuvent-ils être évités ?).
 - **Situation de référence [mesuré, `bi.qr_causes_periode`] :** cause connue pour 45,0 % des feux de 2021-2025.
@@ -112,7 +115,7 @@ Chaque cible ci-dessous est tirée d'une valeur mesurée, jamais choisie libreme
 |---|---|
 | Action | Contrôler les *obligations légales de débroussaillement* dans les communes périurbaines et faire de la prévention contre les imprudences (mégots, barbecues, travaux). |
 | Objectif | Qu'il ne parte pas plus de feux là où la forêt touche les maisons. |
-| Objectif SMART | **Sur 2026-2030, les communes périurbaines de Gironde (100 à 500 habitants par km²) n'ont pas plus de feux par km² que les communes rurales (25 à 100 habitants par km²) : rapport des deux densités au plus égal à 1,0. Bilan sur cinq ans.** |
+| Objectif SMART | **Sur 2027-2031, les communes périurbaines de Gironde (100 à 500 habitants par km²) n'ont pas plus de feux par km² que les communes rurales (25 à 100 habitants par km²) : rapport des deux densités au plus égal à 1,0. Bilan sur cinq ans.** |
 
 - **Décision éclairée :** où contrôler le débroussaillement.
 - **Situation de référence [mesuré, `bi.reco_interface`] :** sur 2006-2025, 4,40 feux pour 10 km² en périurbain contre 3,29 en rural (rapport 1,34). Sur 2021-2025, 0,58 contre 0,61 (rapport 0,95) : l'écart a disparu.
@@ -126,7 +129,7 @@ Chaque cible ci-dessous est tirée d'une valeur mesurée, jamais choisie libreme
 |---|---|
 | Action | Pour la saison 2027, élargir la zone prioritaire aux 121 communes qui avaient le plus de feux par km² sur 2012-2021 (35 % de la surface), au lieu des 62 communes définies sur 2006-2020 (20 %). |
 | Objectif | Que la zone où l'on concentre les moyens reste celle où partent les feux. |
-| Objectif SMART | **Sur 2027-2029, au moins 47 % des feux de Gironde partent dans la zone prioritaire, en moyenne sur les trois ans.** |
+| Objectif SMART | **Sur 2027-2031, au moins 47 % des feux de Gironde partent dans la zone prioritaire, en moyenne sur les cinq ans (bilan d'étape sur 2027-2029).** |
 
 - **Décision éclairée :** où concentrer les moyens (D1).
 - **Situation de référence [mesuré, `bi.feu.zone_prioritaire`] :** la zone actuelle captait 47 % des feux jusqu'en 2021, et 31 % sur 2022-2025 (20,7 % en 2024). Les feux se dispersent : une zone recalculée chaque année sur les dix années précédentes ne fait pas mieux (de 27,6 % à 34,7 % sur 2022-2025).
@@ -164,7 +167,7 @@ Aucun des cinq objectifs retenus n'est reporté : chacun a une situation de réf
 
 | Objectif | Impact : hectares visés par an [mesuré] | Coût annuel | Statut du coût |
 |---|---|---|---|
-| **O1** renfort les jours très secs | 205 ha sans 2022 ; 1 625 ha avec 2022 (hectares brûlés les jours très secs, `bi.reco_jour_risque`) | Repère : 92 k€, soit 26 jours au prix d'un jour de guet | Le coût d'un jour de renfort est [non trouvé]. Le repère applique le seul coût journalier publié d'un dispositif de surveillance forestière : 3,55 k€ par jour de guet (CRC 2023, voir G.3) |
+| **O1** renfort les jours très secs | 205 ha sans 2022 ; 1 625 ha avec 2022 (hectares brûlés les jours très secs, `bi.reco_jour_risque`) | 92 à 181 k€ pour 26 jours, selon le coût journalier publié retenu | Le coût d'un jour de renfort du SDIS 33 est [non trouvé] : le SDIS ne suit pas ce coût (CRC 2023, partie 3.5). Deux coûts journaliers publiés par la CRC l'encadrent : 3,55 k€ par jour de guet, 4,5 à 7,0 k€ par jour de colonne de renfort du SDIS 33 (voir G.3) |
 | **O5** zone prioritaire élargie | 201 ha sans 2022 ; 492 ha avec 2022 (hectares des 121 communes) | Pas de moyen ajouté : les moyens existants sont répartis autrement | Coût de la dilution des moyens [non trouvé] |
 | **O4** feux près des habitations | 67 ha sans 2022 ; 356 ha avec 2022 (communes périurbaines, `bi.reco_interface`) | [non trouvé] | Coût d'un contrôle de débroussaillement non publié |
 | **O2** communes éloignées des casernes | 21 ha sans 2022 ; 985 ha avec 2022 (hectares au-delà du premier, `bi.qr_distance_caserne`) | [non trouvé] | Coût d'un engin pré-positionné à la journée non publié |
@@ -196,12 +199,12 @@ Les plafonds se recouvrent : un feu d'un jour très sec dans une commune éloign
 
 Un ROI demande deux chiffres que personne ne publie :
 
-1. **le coût d'un jour de dispositif renforcé** [non trouvé] : ni le SDIS 33, ni la chambre régionale des comptes, ni les rapports du Sénat et de Départements de France ne le donnent ;
+1. **le coût d'un jour de dispositif renforcé** [non trouvé] : ni le SDIS 33, ni la chambre régionale des comptes, ni les rapports du Sénat, de Départements de France et de la mission parlementaire de 2026 ne le donnent. La chambre régionale des comptes écrit que le SDIS 33 « ne suit pas précisément chaque année le coût global » de ses interventions sur les feux de forêt (CRC 2023, partie 3.5) ;
 2. **l'efficacité du renfort**, c'est-à-dire la part des hectares qu'il évite [non trouvé] : c'est la question Q3, et les dates de déploiement réel ne sont pas publiées.
 
 Le dossier ne les invente pas. Il calcule :
 
-- les coûts avec le seul coût journalier publié qui s'en approche, celui du guet ;
+- les coûts avec les deux coûts journaliers publiés qui s'en approchent : un jour de guet et un jour de colonne de renfort du SDIS 33 (CRC 2023) ;
 - le **bénéfice plafond**, si le renfort évitait tous les hectares des jours très secs ;
 - l'**efficacité minimale** à partir de laquelle l'action est rentable.
 
@@ -218,10 +221,21 @@ Ce seuil est la question à poser aux données du SDIS.
 | Famille | Poste | Montant | Statut |
 |---|---|---:|---|
 | Initial | Procédure, formation, outil | [non trouvé] | — |
-| Récurrent | 26 jours de renfort | **coût réel [non trouvé] ; repère : 92 k€ par an** | estimé : le repère applique aux 26 jours le seul coût journalier publié, celui du guet : 3 575 861 € sur 2017-2022 ÷ 6 ans ÷ 168 jours d'armement = 3 547 € par jour (CRC 2023). Ce n'est pas le coût du renfort, qui peut être plus élevé (engins, équipes) : G.6 teste × 2 et × 5 |
+| Récurrent | 26 jours de renfort | **coût réel [non trouvé] ; 92 k€ à 181 k€ par an** selon le coût journalier publié appliqué aux 26 jours | estimé à partir de deux coûts sourcés (tableau ci-dessous). Aucun des deux n'est le coût du renfort : ce sont les deux coûts journaliers de moyens du SDIS 33 que publie la CRC |
 | Récurrent | Mesurer l'indicateur | [non trouvé] | Le pipeline existe déjà (déjà payé) ; le temps d'analyse n'est pas chiffré |
 | Caché | Jours de renfort sans aucun feu | 24 % des jours très secs | mesuré (`bi.reco_jour_risque` : un feu 76,0 % de ces jours) ; coût en euros [non trouvé] |
 | Caché | Fatigue des volontaires, moindre disponibilité pour les autres secours | [non trouvé] | — |
+
+**Les coûts journaliers publiés [sourcé, CRC 2023].**
+
+| Coût publié | Montant | Calcul par jour | Pour 26 jours |
+|---|---:|---:|---:|
+| Guet : 21 tours, 2017-2022 (tableau n° 1) | 3 575 861 € sur 6 ans, 168 jours d'armement par an | 3 547 € | 92 k€ |
+| Colonne de renfort du SDIS 33 dans l'Aude, 24 au 27/07/2021 (tableau n° 9) | 18 117 € remboursés par l'État, 4 jours | 4 529 € | 118 k€ |
+| Colonne de renfort du SDIS 33 dans le Var, 25 au 31/07/2017 (tableau n° 9) | 48 464 €, 7 jours | 6 923 € | 180 k€ |
+| Colonne de renfort du SDIS 33 dans le Gard, 8 au 11/07/2022 (tableau n° 9) | 27 857 €, 4 jours | 6 964 € | 181 k€ |
+
+Une colonne de renfort est un groupe d'engins envoyé sur un feu hors du département ; son montant remboursé couvre ses frais réels. C'est le seul coût journalier publié d'engins de lutte du SDIS 33 mobilisés contre les feux de forêt. Sa composition (nombre d'engins et de pompiers) n'est pas publiée. Le renfort actuel du SDIS 33, lui, est décrit sans son coût : depuis 2023, sept groupes d'intervention feux de forêt (quatre engins et un véhicule de commandement chacun), dédiés aux feux de forêt et doublés à partir du risque « sévère » (CRC 2023, partie 3.6).
 
 **Repère sur les salaires [sourcé, BdT 2026] :** un volontaire est indemnisé de 8,77 € (sapeur) à 13,21 € (officier) de l'heure depuis le 1er novembre 2026. Le nombre de volontaires mobilisés un jour de renfort est [non trouvé], donc ce taux ne permet pas de calculer un coût journalier.
 
@@ -242,11 +256,15 @@ Il n'y a pas de recette : le bénéfice est un **coût évité**.
 | Hectares brûlés les jours très secs, par an [mesuré] | 112 (médiane 2006-2025) | 205 (moyenne sans 2022) | 1 625 (moyenne avec 2022) |
 | Prix du reboisement [sourcé] | 2 000 € | 3 000 € (milieu de la fourchette) | 4 000 € |
 | **Bénéfice plafond par an** [estimé] | **0,27 M€** | **0,69 M€** | **7,1 M€** |
-| Coût par an [estimé] | 92 k€ | 92 k€ | 92 k€ |
-| **Efficacité minimale pour être rentable** (coût ÷ plafond) | **34,7 %** | **13,3 %** | **1,3 %** |
-| ROI au plafond sur 5 ans, (bénéfices − coûts) / coûts | +189 % | +651 % | +7 609 % |
+| Coût par an, au coût d'un jour de guet [estimé] | 92 k€ | 92 k€ | 92 k€ |
+| Coût par an, au coût d'un jour de colonne de renfort [estimé] | 118 à 181 k€ | 118 à 181 k€ | 118 à 181 k€ |
+| **Efficacité minimale pour être rentable** (coût ÷ plafond), coût du guet | **34,7 %** | **13,3 %** | **1,3 %** |
+| **Efficacité minimale**, coût d'une colonne de renfort | **44,2 à 68,0 %** | **17,0 à 26,1 %** | **1,7 à 2,5 %** |
+| ROI au plafond sur 5 ans, (bénéfices − coûts) / coûts, coût du guet | +189 % | +651 % | +7 609 % |
+| ROI au plafond sur 5 ans, coût d'une colonne de renfort | +47 à +126 % | +283 à +488 % | +3 827 à +5 938 % |
+| **Coût maximal d'un jour de renfort** pour être rentable, même avec une efficacité de 100 % (plafond ÷ 26) | **10,2 k€** | **26,6 k€** | **273 k€** |
 
-**Comment lire ce tableau.** Le ROI au plafond est un maximum : il suppose que le renfort évite tous les hectares de ces jours, ce que personne ne sait. Le chiffre utile est l'**efficacité minimale**. Dans la lecture centrale, le renfort est rentable s'il évite au moins 13,3 % des hectares brûlés les jours très secs. Dans une année ordinaire (lecture prudente), il faut au moins 34,7 %, soit environ un tiers.
+**Comment lire ce tableau.** Le ROI au plafond est un maximum : il suppose que le renfort évite tous les hectares de ces jours, ce que personne ne sait. Le chiffre utile est l'**efficacité minimale**. Dans la lecture centrale, le renfort est rentable s'il évite au moins 13,3 % des hectares brûlés les jours très secs au coût du guet, et 17,0 à 26,1 % au coût d'une colonne de renfort. Dans une année ordinaire (lecture prudente), il faut 34,7 % à 68,0 %. Au-delà de 26,6 k€ par jour (10,2 k€ en année ordinaire), le renfort ne peut pas être rentable, même s'il évitait tous les hectares.
 
 ## G.5 Échéancier
 
@@ -254,10 +272,10 @@ Le bénéfice réel de chaque année est [non trouvé], car il dépend de l'effi
 
 | Année | Coûts initiaux | Coûts récurrents | Bénéfice plafond (central) | Bénéfice réel | Flux net |
 |---|---|---:|---:|---|---|
-| 2027 | [non trouvé] | 92 k€ | 693 k€ | [non trouvé] | 693 k€ × efficacité − 92 k€ |
-| 2028 à 2031 | — | 92 k€ par an | 693 k€ par an | [non trouvé] | idem chaque année |
+| 2027 | [non trouvé] | 92 à 181 k€ | 693 k€ | [non trouvé] | 693 k€ × efficacité − coût |
+| 2028 à 2031 | — | 92 à 181 k€ par an | 693 k€ par an | [non trouvé] | idem chaque année |
 
-**Délai de retour.** Le cumul net passe à zéro dès la première année si l'efficacité dépasse 13,3 % (lecture centrale). Ce délai n'est pas crédible tant que l'efficacité n'est pas mesurée. Il faut au moins une saison pour la mesurer (G.7).
+**Délai de retour.** Le cumul net passe à zéro dès la première année si l'efficacité dépasse 13,3 % (lecture centrale, coût du guet), ou 17,0 à 26,1 % au coût d'une colonne de renfort. Ce délai n'est pas crédible tant que l'efficacité n'est pas mesurée. Il faut au moins une saison pour la mesurer (G.7).
 
 ## G.6 Sensibilité : un paramètre à la fois
 
@@ -266,18 +284,19 @@ Le paramètre lu est l'efficacité minimale, celle qui fait basculer la décisio
 | Paramètre (valeur centrale) | Variation | Efficacité minimale |
 |---|---|---:|
 | Référence centrale | — | 13,3 % |
-| Coût d'un jour de renfort (3,55 k€) | × 2 (7,1 k€) | 26,6 % |
-| Coût d'un jour de renfort | × 5 (17,7 k€) | 66,6 % |
+| Coût d'un jour (guet, 3,55 k€) | colonne de renfort, Aude 2021 (4,53 k€) | 17,0 % |
+| Coût d'un jour | colonne de renfort, Gard 2022 (6,96 k€) | 26,1 % |
+| Coût d'un jour | coût maximal pour être rentable à 100 % d'efficacité | 26,6 k€ |
 | Hectares par an (205, sans 2022) | médiane (112) | 24,4 % |
 | Hectares par an | avec 2022 (1 625) | 1,7 % |
 | Prix du reboisement (3 000 €) | 2 000 € | 18,9 % |
 | Prix du reboisement | 4 000 € | 10,3 % |
 
-**Hypothèse critique : l'efficacité du renfort.** C'est le seul paramètre du calcul qui n'a aucune valeur, ni mesurée, ni sourcée. Tous les autres sont mesurés ou sourcés. Le calcul montre qu'en année moyenne sans grand feu, le renfort doit éviter environ un hectare sur sept des jours très secs pour être rentable, et environ un sur trois en année ordinaire. Si un jour de renfort coûte cinq fois un jour de guet, il faut éviter deux hectares sur trois : difficile à rentabiliser hors année de grand feu. Le coût réel d'un jour est donc la première donnée à obtenir du SDIS, et l'efficacité la seconde.
+**Hypothèse critique : l'efficacité du renfort.** C'est le seul paramètre du calcul qui n'a aucune valeur, ni mesurée, ni sourcée. Tous les autres sont mesurés ou sourcés. Le calcul montre qu'en année moyenne sans grand feu, le renfort doit éviter environ un hectare sur sept des jours très secs pour être rentable, et environ un sur trois en année ordinaire. Au coût publié d'un jour de colonne de renfort, il faut éviter entre un hectare sur six et un sur quatre en année moyenne, et la moitié à deux tiers en année ordinaire. Un jour de renfort qui coûterait plus de 26,6 k€ ne serait jamais rentable en année moyenne sans grand feu. Le coût réel d'un jour est donc la première donnée à obtenir du SDIS, et l'efficacité la seconde.
 
 ## G.7 Lien avec l'attribution
 
-Le ROI est confirmé si, sur les saisons 2027-2029, **les hectares brûlés par jour très sec avec renfort sont au moins 13,3 % plus bas que ceux des jours très secs de 2016-2025**, et si cet écart dépasse la variation habituelle d'une année à l'autre. Le seuil passe à 34,7 % dans la lecture prudente.
+Le ROI est confirmé si, sur les saisons 2027-2031 (premier contrôle sur 2027-2029), **les hectares brûlés par jour très sec avec renfort sont au moins 13,3 % plus bas que ceux des jours très secs de 2016-2025** (26,1 % si un jour de renfort coûte autant qu'un jour de colonne de renfort), et si cet écart dépasse la variation habituelle d'une année à l'autre. Le seuil passe à 34,7 % (68,0 %) dans la lecture prudente.
 
 - **Point de comparaison :** les jours très secs de 2016-2025 sans renfort, et les départements voisins (Landes, Lot-et-Garonne) qui n'appliqueraient pas la règle, si leurs historiques suivent celui de la Gironde.
 - **Ce qui peut fausser la lecture :** une saison sans grand feu ferait croire à un effet. C'est pourquoi l'effet se lit en hectares par jour très sec, et non en hectares par an.

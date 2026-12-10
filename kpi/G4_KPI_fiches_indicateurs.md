@@ -48,7 +48,7 @@ Parties **C** et **D** de la consigne. Le plan du dossier est dans le [README](R
 - **Référence :** moyenne 2016-2025 de la même règle, même fenêtre juin-septembre (saisonnalité tenue) : 29,8 %. Choisie avant de lire les résultats 2027.
 - **Bruit [mesuré] :** pas de tendance (corrélation 0,17). Écart-type annuel 19,0 points ; de 0 % (2021) à 63,7 % (2025) ; plus forte variation d'une année à la suivante : 59,7 points. Moyenne sur trois saisons : de 8,0 % à 42,2 %.
 - **Seuil d'alerte :** moyenne des trois dernières saisons sous 7 %, au-delà du plus bas observé (8,0 %). **Décision :** la règle ne désigne plus les jours de feu ; revoir les variables (vent, humidité du sol) avant la saison suivante.
-- **L'écart visé dépasse-t-il le bruit ?** La cible (32 %) est la valeur historique de la règle (32,4 %) arrondie : O1 vise à atteindre ce que la règle donne historiquement, une fois appliquée. Le test est que la couverture réelle ne tombe pas sous le bas de la plage (8,0 %).
+- **L'écart visé dépasse-t-il le bruit ?** La situation de référence de O1 est 6,3 % (renfort au niveau « élevé », étés 2024-2025). La cible (32 %) est la valeur historique de la règle (32,4 %) arrondie : O1 vise à atteindre ce que la règle donne historiquement, une fois appliquée. Le test est que la couverture réelle ne tombe pas sous le bas de la plage (8,0 %).
 
 ---
 
@@ -218,7 +218,7 @@ Parties **C** et **D** de la consigne. Le plan du dossier est dans le [README](R
 
 | # | Rubrique | Contenu |
 |---|---|---|
-| 1 | Question et objectif | Q9 et Q5 ; O4 (rapport au plus 1,0 sur 2026-2030). |
+| 1 | Question et objectif | Q9 et Q5 ; O4 (rapport au plus 1,0 sur 2027-2031). |
 | 2 | Formule | (Feux des communes de 100 à 500 hab./km² ÷ leur surface) ÷ (feux des communes de 25 à 100 hab./km² ÷ leur surface). Sans unité. |
 | 3 | Paramètres | Bornes de densité (100 et 500 hab./km²) ; population de référence (dernière population légale). Des bornes différentes changent les communes visées par les contrôles. |
 | 4 | Périmètre, période, granularité, fréquence | Gironde ; 2006-2025 ; une commune et une année ; bilan sur cinq ans. |
@@ -246,7 +246,7 @@ Reprend la fiche P1 de l'atelier ([v3, D.2](G4_Atelier1_KPI_v3.md)) : formule, s
 
 | # | Rubrique | Contenu |
 |---|---|---|
-| 1 | Question et objectif | Q2 ; O5 (au moins 47 % sur 2027-2029). |
+| 1 | Question et objectif | Q2 ; O5 (au moins 47 % sur 2027-2031, bilan d'étape sur 2027-2029). |
 | 3 | Paramètres | Part de surface de la zone (20 % ou 35 %) et période qui la définit (2006-2020 ou 2012-2021). À 35 %, la zone capte 48,2 % des feux de 2022-2025 au lieu de 31 %. |
 | 6 | Lignes utilisables | 100 % des feux rattachés à une commune actuelle [mesuré]. |
 | 7 | Proxy et biais | Aucun proxy. |

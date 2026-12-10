@@ -12,10 +12,10 @@ Dernière mise à jour : 2026-12-08
 
 | Rang | Objectif SMART | Situation de référence [mesuré] | Recommandations |
 |---|---|---|---|
-| 1 | **O1** : au moins 32 % des feux d'été partent un jour de renfort, avec au plus 26 jours de renfort par an (2027-2029) | Règle actuelle [non trouvé] ; la règle « jours très secs » aurait couvert 32,4 % des feux d'été de 2006-2025 (`bi.objectif`) | R1, R2, R3, R4 |
-| 2 | **O5** : au moins 47 % des feux dans la zone prioritaire (2027-2029) | 31 % des feux de 2022-2025 dans la zone actuelle (`bi.objectif`) | R5 |
-| 3 | **O3** : cause connue pour au moins 65 % des feux, chaque année de 2027 à 2029 | 45,0 % sur 2021-2025 (`bi.qr_causes_periode`) | R6 |
-| 4 | **O4** : pas plus de feux par km² en périurbain qu'en rural (2026-2030) | Rapport 0,95 sur 2021-2025 (`bi.objectif`) | R7, R8 |
+| 1 | **O1** : au moins 32 % des feux d'été partent un jour de renfort, avec au plus 26 jours de renfort par an (2027-2031, bilan d'étape fin 2029) | 6,3 % des feux d'été 2024-2025 partis un jour de danger « élevé », le niveau qui déclenche le renfort (règle actuelle du SDIS [non trouvé]) ; la cible vient de la règle « jours très secs », qui aurait couvert 32,4 % des feux d'été de 2006-2025 (`bi.objectif`) | R1, R2, R3, R4 |
+| 2 | **O5** : au moins 47 % des feux dans la zone prioritaire (2027-2031, bilan d'étape fin 2029) | 31 % des feux de 2022-2025 dans la zone actuelle (`bi.objectif`) | R5 |
+| 3 | **O3** : cause connue pour au moins 65 % des feux, chaque année de 2027 à 2031 | 45,0 % sur 2021-2025 (`bi.qr_causes_periode`) | R6 |
+| 4 | **O4** : pas plus de feux par km² en périurbain qu'en rural (2027-2031) | Rapport 0,95 sur 2021-2025 (`bi.objectif`) | R7, R8 |
 | 5 | **O2** : de 31,6 % à 23,8 % de feux de 1 ha ou plus dans les 22 communes à 9 km ou plus d'une caserne (2027-2031) | 31,6 % sur 2021-2025 (`bi.objectif`) | R9, R10 |
 
 ## 2. Les recommandations
@@ -38,7 +38,9 @@ Dernière mise à jour : 2026-12-08
 | Poste | Chiffre | Statut et source |
 |---|---|---|
 | Dépenses du SDIS 33 | 215 M€ en 2025, 126 € par habitant (médiane des autres SDIS de la région : 101 €) | [mesuré, SDIS-2, comptes OFGL] |
-| Jour de guet | 3,55 k€ (3 575 861 € sur 2017-2022, 168 jours d'armement par an) | [estimé à partir de la chambre régionale des comptes Nouvelle-Aquitaine, rapport sur le SDIS de la Gironde, 2023] |
+| Jour de guet | 3,55 k€ (3 575 861 € sur 2017-2022, 168 jours d'armement par an) | [estimé à partir de la chambre régionale des comptes Nouvelle-Aquitaine, rapport sur le SDIS de la Gironde, 2023, tableau n° 1] |
+| Jour de colonne de renfort du SDIS 33 | 4,5 à 7,0 k€ (18 117 € pour 4 jours dans l'Aude en 2021 ; 27 857 € pour 4 jours dans le Gard en 2022 ; 48 464 € pour 7 jours dans le Var en 2017, remboursés par l'État) | [estimé à partir de la chambre régionale des comptes, 2023, tableau n° 9] |
+| Jour de renfort en Gironde | Coût non suivi par le SDIS 33 | [non trouvé ; la chambre régionale des comptes, 2023, partie 3.5, note que le SDIS ne suit pas ce coût] |
 | Reboisement | 2 000 à 4 000 € par hectare | [sourcé, DGPE, citée par le Sénat, rapport n° 856, 2022] |
 | Reboisement des 28 728 ha de 2022 | 57 à 115 M€ | [estimé : hectares mesurés × fourchette DGPE] |
 | Prévention et lutte | 1 € de prévention peut éviter jusqu'à 29 € de lutte | [sourcé, [mission parlementaire sur les feux de forêt, rapport du 26/09/2026](https://www.banquedesterritoires.fr/sites/default/files/2026-09/Rapport%20_Feux%20de%20for%C3%AAt%2027092026.pdf), p. 13] |

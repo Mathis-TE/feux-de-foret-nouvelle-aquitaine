@@ -89,8 +89,10 @@ GROUP BY y;
 CREATE OR REPLACE VIEW bi.objectif AS
 WITH ref AS (
   SELECT
+    (SELECT round(100.0 * sum(departs_couverts) / sum(departs_fenetre), 1)
+       FROM bi.kpi_options WHERE option = 'A') AS o1,
     (SELECT round(100.0 * sum(nb_feux) FILTER (WHERE hr_min_pct < 35) / sum(nb_feux), 1)
-       FROM gold.ml_departement_jour WHERE code_dep = '33' AND mois BETWEEN 6 AND 9) AS o1,
+       FROM gold.ml_departement_jour WHERE code_dep = '33' AND mois BETWEEN 6 AND 9) AS o1_regle,
     (SELECT round(100.0 * avg(zone_prioritaire::int), 1) FROM bi.feu WHERE code_dep = '33' AND annee >= 2022) AS o5,
     (SELECT round(100.0 * avg(coalesce(z.en_zone_elargie, false)::int), 1) FROM bi.feu f
        LEFT JOIN bi.qr_zone_elargie z USING (code_insee_actuel) WHERE f.code_dep = '33' AND f.annee >= 2022) AS o5_cible,
@@ -105,23 +107,23 @@ WITH ref AS (
        WHERE q.distance_km < 9 AND f.annee BETWEEN 2021 AND 2025) AS o2_cible)
 SELECT o.* FROM ref, LATERAL (VALUES
   (1, 'O1', 'Renforcer les jours très secs', 'Q1, Q6 : le danger connu la veille désigne-t-il les jours de feu ?',
-   'Part des feux d''été partis un jour de renfort', 'Règle appliquée à 2006-2025 (règle actuelle du SDIS non publiée)',
-   ref.o1, 32.0, '%', 'Saisons 2027-2029', 'Au moins 32 % des feux d''été sous renfort, avec au plus 26 jours de renfort par an',
-   'BDIFF 2006-2025, Open-Meteo (ERA5)'),
+   'Part des feux d''été partis un jour de renfort', 'Renfort au niveau « élevé » de la Météo des forêts, étés 2024-2025 (règle actuelle du SDIS non publiée)',
+   ref.o1, 32.0, '%', 'Saisons 2027-2031 (bilan d''étape fin 2029)', 'Au moins 32 % des feux d''été sous renfort, avec au plus 26 jours de renfort par an (la règle « jours très secs » aurait couvert ' || replace(ref.o1_regle::text, '.', ',') || ' % des feux d''été de 2006-2025)',
+   'BDIFF 2006-2025, Open-Meteo (ERA5), Météo des forêts (étés 2024-2025)'),
   (2, 'O5', 'Élargir la zone prioritaire', 'Q2 : les feux partent-ils toujours aux mêmes endroits ?',
    'Part des feux partis dans la zone prioritaire', 'Zone actuelle (62 communes), feux de 2022-2025',
-   ref.o5, 47.0, '%', 'Saisons 2027-2029', 'Au moins 47 % des feux dans une zone élargie à 35 % du territoire (' || ref.o5_cible || ' % sur 2022-2025)',
+   ref.o5, 47.0, '%', 'Saisons 2027-2031 (bilan d''étape fin 2029)', 'Au moins 47 % des feux dans une zone élargie à 35 % du territoire (' || ref.o5_cible || ' % sur 2022-2025)',
    'BDIFF 2006-2025, communes geo.api.gouv.fr et COG INSEE 2026'),
   (3, 'O3', 'Connaître la cause des feux', 'Q5 : les feux d''origine humaine peuvent-ils être évités ?',
    'Part des feux dont la cause est connue', 'Feux de 2021-2025',
-   ref.o3, 65.0, '%', 'Chaque année de 2027 à 2029', 'Cause connue pour au moins 65 % des feux (meilleure année observée : 2023)',
+   ref.o3, 65.0, '%', 'Chaque année de 2027 à 2031 (bilan d''étape fin 2029)', 'Cause connue pour au moins 65 % des feux (meilleure année observée : 2023)',
    'BDIFF 2006-2025'),
   (4, 'O4', 'Garder les feux près des maisons au niveau des campagnes', 'Q9 : y a-t-il plus de feux là où vivent les gens ?',
    'Feux par km² en périurbain ÷ feux par km² en rural', 'Feux de 2021-2025',
-   ref.o4, 1.0, 'rapport', '2026-2030', 'Pas plus de feux par km² dans les communes périurbaines que dans les communes rurales',
+   ref.o4, 1.0, 'rapport', 'Saisons 2027-2031', 'Pas plus de feux par km² dans les communes périurbaines que dans les communes rurales',
    'BDIFF 2006-2025, population geo.api.gouv.fr'),
   (5, 'O2', 'Rapprocher les secours des communes éloignées', 'Q7 : la distance à la caserne change-t-elle la taille des feux ?',
    'Part des feux de 1 ha ou plus dans les 22 communes à 9 km ou plus d''une caserne', 'Feux de 2021-2025',
-   ref.o2, ref.o2_cible, '%', '2027-2031', 'Revenir au niveau du reste de la Gironde',
+   ref.o2, ref.o2_cible, '%', 'Saisons 2027-2031', 'Revenir au niveau du reste de la Gironde',
    'BDIFF 2006-2025, casernes BD TOPO IGN (2026)')
 ) o(rang, code, objectif, question, indicateur, situation_reference, valeur_reference, cible, unite, echeance, formulation, sources);

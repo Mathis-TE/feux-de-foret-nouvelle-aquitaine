@@ -139,7 +139,7 @@ Les jours très secs pèsent lourd : 7 % des jours, mais 28 % des feux et 92 % d
 
 **Ce que les données ne disent pas.** Vingt ans sont courts pour un climat ; la Météo des forêts n'existe que depuis 2023. Les projections climatiques (Météo-France, DRIAS) ne sont pas dans l'entrepôt.
 
-**Objectif lié :** veille annuelle. Chaque 1er mars de 2027 à 2030, publier le nombre de jours très secs de l'année passée ; si la moyenne des trois dernières années dépasse 45 jours (au-delà de la plus haute moyenne sur trois ans de 2006-2025, 40,7 jours), revoir le budget de renfort de O1. Le SDIS n'agit pas sur le climat : ce n'est pas un des cinq objectifs retenus, mais le seuil d'alerte de l'indicateur I2 du dossier KPI.
+**Objectif lié :** veille annuelle. Chaque 1er mars de 2028 à 2032, publier le nombre de jours très secs de l'année passée (années 2027 à 2031, même horizon que les objectifs) ; si la moyenne des trois dernières années dépasse 45 jours (au-delà de la plus haute moyenne sur trois ans de 2006-2025, 40,7 jours), revoir le budget de renfort de O1. Le SDIS n'agit pas sur le climat : ce n'est pas un des cinq objectifs retenus, mais le seuil d'alerte de l'indicateur I2 du dossier KPI.
 
 ---
 
@@ -155,4 +155,4 @@ Les jours très secs pèsent lourd : 7 % des jours, mais 28 % des feux et 92 % d
 - La densité d'habitants est une *approximation* de l'interface forêt-habitat, pas une mesure des terrains débroussaillés. Le taux de débroussaillement réel par commune est **[non trouvé]** ; le zonage des obligations (IGN) dit où il faut débroussailler, pas où c'est fait. Repère national : environ 30 % des obligations de débroussaillement seraient respectées [sourcé, [mission parlementaire sur les feux de forêt, rapport du 26/09/2026](https://www.banquedesterritoires.fr/sites/default/files/2026-09/Rapport%20_Feux%20de%20for%C3%AAt%2027092026.pdf), p. 15].
 - La fréquentation touristique par commune n'est pas chargée (INSEE, capacité d'hébergement : à ajouter).
 
-**Objectif lié : O4** : sur 2026-2030, les communes périurbaines n'ont pas plus de feux par km² que les communes rurales.
+**Objectif lié : O4** : sur 2027-2031, les communes périurbaines n'ont pas plus de feux par km² que les communes rurales.
