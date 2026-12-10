@@ -165,6 +165,7 @@ def main():
         executer_fichier(con, "recherche.sql")
         executer_fichier(con, "recommandations.sql")
         executer_fichier(con, "kpi_bruit.sql")
+        executer_fichier(con, "territoires.sql")
         con.commit()
 
         print("\n== Contrôles qualité (silver.controles_qualite)")

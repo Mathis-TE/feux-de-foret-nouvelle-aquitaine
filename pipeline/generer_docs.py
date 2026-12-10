@@ -21,7 +21,7 @@ from pipeline_medaillon import RACINE, SOURCES, connecter  # noqa: E402
 DOCS = os.path.join(RACINE, "docs")
 SQL_DIR = os.path.join(RACINE, "sql")
 FICHIERS_SQL = ["silver.sql", "gold_schema.sql", "gold_alimentation.sql", "tests.sql", "kpi_powerbi.sql",
-                "recherche.sql", "recommandations.sql", "kpi_bruit.sql"]
+                "recherche.sql", "recommandations.sql", "kpi_bruit.sql", "territoires.sql"]
 SCHEMAS = ("silver", "gold", "bi")
 AUJ = date.today().isoformat()
 ENTETE = f"_Généré par `pipeline/generer_docs.py` le {AUJ}. Ne pas modifier à la main : relancer le script._\n\n"
