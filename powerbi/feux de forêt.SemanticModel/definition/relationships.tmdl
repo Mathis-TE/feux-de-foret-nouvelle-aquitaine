@@ -27,3 +27,15 @@ relationship 00e8f4a1-2da1-4ddb-badd-a61a21374a5f
 	fromColumn: 'bi feu'.code_insee_actuel
 	toColumn: 'bi commune'.code_insee_actuel
 
+relationship a7c33262-dce3-507d-8628-98c37143e17d
+	fromColumn: 'bi feu'.date
+	toColumn: Calendrier.Date
+
+relationship 556415f4-aba6-5581-bdc4-210f6b6cc61a
+	fromColumn: 'bi jour_departement'.date
+	toColumn: Calendrier.Date
+
+relationship 1b12af20-1a7e-54f5-88d6-6eec3d57349f
+	fromColumn: 'bi detection'.date
+	toColumn: Calendrier.Date
+

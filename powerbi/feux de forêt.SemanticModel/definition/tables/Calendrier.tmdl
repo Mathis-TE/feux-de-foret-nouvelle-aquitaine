@@ -1,0 +1,53 @@
+table Calendrier
+	lineageTag: 23552fa1-58f0-5094-8103-7c33ae1663a4
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 839bdac7-07aa-5adc-88f6-e8c4480047a6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Année = YEAR([Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: 835b71e7-350a-5db8-8b31-ec08a15d8b40
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'N° mois' = MONTH([Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: 37220cfc-eb28-5d92-99b6-81f925b61b58
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Mois = FORMAT([Date], "mmmm")
+		dataType: string
+		lineageTag: bd1c300e-daa9-532b-bf06-3d5a4fa321d2
+		summarizeBy: none
+		sortByColumn: 'N° mois'
+
+		annotation SummarizationSetBy = User
+
+	column Jour = DAY([Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: af1788cc-8e8a-5a15-b1a9-b281b5bec944
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Calendrier = calculated
+		mode: import
+		source = CALENDAR(MINX({MIN('bi feu'[date]), MIN('bi jour_departement'[date]), MIN('bi detection'[date])}, [Value]), MAXX({MAX('bi feu'[date]), MAX('bi jour_departement'[date]), MAX('bi detection'[date])}, [Value]))
+

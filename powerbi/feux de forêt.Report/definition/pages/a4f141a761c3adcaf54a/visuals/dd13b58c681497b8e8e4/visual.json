@@ -20,16 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "bi feu"
+                      "Entity": "Calendrier"
                     }
                   },
-                  "Property": "annee"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "bi feu.annee",
-              "nativeQueryRef": "Année",
+              "queryRef": "Calendrier.Date",
+              "nativeQueryRef": "Date",
               "active": true,
-              "displayName": "Année"
+              "displayName": "Date"
             }
           ]
         }
@@ -44,6 +44,55 @@
                 "Literal": {
                   "Value": "'Between'"
                 }
+              }
+            },
+            "startDate": {
+              "expr": {
+                "Literal": {
+                  "Value": "datetime'2022-07-11T00:00:00'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "c",
+                    "Entity": "Calendrier",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Comparison": {
+                        "ComparisonKind": 2,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "c"
+                              }
+                            },
+                            "Property": "Date"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2022-07-11T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -64,7 +113,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Choisir les années'"
+                  "Value": "'Période (au jour près)'"
                 }
               }
             },
@@ -91,6 +140,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "Dates",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }

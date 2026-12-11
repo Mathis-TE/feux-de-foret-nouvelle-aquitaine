@@ -53,6 +53,7 @@ ref table 'bi qr_jours_secs_annee'
 ref table 'bi territoire_departement'
 ref table 'bi territoire_france'
 ref table 'bi territoire_annee'
+ref table Calendrier
 
 ref cultureInfo fr-FR
 
