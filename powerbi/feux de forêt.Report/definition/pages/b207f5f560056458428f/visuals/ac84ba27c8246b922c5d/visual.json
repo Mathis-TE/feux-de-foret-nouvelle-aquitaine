@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ac84ba27c8246b922c5d",
   "position": {
     "x": 20,
     "y": 382,
     "z": 5000,
-    "width": 406,
     "height": 284,
+    "width": 406,
     "tabOrder": 5000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "bi reco_risque_meteo.classe",
               "nativeQueryRef": "Classe",
+              "active": true,
               "displayName": "Classe"
             }
           ]
@@ -72,8 +73,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

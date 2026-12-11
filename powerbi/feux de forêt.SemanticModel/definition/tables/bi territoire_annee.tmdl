@@ -1,0 +1,49 @@
+table 'bi territoire_annee'
+	lineageTag: e48fb66f-9ab5-5d5b-9e93-a73aa2abf510
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d19d0de-1d8f-5c7b-81af-f70325b07b6e
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column territoire
+		dataType: string
+		lineageTag: 1799f3d7-2f20-5892-9856-6683c48a9d62
+		summarizeBy: none
+		sourceColumn: territoire
+
+		annotation SummarizationSetBy = Automatic
+
+	column feux
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2c1ed069-4706-5e07-83bf-bee37128fe32
+		summarizeBy: sum
+		sourceColumn: feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column hectares
+		dataType: double
+		formatString: #,0
+		lineageTag: e8762e66-053c-5558-9dad-75b029797278
+		summarizeBy: sum
+		sourceColumn: hectares
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi territoire_annee' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_territoire_annee = Source{[Schema="bi",Item="territoire_annee"]}[Data]
+				in
+				    bi_territoire_annee
+
+	annotation PBI_ResultType = Table
+

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7aef3a06ed51b0b66f57",
   "position": {
     "x": 20,
     "y": 402,
     "z": 5000,
-    "width": 620,
     "height": 264,
+    "width": 620,
     "tabOrder": 5000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "bi reco_heure.heure_libelle",
               "nativeQueryRef": "Heure de l'alerte",
+              "active": true,
               "displayName": "Heure de l'alerte"
             }
           ]
@@ -91,8 +92,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

@@ -10,7 +10,7 @@
       "nodes": [
         {
           "location": {
-            "x": 334.1847511806298,
+            "x": 7718.18475118063,
             "y": -30.662496316217442
           },
           "nodeIndex": "bi commune",
@@ -23,7 +23,7 @@
         },
         {
           "location": {
-            "x": 618.36163941535983,
+            "x": 8002.36163941536,
             "y": -19.337503683782529
           },
           "nodeIndex": "bi detection",
@@ -36,7 +36,7 @@
         },
         {
           "location": {
-            "x": 1420.3616394153596,
+            "x": 8804.36163941536,
             "y": 25
           },
           "nodeIndex": "bi feu",
@@ -49,7 +49,7 @@
         },
         {
           "location": {
-            "x": 1704.3616394153596,
+            "x": 9088.36163941536,
             "y": 25
           },
           "nodeIndex": "bi jour_departement",
@@ -62,7 +62,7 @@
         },
         {
           "location": {
-            "x": 1186.3616394153596,
+            "x": 8570.36163941536,
             "y": -25
           },
           "nodeIndex": "bi kpi_options",
@@ -75,7 +75,7 @@
         },
         {
           "location": {
-            "x": 902.36163941535972,
+            "x": 8286.36163941536,
             "y": -25
           },
           "nodeIndex": "bi kpi_seuil",
@@ -88,7 +88,7 @@
         },
         {
           "location": {
-            "x": 1988.3616394153596,
+            "x": 9372.36163941536,
             "y": 39
           },
           "nodeIndex": "bi sdis_activite",
@@ -101,7 +101,7 @@
         },
         {
           "location": {
-            "x": 2272.3616394153596,
+            "x": 9656.36163941536,
             "y": 39
           },
           "nodeIndex": "bi sdis_finances",
@@ -114,7 +114,7 @@
         },
         {
           "location": {
-            "x": 50,
+            "x": 7434,
             "y": -13.597387138874737
           },
           "nodeIndex": "bi zone_prioritaire",
@@ -127,13 +127,351 @@
         },
         {
           "location": {
-            "x": 2556.3616394153596,
+            "x": 9940.36163941536,
             "y": 87
           },
           "nodeIndex": "gold v_tests",
           "nodeLineageTag": "36ab31ff-3cef-4940-9a95-a6be02a82082",
           "size": {
             "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 53.831248158108735
+          },
+          "nodeIndex": "bi concentration_zone",
+          "nodeLineageTag": "0ef34d02-8af7-457c-a258-4efa295fe68d",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 77.831248158108735
+          },
+          "nodeIndex": "bi meteo_correlation",
+          "nodeLineageTag": "4b105133-fbdc-425f-8836-1c0f3909b9cf",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 29.831248158108735
+          },
+          "nodeIndex": "bi meteo_decile",
+          "nodeLineageTag": "f984b91e-43fa-448c-b89b-fae44cb35d00",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 53.831248158108735
+          },
+          "nodeIndex": "bi meteo_regime",
+          "nodeLineageTag": "527e2a57-eed8-4575-935d-908c22cde1c6",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 27.831248158108735
+          },
+          "nodeIndex": "bi objectif",
+          "nodeLineageTag": "c9cf7a67-aff8-56cb-9fd8-ef76eb241c90",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 41.831248158108735
+          },
+          "nodeIndex": "bi pluie_taille",
+          "nodeLineageTag": "7b2f8022-5b6a-4ba6-a4c8-89685ceda629",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 53.831248158108735
+          },
+          "nodeIndex": "bi qr_causes_periode",
+          "nodeLineageTag": "83770761-b367-5145-a33c-2e2e2d78c47c",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 53.831248158108735
+          },
+          "nodeIndex": "bi qr_distance_caserne",
+          "nodeLineageTag": "278d00d8-746d-5826-9c2c-251dc399ae3b",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 101.83124815810874
+          },
+          "nodeIndex": "bi qr_jours_secs_annee",
+          "nodeLineageTag": "9e7c8e8e-8722-5156-9832-df715dec69ec",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 53.831248158108735
+          },
+          "nodeIndex": "bi qr_taille_departement",
+          "nodeLineageTag": "2bded0c2-bb19-5858-a70e-77438f0556dd",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 65.831248158108735
+          },
+          "nodeIndex": "bi qr_taille_meteo",
+          "nodeLineageTag": "a1b5edb6-dcd6-585c-b9cf-3b1137f1a39f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 29.831248158108735
+          },
+          "nodeIndex": "bi reco_action",
+          "nodeLineageTag": "f56e0fad-c6aa-523e-a1a3-df200ef02ace",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3408,
+            "y": 53.831248158108735
+          },
+          "nodeIndex": "bi reco_cible",
+          "nodeLineageTag": "945e8ab7-6429-55b8-8ad1-207c353dd02d",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3692,
+            "y": 41.831248158108735
+          },
+          "nodeIndex": "bi reco_comparaison",
+          "nodeLineageTag": "e6c18b68-47d8-5515-ae0a-54e3dde8fea6",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3976,
+            "y": 77.831248158108735
+          },
+          "nodeIndex": "bi reco_cout_annee",
+          "nodeLineageTag": "ecb922f3-04e2-561b-b4ed-92d3fba10e8b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4260,
+            "y": 77.831248158108735
+          },
+          "nodeIndex": "bi reco_cout_reference",
+          "nodeLineageTag": "86401efe-7b2e-510a-b862-61c488ab6700",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4544,
+            "y": 89.831248158108735
+          },
+          "nodeIndex": "bi reco_heure",
+          "nodeLineageTag": "09c90817-5759-59b3-b38a-2ff5a838a5c7",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4828,
+            "y": 53.831248158108735
+          },
+          "nodeIndex": "bi reco_interface",
+          "nodeLineageTag": "319a7b87-0121-50ba-91b6-757eb4e3413f",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5112,
+            "y": 53.831248158108735
+          },
+          "nodeIndex": "bi reco_jour_risque",
+          "nodeLineageTag": "6773a602-0bd4-5908-b609-c3212f4777d4",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5396,
+            "y": 77.831248158108735
+          },
+          "nodeIndex": "bi reco_littoral",
+          "nodeLineageTag": "f5e7d4d5-c9f1-56fd-817f-16ae2b7fd839",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5680,
+            "y": 89.831248158108735
+          },
+          "nodeIndex": "bi reco_mois",
+          "nodeLineageTag": "a45c8d6a-4155-5442-a466-33b17b62e398",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5964,
+            "y": 89.831248158108735
+          },
+          "nodeIndex": "bi reco_plafond",
+          "nodeLineageTag": "b1341829-9b77-5cb0-88b4-c58c77796224",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6248,
+            "y": 53.831248158108735
+          },
+          "nodeIndex": "bi reco_risque_meteo",
+          "nodeLineageTag": "89e6929f-63a2-5011-a911-1cb8004df636",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6532,
+            "y": 89.831248158108735
+          },
+          "nodeIndex": "bi territoire_annee",
+          "nodeLineageTag": "e48fb66f-9ab5-5d5b-9e93-a73aa2abf510",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6816,
+            "y": 27.831248158108735
+          },
+          "nodeIndex": "bi territoire_departement",
+          "nodeLineageTag": "6da2798d-8bdb-567c-9fa9-a3f01503a581",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7100,
+            "y": 27.831248158108735
+          },
+          "nodeIndex": "bi territoire_france",
+          "nodeLineageTag": "552d9489-d120-5dd7-a37a-7cbfc61d511a",
+          "size": {
+            "height": 300,
             "width": 234
           },
           "zIndex": 0

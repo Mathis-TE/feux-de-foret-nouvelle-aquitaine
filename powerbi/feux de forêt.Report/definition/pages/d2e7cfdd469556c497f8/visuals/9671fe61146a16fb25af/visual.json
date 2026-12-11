@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9671fe61146a16fb25af",
   "position": {
     "x": 440,
     "y": 92,
     "z": 4000,
-    "width": 410,
     "height": 290,
+    "width": 410,
     "tabOrder": 4000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "bi reco_littoral.saison",
               "nativeQueryRef": "Période",
+              "active": true,
               "displayName": "Période"
             }
           ]
@@ -91,8 +92,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

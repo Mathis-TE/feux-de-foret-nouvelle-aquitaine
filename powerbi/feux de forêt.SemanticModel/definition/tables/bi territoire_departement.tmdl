@@ -1,0 +1,162 @@
+table 'bi territoire_departement'
+	lineageTag: 6da2798d-8bdb-567c-9fa9-a3f01503a581
+
+	column code_dep
+		dataType: string
+		lineageTag: 89cb286b-c78c-5588-93d1-41b2974bf234
+		summarizeBy: none
+		sourceColumn: code_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column departement
+		dataType: string
+		lineageTag: 0606b83e-ffa0-545d-9609-eb2d42f5d76f
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_gironde
+		dataType: boolean
+		lineageTag: e2e9dd08-bdbe-5b7b-9e24-bccf4520b8f3
+		summarizeBy: none
+		sourceColumn: est_gironde
+
+		annotation SummarizationSetBy = Automatic
+
+	column groupe
+		dataType: string
+		lineageTag: ab81772c-9d54-5fc4-955b-43b417d299ad
+		summarizeBy: none
+		sourceColumn: groupe
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_km2
+		dataType: double
+		formatString: #,0
+		lineageTag: dcb2488f-88fb-54fb-9501-727a8564ce34
+		summarizeBy: sum
+		sourceColumn: surface_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column feux_par_an
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b7db59f3-723c-5f70-91a7-b3f2eeb7c4c9
+		summarizeBy: sum
+		sourceColumn: feux_par_an
+
+		annotation SummarizationSetBy = Automatic
+
+	column hectares_par_an
+		dataType: double
+		formatString: #,0
+		lineageTag: 117b392f-51b8-5d1a-9b6b-c011583f08e5
+		summarizeBy: sum
+		sourceColumn: hectares_par_an
+
+		annotation SummarizationSetBy = Automatic
+
+	column feux_par_an_pour_100_km2
+		dataType: double
+		formatString: 0.00
+		lineageTag: a18315e4-95ce-54cd-9971-6a18ff6c1ca6
+		summarizeBy: sum
+		sourceColumn: feux_par_an_pour_100_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column hectares_par_an_pour_100_km2
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 304f68a0-0bd5-5a91-bada-bc31464e5898
+		summarizeBy: sum
+		sourceColumn: hectares_par_an_pour_100_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column feux_1ha_ou_plus_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 00a632f1-e576-58b7-a81f-1a2f9adfa39f
+		summarizeBy: sum
+		sourceColumn: feux_1ha_ou_plus_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column hectares_de_2022_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 306e7530-9a0c-5958-b359-9ea601315d1a
+		summarizeBy: sum
+		sourceColumn: hectares_de_2022_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column cause_connue_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 379d57ab-5feb-5049-be1b-cdec89c79ad2
+		summarizeBy: sum
+		sourceColumn: cause_connue_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column jours_tres_secs_par_an
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3cae02da-9d17-5c93-ac4b-9b73040b05ed
+		summarizeBy: sum
+		sourceColumn: jours_tres_secs_par_an
+
+		annotation SummarizationSetBy = Automatic
+
+	column feux_jours_tres_secs_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 48314de6-bbcc-5daf-84b7-4d560fdd209c
+		summarizeBy: sum
+		sourceColumn: feux_jours_tres_secs_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column hectares_jours_tres_secs_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 28be866b-62bf-54bc-b2bc-c14e166fa429
+		summarizeBy: sum
+		sourceColumn: hectares_jours_tres_secs_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column depenses_sdis_eur_par_hab
+		dataType: double
+		formatString: #,0
+		lineageTag: f75eabeb-0330-5c54-abce-4837e5e630b1
+		summarizeBy: sum
+		sourceColumn: depenses_sdis_eur_par_hab
+
+		annotation SummarizationSetBy = Automatic
+
+	column periode
+		dataType: string
+		lineageTag: c73420e1-3390-5ed6-9564-1b7286897b45
+		summarizeBy: none
+		sourceColumn: periode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi territoire_departement' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_territoire_departement = Source{[Schema="bi",Item="territoire_departement"]}[Data]
+				in
+				    bi_territoire_departement
+
+	annotation PBI_ResultType = Table
+

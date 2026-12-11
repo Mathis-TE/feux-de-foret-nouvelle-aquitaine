@@ -6,7 +6,7 @@ import json, os, sys, glob, re
 D = sys.argv[1]
 ORDRE = ["Quand renforcer", "Où renforcer", "Le danger annoncé", "Contexte", "Météo et feux", "Causes",
          "Quand le risque explose", "Les constats en chiffres", "Questions de recherche", "Objectifs SMART",
-         "Que faire", "Ce que visent les actions", "Débroussaillement"]
+         "Que faire", "Ce que visent les actions", "Débroussaillement", "Comparer les territoires"]
 meta_f = os.path.join(D, "pages.json")
 meta = json.load(open(meta_f, encoding="utf-8"))
 pages = {}

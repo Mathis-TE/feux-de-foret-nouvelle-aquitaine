@@ -1,0 +1,410 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8845ba8a641bd98eca3e",
+  "position": {
+    "x": 20,
+    "y": 384,
+    "z": 6000,
+    "height": 282,
+    "width": 1240,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi territoire_departement"
+                    }
+                  },
+                  "Property": "departement"
+                }
+              },
+              "queryRef": "bi territoire_departement.departement",
+              "nativeQueryRef": "Département",
+              "displayName": "Département"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi territoire_departement"
+                        }
+                      },
+                      "Property": "feux_par_an"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi territoire_departement.feux_par_an)",
+              "nativeQueryRef": "Feux par an",
+              "displayName": "Feux par an"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi territoire_departement"
+                        }
+                      },
+                      "Property": "hectares_par_an"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi territoire_departement.hectares_par_an)",
+              "nativeQueryRef": "Hectares brûlés par an",
+              "displayName": "Hectares brûlés par an"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi territoire_departement"
+                        }
+                      },
+                      "Property": "feux_par_an_pour_100_km2"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi territoire_departement.feux_par_an_pour_100_km2)",
+              "nativeQueryRef": "Feux par an pour 100 km²",
+              "displayName": "Feux par an pour 100 km²"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi territoire_departement"
+                        }
+                      },
+                      "Property": "hectares_par_an_pour_100_km2"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi territoire_departement.hectares_par_an_pour_100_km2)",
+              "nativeQueryRef": "Hectares par an pour 100 km²",
+              "displayName": "Hectares par an pour 100 km²"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi territoire_departement"
+                        }
+                      },
+                      "Property": "hectares_de_2022_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi territoire_departement.hectares_de_2022_pct)",
+              "nativeQueryRef": "Part des hectares brûlés en 2022",
+              "displayName": "Part des hectares brûlés en 2022"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi territoire_departement"
+                        }
+                      },
+                      "Property": "feux_1ha_ou_plus_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi territoire_departement.feux_1ha_ou_plus_pct)",
+              "nativeQueryRef": "Feux de 1 ha ou plus",
+              "displayName": "Feux de 1 ha ou plus"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi territoire_departement"
+                        }
+                      },
+                      "Property": "cause_connue_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi territoire_departement.cause_connue_pct)",
+              "nativeQueryRef": "Feux à cause connue",
+              "displayName": "Feux à cause connue"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi territoire_departement"
+                        }
+                      },
+                      "Property": "jours_tres_secs_par_an"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi territoire_departement.jours_tres_secs_par_an)",
+              "nativeQueryRef": "Jours très secs par an",
+              "displayName": "Jours très secs par an"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi territoire_departement"
+                        }
+                      },
+                      "Property": "feux_jours_tres_secs_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi territoire_departement.feux_jours_tres_secs_pct)",
+              "nativeQueryRef": "Feux partis un jour très sec",
+              "displayName": "Feux partis un jour très sec"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi territoire_departement"
+                        }
+                      },
+                      "Property": "hectares_jours_tres_secs_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi territoire_departement.hectares_jours_tres_secs_pct)",
+              "nativeQueryRef": "Hectares brûlés un jour très sec",
+              "displayName": "Hectares brûlés un jour très sec"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi territoire_departement"
+                        }
+                      },
+                      "Property": "depenses_sdis_eur_par_hab"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bi territoire_departement.depenses_sdis_eur_par_hab)",
+              "nativeQueryRef": "Dépenses du SDIS, € par habitant (2025)",
+              "displayName": "Dépenses du SDIS, € par habitant (2025)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "bi territoire_departement"
+                      }
+                    },
+                    "Property": "hectares_par_an"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Les 12 départements de Nouvelle-Aquitaine, chiffre par chiffre'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Les jours très secs portent 92 % des hectares brûlés en Gironde, 81 % dans la région'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

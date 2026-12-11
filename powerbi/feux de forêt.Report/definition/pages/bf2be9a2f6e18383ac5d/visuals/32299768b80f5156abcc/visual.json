@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "32299768b80f5156abcc",
   "position": {
     "x": 810,
     "y": 92,
     "z": 4000,
-    "width": 450,
     "height": 300,
+    "width": 450,
     "tabOrder": 4000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "bi reco_action.action",
               "nativeQueryRef": "Action",
+              "active": true,
               "displayName": "Action"
             }
           ]
@@ -72,8 +73,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

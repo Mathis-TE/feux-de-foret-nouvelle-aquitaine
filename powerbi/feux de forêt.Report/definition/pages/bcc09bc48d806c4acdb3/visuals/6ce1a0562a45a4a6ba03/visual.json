@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "6ce1a0562a45a4a6ba03",
+  "position": {
+    "x": 20,
+    "y": 672,
+    "z": 2000,
+    "width": 1240,
+    "height": 46,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Années 2006-2025. Sources : feux BDIFF (bdiff.agriculture.gouv.fr) ; surface et population des communes geo.api.gouv.fr ; humidité de l'air Open-Meteo (réanalyse ERA5) ; dépenses des SDIS : OFGL, comptes 2025. Jour très sec : humidité minimale de l'air sous 35 %. 81 % des hectares brûlés en Gironde depuis 2006 datent de 2022. Outre-mer exclu : ses départements sont confondus dans nos données (anomalie connue).",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

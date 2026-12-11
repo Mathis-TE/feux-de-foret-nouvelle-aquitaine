@@ -55,3 +55,4 @@ table 'bi reco_littoral'
 				    bi_reco_littoral
 
 	annotation PBI_ResultType = Table
+

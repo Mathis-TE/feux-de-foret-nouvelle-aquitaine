@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9aed52d8245c8c3b89d5",
   "position": {
     "x": 20,
     "y": 92,
     "z": 3000,
-    "width": 620,
     "height": 280,
+    "width": 620,
     "tabOrder": 3000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "bi reco_jour_risque.type_jour",
               "nativeQueryRef": "Type de jour",
+              "active": true,
               "displayName": "Type de jour"
             }
           ]
@@ -112,8 +113,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

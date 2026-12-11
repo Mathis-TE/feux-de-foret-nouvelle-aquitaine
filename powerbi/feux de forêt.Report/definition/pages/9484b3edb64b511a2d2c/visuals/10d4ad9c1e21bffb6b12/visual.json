@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Situation de référence et cible mesurées dans l'entrepôt, jamais supposées. Objectif 1 : la règle actuelle du SDIS n'est pas publiée ; la référence est ce que la règle « jours très secs » aurait couvert sur 2006-2025. Détail, bruit et seuils d'alerte : dossier kpi/ du dépôt. Sources : feux BDIFF 2006-2025, météo Open-Meteo (ERA5), communes geo.api.gouv.fr et COG INSEE 2026, casernes BD TOPO (IGN).",
+                    "value": "Situation de référence et cible mesurées dans l'entrepôt, jamais supposées. Objectif 1 : la règle actuelle du SDIS n'est pas publiée ; la référence est la part des feux d'été partis un jour de danger « élevé » (étés 2024-2025) ; la cible est ce que la règle « jours très secs » aurait couvert sur 2006-2025. Détail, bruit et seuils d'alerte : dossier kpi/ du dépôt. Sources : feux BDIFF 2006-2025, météo Open-Meteo (ERA5), communes geo.api.gouv.fr et COG INSEE 2026, casernes BD TOPO (IGN).",
                     "textStyle": {
                       "fontSize": "8pt",
                       "color": "#6B6B6B"

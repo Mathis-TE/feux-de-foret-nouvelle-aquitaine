@@ -46,3 +46,4 @@ table 'bi reco_heure'
 				    bi_reco_heure
 
 	annotation PBI_ResultType = Table
+

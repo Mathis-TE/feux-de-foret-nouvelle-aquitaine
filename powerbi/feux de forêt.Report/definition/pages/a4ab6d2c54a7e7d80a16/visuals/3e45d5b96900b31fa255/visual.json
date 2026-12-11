@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3e45d5b96900b31fa255",
   "position": {
     "x": 20,
     "y": 384,
     "z": 5000,
-    "width": 620,
     "height": 282,
+    "width": 620,
     "tabOrder": 5000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "bi qr_causes_periode.periode",
               "nativeQueryRef": "Période",
+              "active": true,
               "displayName": "Période"
             }
           ]
@@ -112,8 +113,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

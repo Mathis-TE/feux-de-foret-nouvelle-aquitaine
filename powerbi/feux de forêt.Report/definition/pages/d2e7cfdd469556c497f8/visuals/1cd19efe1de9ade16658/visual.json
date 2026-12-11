@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "1cd19efe1de9ade16658",
   "position": {
     "x": 20,
     "y": 92,
     "z": 3000,
-    "width": 410,
     "height": 290,
+    "width": 410,
     "tabOrder": 3000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "bi reco_interface.type_commune",
               "nativeQueryRef": "Communes",
+              "active": true,
               "displayName": "Communes"
             }
           ]
@@ -72,8 +73,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

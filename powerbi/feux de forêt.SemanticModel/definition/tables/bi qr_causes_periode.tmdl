@@ -74,3 +74,4 @@ table 'bi qr_causes_periode'
 				    bi_qr_causes_periode
 
 	annotation PBI_ResultType = Table
+

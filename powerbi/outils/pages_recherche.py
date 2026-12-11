@@ -60,7 +60,7 @@ entete(p, "Cinq objectifs chiffrés, partis de la situation d'aujourd'hui, avant
        "Pour chaque question : l'indicateur suivi, sa valeur aujourd'hui (situation de référence), la cible et l'échéance. "
        "Les recommandations des pages suivantes servent ces objectifs.",
        "Situation de référence et cible mesurées dans l'entrepôt, jamais supposées. Objectif 1 : la règle actuelle du SDIS n'est pas publiée ; "
-       "la référence est ce que la règle « jours très secs » aurait couvert sur 2006-2025. Détail, bruit et seuils d'alerte : dossier kpi/ du dépôt. "
+       "la référence est la part des feux d'été partis un jour de danger « élevé » (étés 2024-2025) ; la cible est ce que la règle « jours très secs » aurait couvert sur 2006-2025. Détail, bruit et seuils d'alerte : dossier kpi/ du dépôt. "
        "Sources : feux BDIFF 2006-2025, météo Open-Meteo (ERA5), communes geo.api.gouv.fr et COG INSEE 2026, casernes BD TOPO (IGN).")
 p.visuel("objectifs", "tableEx", 20, 92, 1240, 574,
          roles={"Values": [(col(OB, "code"), "N°"), (col(OB, "objectif"), "Objectif"), (col(OB, "question"), "Question"),

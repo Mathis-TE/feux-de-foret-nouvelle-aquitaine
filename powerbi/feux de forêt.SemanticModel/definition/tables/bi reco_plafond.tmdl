@@ -47,3 +47,4 @@ table 'bi reco_plafond'
 				    bi_reco_plafond
 
 	annotation PBI_ResultType = Table
+

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "75d223c62f809cfac6b9",
   "position": {
     "x": 650,
     "y": 384,
     "z": 6000,
-    "width": 610,
     "height": 282,
+    "width": 610,
     "tabOrder": 6000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "bi qr_jours_secs_annee.annee",
               "nativeQueryRef": "Année",
+              "active": true,
               "displayName": "Année"
             }
           ]
@@ -72,8 +73,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

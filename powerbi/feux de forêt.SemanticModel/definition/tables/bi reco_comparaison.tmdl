@@ -79,3 +79,4 @@ table 'bi reco_comparaison'
 				    bi_reco_comparaison
 
 	annotation PBI_ResultType = Table
+

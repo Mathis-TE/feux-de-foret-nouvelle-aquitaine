@@ -20,7 +20,7 @@ table 'bi qr_jours_secs_annee'
 		annotation SummarizationSetBy = Automatic
 
 	column nb_feux
-		dataType: int64
+		dataType: double
 		formatString: #,0
 		lineageTag: e6fb2da0-2961-5292-a2ed-7763f168c0e1
 		summarizeBy: sum
@@ -38,3 +38,4 @@ table 'bi qr_jours_secs_annee'
 				    bi_qr_jours_secs_annee
 
 	annotation PBI_ResultType = Table
+

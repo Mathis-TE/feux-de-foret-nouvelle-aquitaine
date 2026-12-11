@@ -46,3 +46,4 @@ table 'bi reco_mois'
 				    bi_reco_mois
 
 	annotation PBI_ResultType = Table
+

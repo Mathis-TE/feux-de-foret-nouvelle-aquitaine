@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["bi commune","bi feu","bi detection","bi jour_departement","bi kpi_options","bi kpi_seuil","bi sdis_activite","bi sdis_finances","bi zone_prioritaire","bi meteo_decile","bi meteo_correlation","bi meteo_regime","bi concentration_zone","bi pluie_taille","gold v_tests","bi reco_action","bi reco_heure","bi reco_mois","bi reco_interface","bi reco_littoral","bi reco_cout_annee","bi reco_cout_reference","bi reco_jour_risque","bi reco_risque_meteo","bi reco_plafond","bi reco_comparaison","bi reco_cible","bi objectif","bi qr_taille_departement","bi qr_taille_meteo","bi qr_causes_periode","bi qr_distance_caserne","bi qr_jours_secs_annee"]
+annotation PBI_QueryOrder = ["bi commune","bi feu","bi detection","bi jour_departement","bi kpi_options","bi kpi_seuil","bi sdis_activite","bi sdis_finances","bi zone_prioritaire","bi meteo_decile","bi meteo_correlation","bi meteo_regime","bi concentration_zone","bi pluie_taille","gold v_tests","bi reco_action","bi reco_heure","bi reco_mois","bi reco_interface","bi reco_littoral","bi reco_cout_annee","bi reco_cout_reference","bi reco_jour_risque","bi reco_risque_meteo","bi reco_plafond","bi reco_comparaison","bi reco_cible","bi objectif","bi qr_taille_departement","bi qr_taille_meteo","bi qr_causes_periode","bi qr_distance_caserne","bi qr_jours_secs_annee","bi territoire_departement","bi territoire_france","bi territoire_annee"]
 
 ref table 'bi commune'
 ref table 'bi feu'
@@ -32,7 +32,6 @@ ref table 'bi meteo_correlation'
 ref table 'bi meteo_regime'
 ref table 'bi concentration_zone'
 ref table 'bi pluie_taille'
-
 ref table 'bi reco_action'
 ref table 'bi reco_heure'
 ref table 'bi reco_mois'
@@ -51,5 +50,9 @@ ref table 'bi qr_taille_meteo'
 ref table 'bi qr_causes_periode'
 ref table 'bi qr_distance_caserne'
 ref table 'bi qr_jours_secs_annee'
+ref table 'bi territoire_departement'
+ref table 'bi territoire_france'
+ref table 'bi territoire_annee'
+
 ref cultureInfo fr-FR
 

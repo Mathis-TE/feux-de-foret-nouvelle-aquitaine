@@ -74,3 +74,4 @@ table 'bi qr_distance_caserne'
 				    bi_qr_distance_caserne
 
 	annotation PBI_ResultType = Table
+

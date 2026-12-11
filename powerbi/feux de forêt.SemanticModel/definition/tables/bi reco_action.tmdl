@@ -89,3 +89,4 @@ table 'bi reco_action'
 				    bi_reco_action
 
 	annotation PBI_ResultType = Table
+

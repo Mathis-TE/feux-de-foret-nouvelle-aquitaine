@@ -74,3 +74,4 @@ table 'bi reco_risque_meteo'
 				    bi_reco_risque_meteo
 
 	annotation PBI_ResultType = Table
+

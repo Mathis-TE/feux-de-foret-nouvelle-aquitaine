@@ -112,3 +112,4 @@ table 'bi objectif'
 				    bi_objectif
 
 	annotation PBI_ResultType = Table
+

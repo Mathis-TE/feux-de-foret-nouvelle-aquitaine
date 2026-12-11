@@ -56,3 +56,4 @@ table 'bi reco_cout_annee'
 				    bi_reco_cout_annee
 
 	annotation PBI_ResultType = Table
+

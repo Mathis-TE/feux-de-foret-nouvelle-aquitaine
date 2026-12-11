@@ -65,3 +65,4 @@ table 'bi qr_taille_meteo'
 				    bi_qr_taille_meteo
 
 	annotation PBI_ResultType = Table
+

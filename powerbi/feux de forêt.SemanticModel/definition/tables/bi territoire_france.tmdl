@@ -1,0 +1,109 @@
+table 'bi territoire_france'
+	lineageTag: 552d9489-d120-5dd7-a37a-7cbfc61d511a
+
+	column rang
+		dataType: int64
+		formatString: 0
+		lineageTag: 132c1609-3ce8-570f-84b8-ec03624185b9
+		summarizeBy: none
+		sourceColumn: rang
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_dep
+		dataType: string
+		lineageTag: 6bcd0425-992f-58ab-a6b0-a9cc3b83b776
+		summarizeBy: none
+		sourceColumn: code_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column departement
+		dataType: string
+		lineageTag: 44d75f6d-17d9-5c16-abbb-532e1c815a69
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column groupe
+		dataType: string
+		lineageTag: 54a7923a-691b-5068-9dba-49da65a69091
+		summarizeBy: none
+		sourceColumn: groupe
+
+		annotation SummarizationSetBy = Automatic
+
+	column feux_par_an
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d9ff8866-70ef-5c12-8ef8-a6d961b8d2e3
+		summarizeBy: sum
+		sourceColumn: feux_par_an
+
+		annotation SummarizationSetBy = Automatic
+
+	column hectares_par_an
+		dataType: double
+		formatString: #,0
+		lineageTag: ffa924d2-2645-5743-af7e-9f0458c663d0
+		summarizeBy: sum
+		sourceColumn: hectares_par_an
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_des_hectares_france_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: ed35eabf-7f58-5cf0-b992-616fde0ae6e5
+		summarizeBy: sum
+		sourceColumn: part_des_hectares_france_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column hectares_par_an_sans_2022
+		dataType: double
+		formatString: #,0
+		lineageTag: cfda1e05-437e-50e4-971a-832b481f2874
+		summarizeBy: sum
+		sourceColumn: hectares_par_an_sans_2022
+
+		annotation SummarizationSetBy = Automatic
+
+	column rang_sans_2022
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a0a082a-8a8d-5a2e-be2f-c6c8606e42d7
+		summarizeBy: none
+		sourceColumn: rang_sans_2022
+
+		annotation SummarizationSetBy = Automatic
+
+	column hectares_de_2022_pct
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 4a42c29b-27a5-57fb-ab38-d20843f91a4e
+		summarizeBy: sum
+		sourceColumn: hectares_de_2022_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column periode
+		dataType: string
+		lineageTag: d6d24c42-f379-520f-b756-5d65035fa431
+		summarizeBy: none
+		sourceColumn: periode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi territoire_france' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "feux"),
+				    bi_territoire_france = Source{[Schema="bi",Item="territoire_france"]}[Data]
+				in
+				    bi_territoire_france
+
+	annotation PBI_ResultType = Table
+

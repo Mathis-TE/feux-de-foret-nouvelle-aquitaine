@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "624cc3bc474ce1c46afa",
   "position": {
     "x": 650,
     "y": 92,
     "z": 4000,
-    "width": 610,
     "height": 330,
+    "width": 610,
     "tabOrder": 4000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "bi reco_plafond.libelle",
               "nativeQueryRef": "Si chaque feu avait été",
+              "active": true,
               "displayName": "Si chaque feu avait été"
             }
           ]
@@ -72,8 +73,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

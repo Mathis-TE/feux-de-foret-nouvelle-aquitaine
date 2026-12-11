@@ -54,3 +54,4 @@ table 'bi reco_cout_reference'
 				    bi_reco_cout_reference
 
 	annotation PBI_ResultType = Table
+

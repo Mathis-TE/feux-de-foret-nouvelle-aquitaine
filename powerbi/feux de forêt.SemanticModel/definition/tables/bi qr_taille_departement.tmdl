@@ -72,3 +72,4 @@ table 'bi qr_taille_departement'
 				    bi_qr_taille_departement
 
 	annotation PBI_ResultType = Table
+
